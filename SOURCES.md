@@ -28,7 +28,8 @@ to-notion 借鉴 to-spec 综合已有讨论的做法，to-pm 沿用 to-tickets �
 - **V0.24**：收录维护者新建的 [paper-note](skills/core/paper-note/SKILL.md)，团队自建技能增至 9 项，全库共 28 项。本次导入技能正文与调用配置共 2 个文件，按项目约定将 Codex 显示名统一为 `paper-note`。技能支持按任务自动选用，也可点名调用。它承接论文共读后的成稿、阶段性归档和已有笔记更新，保存位置、命名、索引及工具遵循本次请求和笔记存放处的 README。
 - **V0.23**：收录维护者新建的 [ppt-creater](skills/core/ppt-creater/SKILL.md)，团队自建技能增至 8 项，全库共 27 项。本次导入入口、三份参考、调用配置和 PPTX 盘点脚本共 6 个文件，按项目约定将 Codex 显示名统一为 `ppt-creater`。技能支持按任务自动选用，也可点名调用；正式材料入口 `project-docs` 接入其演示稿流程。实际制作、渲染与图像生成能力由运行环境提供。
 - **2026-12-04 · 第 2 步重构起步（`cav-` 前缀约定与 `cav-skill-builder`）**：确立自有及重构升格技能统一采用全小写 `cav-` 前缀（遵循 DSH 与 `agentskills.io` 的 kebab-case 命名规范）。率先完成原 `skill-builder` 的内部重构与独立盲测对照，更名为 [cav-skill-builder](skills/core/cav-skill-builder/SKILL.md)，新增 `references/packaging-and-eval.md`。
-- **V0.22**：新增两项团队自建技能。原 `skill-builder`（现 [cav-skill-builder](skills/core/cav-skill-builder/SKILL.md)）来自团队修订及试用技能的实践；[paper-assistant](skills/core/paper-assistant/SKILL.md) 来自团队根据 Andrej Karpathy 阅读法整理的论文陪读流程。本版统一以英文调用名作为 Codex 显示名，并支持沿用已有 Notion 项目的版式与看板设置。
+- **2026-12-04 · 第 2 步重构（`cav-paper-assistant`）**：完成原 `paper-assistant` 的内部重构与三场景独立盲测对照，更名为 [cav-paper-assistant](skills/core/cav-paper-assistant/SKILL.md)。强化冷读防剧透、未见原文防先验记忆脑补、场景迁移事实/假设边界及与正式成稿技能的分工交接。
+- **V0.22**：新增两项团队自建技能。原 `skill-builder`（现 [cav-skill-builder](skills/core/cav-skill-builder/SKILL.md)）来自团队修订及试用技能的实践；原 `paper-assistant`（现 [cav-paper-assistant](skills/core/cav-paper-assistant/SKILL.md)）来自团队根据 Andrej Karpathy 阅读法整理的论文陪读流程。本版统一以英文调用名作为 Codex 显示名，并支持沿用已有 Notion 项目的版式与看板设置。
 - **V0.21**：将上游 `implement-spec` 更名为本项目的 [implement-all](skills/boundary/implement-all/SKILL.md)，负责跨 Issue 调度与集成验收。[implement](skills/boundary/implement/SKILL.md) 承接单张 Issue 或其中一步。上表和导入快照保留上游原名。
 
 每项导入技能都在本项目内继续维护。中文化时保留作者与许可，记录翻译之外的行为变化；可用文件清单或上游固定版本回看修订前内容。项目自有内容的发行许可和公开发布方式另行确定。
