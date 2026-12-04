@@ -9,7 +9,7 @@
 | 要做的事 | 项目内入口 | 调用方式 | 交给下一步的成果 |
 | --- | --- | --- | --- |
 | 交付报告、汇报或预算 | [project-docs](../skills/core/project-docs/SKILL.md) | 显式 | 外部读者可独立使用、按指定格式检查过的正式材料 |
-| 新建或修订技能 | [skill-builder](../skills/core/skill-builder/SKILL.md) | 显式 | 可试用的技能入口、调用示例与对照验证结果 |
+| 新建或修订技能 | [cav-skill-builder](../skills/core/cav-skill-builder/SKILL.md) | 显式 | 单技能自包含的技能文件、调用示例与独立对照验证结果 |
 | 精读并讨论论文 | [paper-assistant](../skills/core/paper-assistant/SKILL.md) | 隐式／显式 | 按读者进度解构的论文逻辑链、讨论台账与续读笔记 |
 | 整理或续写正式论文笔记 | [paper-note](../skills/core/paper-note/SKILL.md) | 隐式／显式 | 按速览、阅读笔记、关键链接归档并维护索引的正式笔记 |
 | 规划、制作或修订演示稿 | [ppt-creater](../skills/core/ppt-creater/SKILL.md) | 隐式／显式 | 经过内容、视觉与可编辑性检查的演示稿（或大纲草稿） |

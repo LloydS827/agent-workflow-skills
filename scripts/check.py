@@ -23,7 +23,7 @@ BUCKETS = {
         "paper-note",
         "ppt-creater",
         "project-docs",
-        "skill-builder",
+        "cav-skill-builder",
     },
     "upstream": {
         "code-review",
@@ -68,7 +68,7 @@ EXPLICIT = {
     "retro",
     "setup-matt-pocock-skills",
     "simplify",
-    "skill-builder",
+    "cav-skill-builder",
     "teach",
     "to-notion",
     "to-pm",

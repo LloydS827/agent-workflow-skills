@@ -7,7 +7,7 @@
 设置 `disable-model-invocation: true`（DSH / Agent Skills）与 `policy.allow_implicit_invocation: false`（Codex），仅由用户点名启动。
 
 - **[project-docs](./project-docs/SKILL.md)**：将项目证据制作成可独立阅读的正式方案、报告、演示文稿或预算，并检查最终交付文件。
-- **[skill-builder](./skill-builder/SKILL.md)**：从使用经验或固定需求新建技能，或根据反馈修订已有技能，并用具体任务检验效果。
+- **[cav-skill-builder](./cav-skill-builder/SKILL.md)**：从使用经验或固定需求新建技能，或根据真实问题修订已有技能，并通过独立对照试验证明改进有效。
 
 ## 允许模型或人调用（Model-invoked）
 

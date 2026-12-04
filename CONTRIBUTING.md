@@ -1,12 +1,12 @@
 # 参与与维护
 
-本项目按职责与耦合度将技能分为四个物理分桶（`skills/core/`、`skills/upstream/`、`skills/boundary/`、`skills/notion/`），优先在对应桶的原技能目录中逐项校订和定制，让调用者始终有一个明确入口。需要协助新建或修订技能时，可点名调用 [skill-builder](skills/core/skill-builder/SKILL.md)。当前使用方法见 [README](README.md)，原始版本见[来源说明](SOURCES.md)。
+本项目按职责与耦合度将技能分为四个物理分桶（`skills/core/`、`skills/upstream/`、`skills/boundary/`、`skills/notion/`），优先在对应桶的原技能目录中逐项校订和定制，让调用者始终有一个明确入口。需要协助新建或修订技能时，可点名调用 [cav-skill-builder](skills/core/cav-skill-builder/SKILL.md)。当前使用方法见 [README](README.md)，原始版本见[来源说明](SOURCES.md)。
 
 ## 修订一项技能
 
 修订自建技能时，可从[Matt 原版技能调研](docs/matt-skill-design.md)查到相应的上游实例，以及团队在 Notion 和材料交付上的设计取舍。
 
-编写或修订 `SKILL.md` 时，写法见 [skill-builder 的执行流程](skills/core/skill-builder/SKILL.md#执行流程)第 3 步。
+编写或修订 `SKILL.md` 时，写法见 [cav-skill-builder 的执行流程](skills/core/cav-skill-builder/SKILL.md#执行流程)第 3 步。
 
 1. 从[技能目录](docs/skills.md)确定它所属分桶与承接的任务，阅读其 `SKILL.md`、配套参考、脚本和 `agents/openai.yaml`。涉及上下游交接时查阅[工作流设计](docs/workflow.md)；涉及五项自建技能时对照[原设计与验收场景](docs/custom-skill-design.md)。
 2. 保持**单技能自包含**：所需参考与脚本放在本技能目录内，不在技能正文写指向其他技能或父目录的 `../` 相对路径。需调用另一个隐式技能时写明按技能名调用；需由人触发下一个显式入口时写成给人的交接提示。

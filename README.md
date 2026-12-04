@@ -64,7 +64,7 @@ python3 scripts/install.py --list
 
 当前文档仍保留 V0.24 团队研发主流程作为参考，实际任务可按需选用其中部分节点，无需机械走完全部步骤；开源通用工作流与团队自用工作流将在本轮重构第 5 步统一整理。[完整工作流设计](docs/workflow.md) · [会议待办收集示例](examples/meeting-actions.md)
 
-- **日常常用独立入口**：论文精读与成稿（`paper-assistant` → `paper-note`）、演示稿制作（`ppt-creater`）、正式项目材料（`project-docs`）、新建或修订技能（`skill-builder`）。
+- **日常常用独立入口**：论文精读与成稿（`paper-assistant` → `paper-note`）、演示稿制作（`ppt-creater`）、正式项目材料（`project-docs`）、新建或修订技能（`cav-skill-builder`）。
 - **团队 Notion 主流程（自用参考）**：`grill-with-docs` → `init-notion-project` → `to-notion` → `simplify` → `to-pm` → `implement`／`implement-all`／`project-docs` → `to-pm` 回写（需在 Agent 中接入并授权 [Notion MCP](https://developers.notion.com/guides/mcp/get-started-with-mcp)，规则见 [notion-workspace-rules](skills/notion/notion-workspace-rules/SKILL.md)）。
 
 ## 全部 29 项技能
@@ -76,7 +76,7 @@ Codex 中的显示名与下表英文调用名一致（输入 `$<技能名>`）�
 | 技能 | 调用方式 | 作用 |
 | --- | --- | --- |
 | [project-docs](skills/core/project-docs/SKILL.md) | 显式 | 将项目证据制作成可独立阅读的正式方案、报告、演示文稿或预算，并检查最终交付文件 |
-| [skill-builder](skills/core/skill-builder/SKILL.md) | 显式 | 从使用经验或固定需求新建技能，或根据反馈修订已有技能，并用具体任务检验效果 |
+| [cav-skill-builder](skills/core/cav-skill-builder/SKILL.md) | 显式 | 从使用经验或固定需求新建技能，或根据真实问题修订已有技能，并通过独立对照试验证明改进有效 |
 | [paper-assistant](skills/core/paper-assistant/SKILL.md) | 隐式／显式 | 陪读指定论文，用原文和可手算例子讲清难点，主持讨论并续写阅读笔记 |
 | [paper-note](skills/core/paper-note/SKILL.md) | 隐式／显式 | 将论文共读记录、讨论和已有草稿整理或续写为正式阅读笔记并归档 |
 | [ppt-creater](skills/core/ppt-creater/SKILL.md) | 隐式／显式 | 规划、制作与修订可编辑演示稿，贯通叙事分镜、视觉设计与交付检查 |
