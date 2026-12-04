@@ -1,74 +1,110 @@
-# Agent Workflow Skills · V0.24
+# Agent Workflow Skills
 
-一套从需求讨论走到交付验收的研发工作流，可直接安装到团队项目。V0.24 收录 28 项技能，其中 9 项由团队自建，19 项源自 Matt Pocock。
+一套可按需组合的研发与知识工作流技能集，支持 **DeepSeek Harness（DSH）**、Codex、WorkBuddy、Antigravity 及其他兼容 Agent Skills 标准的工具。
 
-本版新增 [paper-note](skills/paper-note/SKILL.md)，将论文共读记录、讨论和已有草稿整理或续写为正式阅读笔记，按存放处的 README 完成保存、索引与链接维护。通常接在 `paper-assistant` 之后，也可直接整理已有阅读记录。
+当前仓库按社区主流的**两层物理分桶（`skills/<bucket>/<skill-name>/SKILL.md`）**重构分层，全库共 **29 项技能**（含 1 项 Notion 自用约定技能），且每项技能均保持**单技能自包含**（无跨目录相对链接）：
 
-## 主流程
+| 分桶 | 定位 | 数量 | 安装建议 |
+| --- | --- | --- | --- |
+| [skills/core/](skills/core/README.md) | **自建通用技能（开源核心）**：不依赖特定项目管理工具，可跨环境直接使用 | 5 项 | **推荐默认安装**（`--pack core`） |
+| [skills/upstream/](skills/upstream/README.md) | **源自 Matt Pocock 的原版技能**：保留上游英文原版（MIT 许可），后续挑核心汉化与优化 | 17 项 | 按需安装（`--pack upstream`） |
+| [skills/boundary/](skills/boundary/README.md) | **边界待解耦技能（过渡桶）**：方法论通用但尚含 Notion／`to-pm` 耦合，后续解耦后迁入开源桶 | 3 项 | 过渡期按需（`--pack boundary`） |
+| [skills/notion/](skills/notion/README.md) | **Notion 强绑定自用套件**：维护者／团队自用的 Notion 主页与双库工作流 | 4 项 | **仅团队自用，不推荐社区默认安装**（`--pack notion`） |
 
-| 步骤 | 怎么做 | 交给下一步什么 |
-| --- | --- | --- |
-| 1. 澄清需求 | 用 `grill-with-docs` 追问目标、约束和关键取舍，由需求方决定 | 本轮要解决的问题，以及怎样算做成 |
-| 2. 建立项目 | 用 `init-notion-project` 建立或复用项目主页 | 一个团队入口，预留 Issues 和里程碑区域 |
-| 3. 记录候选方案 | 用 `to-notion` 整理讨论、依据与待验证项 | 一份待简化的候选方案 |
-| 4. 简化并定稿 | 用 `simplify` 检查哪些工作可以取消、复用或延后 | 同一方案页上的执行版本、保留范围和验收条件 |
-| 5. 拆解与领取 | 用 `to-pm` 从定稿拆出 Issue，在票内列出具体步骤（ticket） | 可先领取的编号、前置依赖、交付物与验收条件 |
-| 6. 实施与验收 | 单项软件工作用 `implement`，跨多张 Issue 的整份方案用 `implement-all`，正式材料用 `project-docs`，演示稿可直接用 `ppt-creater` | 成果、验证证据和仍待完成的条件 |
-| 7. 反馈更新 | 用 `to-pm` 回写原票，勾选已验证的步骤，整项达标后结项 | 若结果改变范围或路线，用 `to-notion` 记回原方案，经 `simplify` 定稿后再调票 |
-
-需要核实技术事实时，可在相应步骤调用 `research`，将一手来源和结论交回当前任务。
-
-### 本团队的 Notion 约定
-
-团队用 Notion 对接方案、里程碑和 Issues。代码、数据与实验日志保留在原位置，由项目页引用。实际读写需要在 Agent 中接入并授权 Notion MCP。新建项目优先使用用户指定的父页，其次沿用业务项目的约定，两者都没有时再询问。本团队约定的父页叫「项目总览」。新主页可参考已有项目或指定模板的排版，初始化时把看板偏好记在占位处，供 `to-pm` 建库时使用。其他团队可替换存档平台，按相同的交付物衔接各步。[Notion 接入说明](https://developers.notion.com/guides/mcp/get-started-with-mcp) · [共享写入约定](skills/_shared/record-writing.md)
+> 仓库当前处于分阶段重构中：已完成第 1 步（仓库分层与单技能自包含改造），接下来将依次开展 `core/` 通用技能重构、`upstream/` 核心技能筛选汉化、`boundary/` 解耦，以及通用开源工作流与团队自用工作流的梳理。
 
 ## 安装
 
-**交给 Agent 安装**时，在 Codex、WorkBuddy、DeepSeek Harness 等工具中打开业务项目，发送以下请求。
+默认只安装**开源核心**（`core` 桶，5 项通用技能），不带入维护者个人／团队强绑定的 `notion` 套件。
 
-> 请从 https://github.com/LloydS827/agent-workflow-skills 安装 v0.24 的全部技能到当前项目。按 README 选择本工具的目录，运行安装脚本，再用 --check 核对。保留已有的不同内容，完成后告诉我怎样调用。
+### DeepSeek Harness（DSH，主力支持）
 
-**自行安装**需要 Git 和 Python 3。下面是 Codex 的安装命令，请将路径换成自己的业务项目。其他工具按表替换技能目录。
+DSH 的本地技能加载器（`@deepseek-ai/dsh-skill-filesystem`）直接扫描单层技能根目录（`<projectRoot>/.dsh/skills`、`<projectRoot>/.agents/skills`、`customSkillDirs` 或 `~/.dsh/skills`）。
+
+**方式一：安装到业务项目（推荐）**
 
 ```sh
-git clone --branch v0.24 https://github.com/LloydS827/agent-workflow-skills.git
+git clone https://github.com/LloydS827/agent-workflow-skills.git
 cd agent-workflow-skills
-python3 scripts/install.py "/path/to/project/.agents/skills"
-python3 scripts/install.py "/path/to/project/.agents/skills" --check
+python3 scripts/install.py "/path/to/project/.dsh/skills" --pack core
+python3 scripts/install.py "/path/to/project/.dsh/skills" --pack core --check
 ```
 
-| 工具 | 业务项目内的技能目录 |
+**方式二：在 DSH 配置中直接挂载 `skills/core`**
+
+因 `skills/core/` 本身已是单层 `<skill-name>/SKILL.md` 结构，可直接将克隆后的 `agent-workflow-skills/skills/core` 加入 DSH 的 `customSkillDirs`（无需复制即可自动发现与热更新）。后续开源核心稳定后，将提供原生 DSH Plugin 组合包（`dsh.bundle`）。
+
+**方式三：维护者本机软链联调**
+
+```sh
+./scripts/link-skills.sh --pack core
+```
+
+默认软链到 `~/.dsh/skills` 与 `~/.agents/skills`，`git pull` 即同步。
+
+### 其他 Agent 工具
+
+| 工具 | 业务项目内的技能目录或安装方式 |
 | --- | --- |
-| Codex | `.agents/skills/` |
-| WorkBuddy | `.codebuddy/skills/` |
-| DeepSeek Harness | `.dsh/skills/` 或 `.agents/skills/` |
-| 其他 Agent | 使用工具指定的目录，或安装到 `team-skills/` 后点名读取其中的 `<技能名>/SKILL.md` |
+| DeepSeek Harness（DSH） | `.dsh/skills/` 或 `.agents/skills/`（或配置 `customSkillDirs` 指向 `skills/core`） |
+| Codex | `.agents/skills/`（使用 `python3 scripts/install.py "/path/to/project/.agents/skills" --pack core`） |
+| WorkBuddy | `.codebuddy/skills/`（使用 `python3 scripts/install.py "/path/to/project/.codebuddy/skills" --pack core`） |
+| 通用 Agent Skills 生态 | 支持 `npx skills@latest add LloydS827/agent-workflow-skills --skill=<技能名>` 单技能安装（所有技能均已单技能自包含） |
+| 其他文件型 Agent | 安装到 `team-skills/` 后按路径读取其中的 `<技能名>/SKILL.md` |
 
-Windows 可用 `py -3`。安装脚本会复制共享参考和上游许可，遇到同名文件内容不同会列出冲突。从 V0.2 升级时，把旧调用名 `implement-spec` 换成 `implement-all`。[手动复制](docs/getting-started.md#手动复制安装) · [升级已有安装](docs/getting-started.md#团队如何更新)
+查看可用技能包与完整列表：
 
-## 开始使用
+```sh
+python3 scripts/install.py --list
+```
 
-新项目可以从这条请求开始。
+需要一并安装上游原版技能时，使用 `--pack core,upstream`；团队内部复用完整 Notion 流程时再显式指定 `--pack notion` 或 `--pack all`。Windows 可用 `py -3`。遇到同名文件内容不同，安装脚本会在写入前列出冲突。[手动复制](docs/getting-started.md#手动复制安装) · [升级已有安装](docs/getting-started.md#团队如何更新)
 
-> 请用本项目的工作流推进 [项目名]。目标是 [目标]，已有材料是 [材料]。先用 grill-with-docs 和我澄清关键取舍，再依次用 init-notion-project、to-notion、simplify、to-pm 建立项目、定稿和拆票。最后给出当前可领取的 Issue 编号、输入和验收条件。
+## 现有工作流参考（待重构梳理）
 
-已有可领取的任务时，直接指定要做的范围。
+当前文档仍保留 V0.24 团队研发主流程作为参考，实际任务可按需选用其中部分节点，无需机械走完全部步骤；开源通用工作流与团队自用工作流将在本轮重构第 5 步统一整理。[完整工作流设计](docs/workflow.md) · [会议待办收集示例](examples/meeting-actions.md)
 
-> 请领取 [Issue 编号及链接] 的 [整项或指定步骤]，按票内条件实施和验证。用 to-pm 将成果和证据回写原票，说明还剩哪些验收条件。
+- **日常常用独立入口**：论文精读与成稿（`paper-assistant` → `paper-note`）、演示稿制作（`ppt-creater`）、正式项目材料（`project-docs`）、新建或修订技能（`skill-builder`）。
+- **团队 Notion 主流程（自用参考）**：`grill-with-docs` → `init-notion-project` → `to-notion` → `simplify` → `to-pm` → `implement`／`implement-all`／`project-docs` → `to-pm` 回写（需在 Agent 中接入并授权 [Notion MCP](https://developers.notion.com/guides/mcp/get-started-with-mcp)，规则见 [notion-workspace-rules](skills/notion/notion-workspace-rules/SKILL.md)）。
 
-[会议待办收集示例](examples/meeting-actions.md) · [完整工作流设计](docs/workflow.md)
+## 全部 29 项技能
 
-## 全部 28 项技能
+Codex 中的显示名与下表英文调用名一致（输入 `$<技能名>`），DSH 中使用 `/<技能名>`。
 
-Codex 中的显示名与下表的英文调用名一致。输入 `$` 后选名称，或直接写 `$init-notion-project`。
+### 1. Core · 自建通用技能（开源核心，5 项）
+
+| 技能 | 调用方式 | 作用 |
+| --- | --- | --- |
+| [project-docs](skills/core/project-docs/SKILL.md) | 显式 | 将项目证据制作成可独立阅读的正式方案、报告、演示文稿或预算，并检查最终交付文件 |
+| [skill-builder](skills/core/skill-builder/SKILL.md) | 显式 | 从使用经验或固定需求新建技能，或根据反馈修订已有技能，并用具体任务检验效果 |
+| [paper-assistant](skills/core/paper-assistant/SKILL.md) | 隐式／显式 | 陪读指定论文，用原文和可手算例子讲清难点，主持讨论并续写阅读笔记 |
+| [paper-note](skills/core/paper-note/SKILL.md) | 隐式／显式 | 将论文共读记录、讨论和已有草稿整理或续写为正式阅读笔记并归档 |
+| [ppt-creater](skills/core/ppt-creater/SKILL.md) | 隐式／显式 | 规划、制作与修订可编辑演示稿，贯通叙事分镜、视觉设计与交付检查 |
+
+### 2. Upstream · Matt Pocock 原版技能（待筛选汉化，17 项）
 
 | 用途 | 技能与作用 |
 | --- | --- |
-| 需求与决策 | [grill-with-docs](skills/grill-with-docs/SKILL.md) 澄清需求并记录共识 · [grilling](skills/grilling/SKILL.md) 追问关键取舍 · [domain-modeling](skills/domain-modeling/SKILL.md) 维护术语和决策记录 · [wayfinder](skills/wayfinder/SKILL.md) 梳理跨会话的决策依赖 |
-| 项目与交付 | [init-notion-project](skills/init-notion-project/SKILL.md) 建项目主页 · [to-notion](skills/to-notion/SKILL.md) 写方案与结论 · [simplify](skills/simplify/SKILL.md) 删减范围并定稿 · [to-pm](skills/to-pm/SKILL.md) 拆票与回写 · [project-docs](skills/project-docs/SKILL.md) 制作和检查正式材料 · [ppt-creater](skills/ppt-creater/SKILL.md) 规划、制作与修订可编辑演示稿 |
-| 实现与验证 | [implement](skills/implement/SKILL.md) 按交办范围实现软件 · [implement-all](skills/implement-all/SKILL.md) 按依赖组织整份规格的多任务实现 · [tdd](skills/tdd/SKILL.md) 用行为测试驱动实现 · [code-review](skills/code-review/SKILL.md) 按规范和需求审查变更 · [diagnosing-bugs](skills/diagnosing-bugs/SKILL.md) 诊断故障与性能退化 |
-| 调研与设计 | [research](skills/research/SKILL.md) 查一手来源，留下带引用的研究笔记 · [prototype](skills/prototype/SKILL.md) 用原型检验设计 · [codebase-design](skills/codebase-design/SKILL.md) 推敲模块边界 · [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) 寻找架构改进点 |
-| 协作与学习 | [triage](skills/triage/SKILL.md) 分类和核实待办请求 · [handoff](skills/handoff/SKILL.md) 交接会话 · [retro](skills/retro/SKILL.md) 复盘编码过程 · [teach](skills/teach/SKILL.md) 组织学习 · [paper-assistant](skills/paper-assistant/SKILL.md) 陪读论文、讨论难点并续写阅读笔记 · [paper-note](skills/paper-note/SKILL.md) 将共读记录整理或续写为正式笔记，完成归档 |
-| 配置与维护 | [skill-builder](skills/skill-builder/SKILL.md) 从经验或固定需求新建技能，试用并改进已有技能 · [setup-matt-pocock-skills](skills/setup-matt-pocock-skills/SKILL.md) 配置工程任务跟踪与领域文档 · [writing-for-agents](skills/writing-for-agents/SKILL.md) 编写技能与 Agent 指令 |
+| 需求与决策 | [grill-with-docs](skills/upstream/grill-with-docs/SKILL.md) 澄清需求并沉淀术语与 ADR · [grilling](skills/upstream/grilling/SKILL.md) 按轮次追问关键取舍 · [domain-modeling](skills/upstream/domain-modeling/SKILL.md) 维护术语和决策记录 · [wayfinder](skills/upstream/wayfinder/SKILL.md) 梳理跨会话决策依赖 |
+| 调研与设计 | [research](skills/upstream/research/SKILL.md) 查一手来源并留下带引用的研究笔记 · [prototype](skills/upstream/prototype/SKILL.md) 用原型检验逻辑或界面设计 · [codebase-design](skills/upstream/codebase-design/SKILL.md) 推敲深模块边界 · [improve-codebase-architecture](skills/upstream/improve-codebase-architecture/SKILL.md) 寻找架构改进点 |
+| 编码与调试 | [tdd](skills/upstream/tdd/SKILL.md) 用行为测试驱动实现 · [code-review](skills/upstream/code-review/SKILL.md) 按规范和需求双轴审查变更 · [diagnosing-bugs](skills/upstream/diagnosing-bugs/SKILL.md) 诊断复杂故障与性能退化 |
+| 协作与维护 | [triage](skills/upstream/triage/SKILL.md) 分类和核实待办请求 · [handoff](skills/upstream/handoff/SKILL.md) 交接会话 · [retro](skills/upstream/retro/SKILL.md) 复盘并改进 Agent 环境 · [teach](skills/upstream/teach/SKILL.md) 跨会话组织学习 · [setup-matt-pocock-skills](skills/upstream/setup-matt-pocock-skills/SKILL.md) 配置工程任务跟踪与领域文档 · [writing-for-agents](skills/upstream/writing-for-agents/SKILL.md) 编写技能与 Agent 指令 |
+
+### 3. Boundary · 边界待解耦技能（过渡桶，3 项）
+
+| 技能 | 调用方式 | 说明 |
+| --- | --- | --- |
+| [simplify](skills/boundary/simplify/SKILL.md) | 显式 | 用删除测试删减范围并定稿执行方案（待剥离 Notion／`to-pm` 耦合） |
+| [implement](skills/boundary/implement/SKILL.md) | 显式 | 按方案、Issue 或票内步骤实现软件（源自 Matt 改写，待剥离 Notion／`to-pm` 耦合） |
+| [implement-all](skills/boundary/implement-all/SKILL.md) | 显式 | 按依赖统筹整份软件方案的多任务并行实现与集成验收（源自 Matt `implement-spec` 改写，待剥离耦合） |
+
+### 4. Notion · 团队自用套件（不推荐社区默认安装，4 项）
+
+| 技能 | 调用方式 | 说明 |
+| --- | --- | --- |
+| [init-notion-project](skills/notion/init-notion-project/SKILL.md) | 显式 | 建立或补齐团队 Notion 项目主页框架 |
+| [to-notion](skills/notion/to-notion/SKILL.md) | 显式 | 在 Notion 原页编写待简化的候选方案、技术决策与阶段结论 |
+| [to-pm](skills/notion/to-pm/SKILL.md) | 显式 | 在 Notion 建立或维护 Issues／Milestones 双库、拆票与回写进展 |
+| [notion-workspace-rules](skills/notion/notion-workspace-rules/SKILL.md) | 隐式／显式 | 承载团队 Notion 项目布局与记录写入约定（供上述 Notion 技能按需调用） |
 
 [技能目录与产出](docs/skills.md) · [定制与贡献](CONTRIBUTING.md) · [来源与许可](SOURCES.md) · [验证记录](docs/validation.md)

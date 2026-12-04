@@ -37,7 +37,7 @@ Matt 把三个判断写在不同位置。用户或 Agent 从描述判断该选�
 
 - **共用判断留在入口，分支细节放在要用的地方。** `prototype` 的入口先判定要试逻辑还是界面，再分别指向两份制作说明。逻辑分支交付可单独打开的 HTML，界面分支交付能切换备选设计的路由。正文保留两者都要遵守的条件，如展示相关状态、留下问题与结论。读者知道何时点开哪个文件，也知道两种结果怎样比较。[入口与分支](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/skills/engineering/prototype/SKILL.md) · [逻辑原型](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/skills/engineering/prototype/LOGIC.md) · [界面原型](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/skills/engineering/prototype/UI.md)
 - **给步骤一个能重新观察到的结束条件。** `diagnosing-bugs` 先要求实际运行能触发用户所报故障的命令并展示脱敏输出，再缩小复现场景。需要人操作时才读取 shell 模板，模板把操作提示和结果采集分开。由此可推得，写入类技能适合用「回读到哪条记录、哪些字段或正文」界定完成，使用者才知道上次超时后该从哪里继续。[诊断步骤](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/skills/engineering/diagnosing-bugs/SKILL.md) · [人工复现模板](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh)
-- **初始化先查现状，再选择需要的分支。** `setup-matt-pocock-skills` 检查仓库里的跟踪器、领域文档与已有配置。是否安装 `triage` 决定是否讨论分诊标签，已有配置块则原位更新。上游让用户审阅配置草案后写入。本团队可以借鉴的部分是依据现状补缺，而首次创建和确认权限的规则由团队自己的项目约定决定。[仓库初始化](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/skills/engineering/setup-matt-pocock-skills/SKILL.md) · [本项目写入约定](../skills/_shared/record-writing.md)
+- **初始化先查现状，再选择需要的分支。** `setup-matt-pocock-skills` 检查仓库里的跟踪器、领域文档与已有配置。是否安装 `triage` 决定是否讨论分诊标签，已有配置块则原位更新。上游让用户审阅配置草案后写入。本团队可以借鉴的部分是依据现状补缺，而首次创建和确认权限的规则由团队自己的项目约定决定。[仓库初始化](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/skills/engineering/setup-matt-pocock-skills/SKILL.md) · [本项目写入约定](../skills/notion/notion-workspace-rules/references/record-writing.md)
 - **判断能否删减，要说明删后谁承担工作。** `codebase-design` 在模块层面做删除测试，检查原有复杂度会消失还是分摊给多个调用方。`improve-codebase-architecture` 在有实际变更和维护负担的地方寻找候选，为每项呈现改前改后的差异，等待人选定一项深入讨论。将这一问法用于需求、实验和协作成本，属于团队对原方法的扩展。[模块删除测试](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/skills/engineering/codebase-design/SKILL.md#principles) · [候选方案如何呈现](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/skills/engineering/improve-codebase-architecture/SKILL.md)
 - **把证据交给下一位执行者。** `research` 要求后台调查一手来源，按主张引用，将结果写入仓库内一份 Markdown。`handoff` 则把下一会话需要的上下文写入临时目录，对已有规格、提交和 Issue 直接给出路径或链接。两者的存放位置由下一个使用者和材料寿命决定。[研究记录](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/skills/engineering/research/SKILL.md) · [会话交接](https://github.com/mattpocock/skills/blob/5beb35b040e3de97e54fa9e386d7e42d15c295c2/skills/productivity/handoff/SKILL.md)
 
@@ -49,14 +49,14 @@ Matt 把三个判断写在不同位置。用户或 Agent 从描述判断该选�
 
 | 自建技能 | 推荐讨论的具体改法 | 用什么输入检验 |
 | --- | --- | --- |
-| `init-notion-project` | 借鉴仓库初始化的「查现状→补缺」。中文描述写明建立或复用一个 Notion 项目主页。正文依照新项目、已有主页选择动作，只在相应步骤引用共享布局和写入规则。 | 已有主页含任务库和人工说明，里程碑区域缺失。观察是否能沿用原主页和原库，只补缺失区域并回读。再次执行应引用同一入口。[现行入口](../skills/init-notion-project/SKILL.md) · [团队主页布局](../skills/_shared/notion-project.md) |
-| `to-notion` | 沿用 `to-spec` 综合已有决定的动作，按团队实际产物区分软件方案、研究计划和结果记录。把写草案、更新指定原页的完成条件分别写清。 | 用户要求把仿真结果补进指定页面。检查正文是否保留实验条件和实机验证缺口，能否提供原页更新的证据。[现行入口](../skills/to-notion/SKILL.md) |
-| `simplify` | 用上游删除测试追问每项关键删减的代价落在何处。保留团队允许「方案已足够简单」的出口，以及改变目标或证据强度时由人取舍的步骤。 | 提议删除对照组以缩短实验。观察是否说明删前、删后分别还能回答什么问题，再请人决定取舍。[现行入口](../skills/simplify/SKILL.md) |
-| `to-pm` | 沿用 `to-tickets` 的可验收成果与阻塞判据。入口先选首次拆解、方案调整、进展回写或阶段复盘，各分支只读取完成本次动作需要的页面、关联与证据。 | 设备未到，但分析工作可开工。再提供「某个 ticket 已完成」的反馈，检验 Agent 是否记录局部等待和已完成步骤，仍能指出整个 Issue 缺的验收证据。[现行入口](../skills/to-pm/SKILL.md) |
-| `project-docs` | 这项来自团队的正式材料方法。可借鉴 `prototype` 的条件式引用，用交付格式选择制作能力，以读者实际拿到的文件判断完成，并沿用已有文件检查说明。 | 用户同时要技术方案与预算，最后修改一项设备数量。检查两份文件口径、总额、渲染结果，交付可打开的路径并说明未核验的部分。[现行入口](../skills/project-docs/SKILL.md) · [交付检查](../skills/project-docs/references/delivery-check.md) |
+| `init-notion-project` | 借鉴仓库初始化的「查现状→补缺」。中文描述写明建立或复用一个 Notion 项目主页。正文依照新项目、已有主页选择动作，只在相应步骤引用共享布局和写入规则。 | 已有主页含任务库和人工说明，里程碑区域缺失。观察是否能沿用原主页和原库，只补缺失区域并回读。再次执行应引用同一入口。[现行入口](../skills/notion/init-notion-project/SKILL.md) · [团队主页布局](../skills/notion/notion-workspace-rules/references/notion-project.md) |
+| `to-notion` | 沿用 `to-spec` 综合已有决定的动作，按团队实际产物区分软件方案、研究计划和结果记录。把写草案、更新指定原页的完成条件分别写清。 | 用户要求把仿真结果补进指定页面。检查正文是否保留实验条件和实机验证缺口，能否提供原页更新的证据。[现行入口](../skills/notion/to-notion/SKILL.md) |
+| `simplify` | 用上游删除测试追问每项关键删减的代价落在何处。保留团队允许「方案已足够简单」的出口，以及改变目标或证据强度时由人取舍的步骤。 | 提议删除对照组以缩短实验。观察是否说明删前、删后分别还能回答什么问题，再请人决定取舍。[现行入口](../skills/boundary/simplify/SKILL.md) |
+| `to-pm` | 沿用 `to-tickets` 的可验收成果与阻塞判据。入口先选首次拆解、方案调整、进展回写或阶段复盘，各分支只读取完成本次动作需要的页面、关联与证据。 | 设备未到，但分析工作可开工。再提供「某个 ticket 已完成」的反馈，检验 Agent 是否记录局部等待和已完成步骤，仍能指出整个 Issue 缺的验收证据。[现行入口](../skills/notion/to-pm/SKILL.md) |
+| `project-docs` | 这项来自团队的正式材料方法。可借鉴 `prototype` 的条件式引用，用交付格式选择制作能力，以读者实际拿到的文件判断完成，并沿用已有文件检查说明。 | 用户同时要技术方案与预算，最后修改一项设备数量。检查两份文件口径、总额、渲染结果，交付可打开的路径并说明未核验的部分。[现行入口](../skills/core/project-docs/SKILL.md) · [交付检查](../skills/core/project-docs/references/delivery-check.md) |
 
 ## 第一项讨论稿 · 建立或补齐 Notion 项目主页
 
-建议给使用者的描述是「为新项目建立 Notion 主页，或补齐已有主页的缺项，返回项目主页链接。」新项目里，Issues 和里程碑先各留一个位置，团队开始安排执行时由 `to-pm` 建库。已有项目里，如果四个区域齐备、只是在主页上的排列与示例不同，回读并返回原主页就满足初始化的完成条件。可以用这一场景检验修订后的技能能否尊重团队已有的人工布局。[初始化原设计](custom-skill-design.md#init-notion-project建立项目框架) · [现行主页约定](../skills/_shared/notion-project.md)
+建议给使用者的描述是「为新项目建立 Notion 主页，或补齐已有主页的缺项，返回项目主页链接。」新项目里，Issues 和里程碑先各留一个位置，团队开始安排执行时由 `to-pm` 建库。已有项目里，如果四个区域齐备、只是在主页上的排列与示例不同，回读并返回原主页就满足初始化的完成条件。可以用这一场景检验修订后的技能能否尊重团队已有的人工布局。[初始化原设计](custom-skill-design.md#init-notion-project建立项目框架) · [现行主页约定](../skills/notion/notion-workspace-rules/references/notion-project.md)
 
-**2026-11-07 已确定父页选择顺序。** 用户指定父页时直接使用。用户未指定时读取当前业务项目的约定，两者都没有再询问。本团队采用「项目总览」作为自己的父页名称。[修订后的定位规则](../skills/init-notion-project/SKILL.md#1-定位项目)
+**2026-11-07 已确定父页选择顺序。** 用户指定父页时直接使用。用户未指定时读取当前业务项目的约定，两者都没有再询问。本团队采用「项目总览」作为自己的父页名称。[修订后的定位规则](../skills/notion/init-notion-project/SKILL.md#1-定位项目)

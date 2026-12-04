@@ -1,0 +1,18 @@
+# Core · 自建通用技能（开源核心）
+
+本桶收录团队自建、不依赖特定项目管理平台的通用技能，是本仓库对外开源的核心部分。每项技能均保持单技能自包含，可直接通过 DeepSeek Harness（DSH）、`npx skills@latest add` 或 `python3 scripts/install.py --pack core` 安装。
+
+## 仅由人显式调用（User-invoked）
+
+设置 `disable-model-invocation: true`（DSH / Agent Skills）与 `policy.allow_implicit_invocation: false`（Codex），仅由用户点名启动。
+
+- **[project-docs](./project-docs/SKILL.md)**：将项目证据制作成可独立阅读的正式方案、报告、演示文稿或预算，并检查最终交付文件。
+- **[skill-builder](./skill-builder/SKILL.md)**：从使用经验或固定需求新建技能，或根据反馈修订已有技能，并用具体任务检验效果。
+
+## 允许模型或人调用（Model-invoked）
+
+允许 Agent 按当前任务自主选用，也可由用户直接点名。
+
+- **[paper-assistant](./paper-assistant/SKILL.md)**：陪读指定论文，重建作者论证，用原文和可手算例子讲清难点，主持讨论并续写阅读笔记。
+- **[paper-note](./paper-note/SKILL.md)**：将论文共读记录、讨论和已有草稿整理或续写为正式阅读笔记，按存放处 README 完成保存与索引维护。
+- **[ppt-creater](./ppt-creater/SKILL.md)**：规划、制作和修改可编辑演示稿，贯通资料整理、叙事分镜、视觉设计与交付检查。

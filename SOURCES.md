@@ -6,11 +6,11 @@
 
 | 来源 | 包含的技能 |
 | --- | --- |
-| 维护者工作流 | init-notion-project、to-notion、simplify、to-pm、project-docs，另含 `_shared/` 的项目布局与写入约定 |
+| 维护者工作流 | init-notion-project、to-notion、simplify、to-pm、project-docs，另含原 `_shared/` 的项目布局与写入约定（现已封装为 `notion-workspace-rules`） |
 | Matt Pocock · engineering | code-review、codebase-design、diagnosing-bugs、domain-modeling、grill-with-docs、implement、implement-spec、improve-codebase-architecture、prototype、research、retro、setup-matt-pocock-skills、tdd、triage、wayfinder |
 | Matt Pocock · productivity | grilling、handoff、teach、writing-for-agents |
 
-19 项技能按个人工作流采用的版本迁入。导入时将每项的全部相对路径和 Git blob 哈希与上游提交 `5beb35b040e3de97e54fa9e386d7e42d15c295c2` 的文件树核对，60 个文件全部一致。上游按用途分组，本项目在 `skills/` 下按技能名平铺。Matt Pocock 的版权声明和 MIT 许可全文随这些文件保留。[固定版本源码](https://github.com/mattpocock/skills/tree/5beb35b040e3de97e54fa9e386d7e42d15c295c2) · [上游许可副本](licenses/mattpocock-skills-MIT.txt)
+19 项技能按个人工作流采用的版本迁入。导入时将每项的全部相对路径和 Git blob 哈希与上游提交 `5beb35b040e3de97e54fa9e386d7e42d15c295c2` 的文件树核对，60 个文件全部一致。Matt Pocock 的版权声明和 MIT 许可全文随这些文件保留。[固定版本源码](https://github.com/mattpocock/skills/tree/5beb35b040e3de97e54fa9e386d7e42d15c295c2) · [上游许可副本](licenses/mattpocock-skills-MIT.txt)
 
 ## 工作流和设计依据
 
@@ -24,14 +24,12 @@ to-notion 借鉴 to-spec 综合已有讨论的做法，to-pm 沿用 to-tickets �
 
 ## 后续修订
 
-V0.24 收录维护者新建的 [paper-note](skills/paper-note/SKILL.md)，团队自建技能增至 9 项，全库共 28 项。本次导入技能正文与调用配置共 2 个文件，按项目约定将 Codex 显示名统一为 `paper-note`。技能支持按任务自动选用，也可点名调用。它承接论文共读后的成稿、阶段性归档和已有笔记更新，保存位置、命名、索引及工具遵循本次请求和笔记存放处的 README。
-
-V0.23 收录维护者新建的 [ppt-creater](skills/ppt-creater/SKILL.md)，团队自建技能增至 8 项，全库共 27 项。本次导入入口、三份参考、调用配置和 PPTX 盘点脚本共 6 个文件，按项目约定将 Codex 显示名统一为 `ppt-creater`。技能支持按任务自动选用，也可点名调用；正式材料入口 `project-docs` 接入其演示稿流程。实际制作、渲染与图像生成能力由运行环境提供。
-
-V0.22 新增两项团队自建技能。[skill-builder](skills/skill-builder/SKILL.md) 来自团队修订及试用技能的实践；[paper-assistant](skills/paper-assistant/SKILL.md) 来自团队根据 Andrej Karpathy 阅读法整理的论文陪读流程。本版统一以英文调用名作为 Codex 显示名，并支持沿用已有 Notion 项目的版式与看板设置。
-
-V0.21 将上游 `implement-spec` 更名为本项目的 [implement-all](skills/implement-all/SKILL.md)，负责跨 Issue 调度与集成验收。[implement](skills/implement/SKILL.md) 承接单张 Issue 或其中一步。上表和导入快照保留上游原名。
+- **2026-12-04 · 仓库分层与单技能自包含重构（第 1 步）**：借鉴 `mattpocock/skills` 的两层物理分桶与单技能自包含约定，将 `skills/` 重组为 `core/`（5 项自建通用技能，开源核心）、`upstream/`（17 项 Matt 原版）、`boundary/`（3 项待解耦过渡技能）和 `notion/`（4 项 Notion 强绑定自用套件）。原顶层 `skills/_shared/` 封装为 `skills/notion/notion-workspace-rules/`（含 `references/notion-project.md` 与 `references/record-writing.md`），消除全部技能的跨目录 `../` 硬链接。安装脚本改为默认仅安装 `--pack core`，主力支持 DeepSeek Harness（DSH）等合规工具，并新增本机软链脚本 `scripts/link-skills.sh`。
+- **V0.24**：收录维护者新建的 [paper-note](skills/core/paper-note/SKILL.md)，团队自建技能增至 9 项，全库共 28 项。本次导入技能正文与调用配置共 2 个文件，按项目约定将 Codex 显示名统一为 `paper-note`。技能支持按任务自动选用，也可点名调用。它承接论文共读后的成稿、阶段性归档和已有笔记更新，保存位置、命名、索引及工具遵循本次请求和笔记存放处的 README。
+- **V0.23**：收录维护者新建的 [ppt-creater](skills/core/ppt-creater/SKILL.md)，团队自建技能增至 8 项，全库共 27 项。本次导入入口、三份参考、调用配置和 PPTX 盘点脚本共 6 个文件，按项目约定将 Codex 显示名统一为 `ppt-creater`。技能支持按任务自动选用，也可点名调用；正式材料入口 `project-docs` 接入其演示稿流程。实际制作、渲染与图像生成能力由运行环境提供。
+- **V0.22**：新增两项团队自建技能。[skill-builder](skills/core/skill-builder/SKILL.md) 来自团队修订及试用技能的实践；[paper-assistant](skills/core/paper-assistant/SKILL.md) 来自团队根据 Andrej Karpathy 阅读法整理的论文陪读流程。本版统一以英文调用名作为 Codex 显示名，并支持沿用已有 Notion 项目的版式与看板设置。
+- **V0.21**：将上游 `implement-spec` 更名为本项目的 [implement-all](skills/boundary/implement-all/SKILL.md)，负责跨 Issue 调度与集成验收。[implement](skills/boundary/implement/SKILL.md) 承接单张 Issue 或其中一步。上表和导入快照保留上游原名。
 
 每项导入技能都在本项目内继续维护。中文化时保留作者与许可，记录翻译之外的行为变化；可用文件清单或上游固定版本回看修订前内容。项目自有内容的发行许可和公开发布方式另行确定。
 
-首次跨工具适配在五项自建技能的 `SKILL.md` 中补齐了 `disable-model-invocation: true`，使读取该字段的客户端也能沿用项目的显式调用约定。原始 SHA-256 清单保留作对照。安装脚本把上游许可随技能复制到目标的 `_shared/`。
+首次跨工具适配在五项自建技能的 `SKILL.md` 中补齐了 `disable-model-invocation: true`，使读取该字段的客户端也能沿用项目的显式调用约定。原始 SHA-256 清单保留作对照。安装包含 Matt 衍生技能的包（`upstream`／`boundary`）时，安装脚本会将上游许可副本一并复制到目标目录。

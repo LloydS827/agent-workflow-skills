@@ -1,30 +1,47 @@
 # 技能目录
 
-**主流程**　澄清需求 → 首次初始化 → 形成方案 → 简化 → 组织执行 → 按任务实施与验收。研究可以穿插各环节。执行证据回到原 Issue，改变技术路线的结论回到原方案。
+本库按职责与耦合程度分为四个物理分桶（`skills/<bucket>/<skill-name>/SKILL.md`），所有技能保持单技能自包含。每个桶下的 `README.md` 同步列出显式与隐式调用分类。
 
-| 要做的事 | 项目内入口 | 交给下一步的成果 |
-| --- | --- | --- |
-| 澄清日常需求 | [grill-with-docs](../skills/grill-with-docs/SKILL.md) | 已决定的目标、术语、约束和未决问题 |
-| 跨会话梳理复杂问题 | [wayfinder](../skills/wayfinder/SKILL.md) | 决策地图及有依赖关系的子 Issue |
-| 为项目建立入口 | [init-notion-project](../skills/init-notion-project/SKILL.md) | Notion 项目主页和必要区域 |
-| 把共识写成方案 | [to-notion](../skills/to-notion/SKILL.md) | 可供简化的候选方案，或已回读的项目证据记录 |
-| 判断哪些工作值得做 | [simplify](../skills/simplify/SKILL.md) | 只审查时给建议；定稿时给出本轮可执行范围与验收条件 |
-| 拆解或调整执行安排、回写进展、复盘阶段 | [to-pm](../skills/to-pm/SKILL.md) | 从简化定稿拆出的 Issue 与 ticket、原任务反馈或阶段结论 |
-| 实现软件行为 | [implement](../skills/implement/SKILL.md) | 指定范围的实现、测试、代码审查与可回写原票的证据 |
-| 调查技术问题 | [research](../skills/research/SKILL.md) | 带一手来源的研究记录 |
-| 交付报告、汇报或预算 | [project-docs](../skills/project-docs/SKILL.md) | 外部读者可独立使用、按指定格式检查过的材料 |
-| 规划、制作或修订演示稿 | [ppt-creater](../skills/ppt-creater/SKILL.md) | 按受众与用途组织、经过内容和视觉检查的可编辑演示稿；只讨论大纲时交付对应草稿 |
+## 1. Core · 自建通用技能（开源核心，5 项）
 
-**补充入口与支撑技能**
+不依赖特定项目管理工具，默认通过 `--pack core` 安装。详见 [core/README.md](../skills/core/README.md)。
+
+| 要做的事 | 项目内入口 | 调用方式 | 交给下一步的成果 |
+| --- | --- | --- | --- |
+| 交付报告、汇报或预算 | [project-docs](../skills/core/project-docs/SKILL.md) | 显式 | 外部读者可独立使用、按指定格式检查过的正式材料 |
+| 新建或修订技能 | [skill-builder](../skills/core/skill-builder/SKILL.md) | 显式 | 可试用的技能入口、调用示例与对照验证结果 |
+| 精读并讨论论文 | [paper-assistant](../skills/core/paper-assistant/SKILL.md) | 隐式／显式 | 按读者进度解构的论文逻辑链、讨论台账与续读笔记 |
+| 整理或续写正式论文笔记 | [paper-note](../skills/core/paper-note/SKILL.md) | 隐式／显式 | 按速览、阅读笔记、关键链接归档并维护索引的正式笔记 |
+| 规划、制作或修订演示稿 | [ppt-creater](../skills/core/ppt-creater/SKILL.md) | 隐式／显式 | 经过内容、视觉与可编辑性检查的演示稿（或大纲草稿） |
+
+## 2. Upstream · 源自 Matt Pocock 的原版技能（17 项）
+
+保持上游英文原版与 MIT 许可，后续从中挑选核心工程技能进行汉化与优化。详见 [upstream/README.md](../skills/upstream/README.md)。
 
 | 场景 | 项目内技能 |
 | --- | --- |
-| 澄清与记录 | [grilling](../skills/grilling/SKILL.md) 按轮次追问，[domain-modeling](../skills/domain-modeling/SKILL.md) 维护术语与关键决策 |
-| 验证设计想法 | [prototype](../skills/prototype/SKILL.md) 用原型检验交互或状态规则，[codebase-design](../skills/codebase-design/SKILL.md) 推敲模块接口 |
-| 检查实现 | [tdd](../skills/tdd/SKILL.md) 用行为测试驱动实现，[code-review](../skills/code-review/SKILL.md) 审查规范与需求符合度，[diagnosing-bugs](../skills/diagnosing-bugs/SKILL.md) 诊断故障和性能退化 |
-| 组织工程工作 | [triage](../skills/triage/SKILL.md) 分类已有请求，[implement-all](../skills/implement-all/SKILL.md) 核对原票和项目证据，安排并行实现并集成验收，[improve-codebase-architecture](../skills/improve-codebase-architecture/SKILL.md) 选择结构改进点 |
-| 论文精读 | [paper-assistant](../skills/paper-assistant/SKILL.md) 按读者进度解构论文，围绕原文讨论并续写阅读笔记 |
-| 论文笔记成稿 | [paper-note](../skills/paper-note/SKILL.md) 将已有共读记录按速览、阅读笔记、关键链接整理，保留读者判断、证据和未决问题，按保存约定归档或续写 |
-| 学习与交接 | [teach](../skills/teach/SKILL.md) 组织学习，[handoff](../skills/handoff/SKILL.md) 交接会话，[retro](../skills/retro/SKILL.md) 从实践中改进工具和指令 |
-| 配置与维护 | [setup-matt-pocock-skills](../skills/setup-matt-pocock-skills/SKILL.md) 配置工程项目的 tracker 与领域文档，[writing-for-agents](../skills/writing-for-agents/SKILL.md) 编写技能与 Agent 指令 |
-| 技能建设 | 显式调用 [skill-builder](../skills/skill-builder/SKILL.md)，从经验或固定需求新建技能，或针对已有技能的反馈做修订和试用 |
+| 澄清需求与决策 | [grill-with-docs](../skills/upstream/grill-with-docs/SKILL.md)（显式）澄清需求并记录术语与 ADR · [grilling](../skills/upstream/grilling/SKILL.md) 按轮次追问 · [domain-modeling](../skills/upstream/domain-modeling/SKILL.md) 维护术语与持久决定 · [wayfinder](../skills/upstream/wayfinder/SKILL.md)（显式）跨会话梳理复杂决策依赖 |
+| 调研与设计 | [research](../skills/upstream/research/SKILL.md) 查一手来源并留下带引用笔记 · [prototype](../skills/upstream/prototype/SKILL.md) 用原型检验逻辑或界面 · [codebase-design](../skills/upstream/codebase-design/SKILL.md) 推敲深模块接口 · [improve-codebase-architecture](../skills/upstream/improve-codebase-architecture/SKILL.md)（显式）寻找结构改进点 |
+| 实现检查与调试 | [tdd](../skills/upstream/tdd/SKILL.md) 用行为测试驱动实现 · [code-review](../skills/upstream/code-review/SKILL.md) 按规范与需求双轴审查变更 · [diagnosing-bugs](../skills/upstream/diagnosing-bugs/SKILL.md) 诊断故障与性能退化 |
+| 协作、学习与维护 | [triage](../skills/upstream/triage/SKILL.md)（显式）分类核实待办请求 · [handoff](../skills/upstream/handoff/SKILL.md)（显式）交接会话 · [retro](../skills/upstream/retro/SKILL.md)（显式）复盘并改进 Agent 环境 · [teach](../skills/upstream/teach/SKILL.md)（显式）组织跨会话学习 · [setup-matt-pocock-skills](../skills/upstream/setup-matt-pocock-skills/SKILL.md)（显式）配置工程 tracker 与领域文档 · [writing-for-agents](../skills/upstream/writing-for-agents/SKILL.md) 编写技能与 Agent 指令 |
+
+## 3. Boundary · 边界待解耦技能（过渡桶，3 项）
+
+方法论通用但当前仍包含 Notion／`to-pm` 耦合，计划在重构后续步骤完成解耦后迁入正式开源桶。详见 [boundary/README.md](../skills/boundary/README.md)。
+
+| 要做的事 | 项目内入口 | 调用方式 | 交给下一步的成果 |
+| --- | --- | --- | --- |
+| 判断哪些工作值得做 | [simplify](../skills/boundary/simplify/SKILL.md) | 显式 | 经删除测试定稿的可执行范围、验收条件与延后依据 |
+| 实现单项软件行为 | [implement](../skills/boundary/implement/SKILL.md) | 显式 | 指定范围的实现、测试、代码审查与可回写原任务的证据 |
+| 统筹整份软件方案 | [implement-all](../skills/boundary/implement-all/SKILL.md) | 显式 | 核对原票与现状后的并行调度、集成版本与整体验收报告 |
+
+## 4. Notion · 团队自用套件（4 项，不推荐社区默认安装）
+
+强依赖 Notion MCP 与本团队项目主页／双库约定，仅按需通过 `--pack notion` 自用安装。详见 [notion/README.md](../skills/notion/README.md)。
+
+| 要做的事 | 项目内入口 | 调用方式 | 交给下一步的成果 |
+| --- | --- | --- | --- |
+| 为项目建立 Notion 入口 | [init-notion-project](../skills/notion/init-notion-project/SKILL.md) | 显式 | Notion 项目主页和预留区域 |
+| 把共识写成 Notion 方案 | [to-notion](../skills/notion/to-notion/SKILL.md) | 显式 | 可供简化的候选方案，或已回读的项目证据记录 |
+| 拆解执行、回写与复盘 | [to-pm](../skills/notion/to-pm/SKILL.md) | 显式 | 从简化定稿拆出的 Issue 与 ticket、进展反馈或阶段结论 |
+| 查阅 Notion 布局与写入规则 | [notion-workspace-rules](../skills/notion/notion-workspace-rules/SKILL.md) | 隐式／显式 | 团队 Notion 主页四区布局、双库结构与记录写入回读约定 |

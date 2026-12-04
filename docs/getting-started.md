@@ -4,11 +4,11 @@
 
 按 [README 的安装说明](../README.md#安装)把技能装进目标项目，再在 Agent 中打开这个项目。试用修订版本时，确认选中的入口来自刚安装的目录。对于按路径读取的工具，用「读取 `team-skills/<技能名>/SKILL.md`」启动，相互调用的技能也从同一目录读取。下文给出的是技能名。
 
-只做需求澄清时可以直接使用 [grill-with-docs](../skills/grill-with-docs/SKILL.md)。需要跨会话推进多个相互依赖的决定时选 [wayfinder](../skills/wayfinder/SKILL.md)，提前明确目标工程的 tracker。要访问 Notion，先在 Agent 中启用 Notion 插件或配置 Notion MCP，并完成工作区授权。告诉 Agent 页面名称即可开始查找，有现成链接也可直接用。新项目优先使用你指定的父页，其次沿用当前业务项目的位置约定。
+只做需求澄清时可以直接使用 [grill-with-docs](../skills/upstream/grill-with-docs/SKILL.md)。需要跨会话推进多个相互依赖的决定时选 [wayfinder](../skills/upstream/wayfinder/SKILL.md)，提前明确目标工程的 tracker。要访问 Notion，先在 Agent 中启用 Notion 插件或配置 Notion MCP，并完成工作区授权。告诉 Agent 页面名称即可开始查找，有现成链接也可直接用。新项目优先使用你指定的父页，其次沿用当前业务项目的位置约定。
 
 ## 手动复制安装
 
-从 GitHub 下载并解压整个技能库。在业务项目中创建 README 对应的技能目录，把本库 `skills/` 里面的所有文件夹复制进去，包括 `_shared/`。再将 [Matt 的许可文件](../licenses/mattpocock-skills-MIT.txt) 放到目标 `_shared/` 下。安装后应能直接找到 `目标技能目录/to-notion/SKILL.md`。已有同名内容先比较，保留团队的修改。
+从 GitHub 下载并解压整个技能库。在业务项目中创建 README 对应的技能目录，将需要使用的分桶（推荐默认仅复制 `skills/core/` 下的各个技能文件夹；需要上游原版或自用 Notion 套件时再复制对应分桶下的技能文件夹）平铺复制到目标技能目录。若复制了 `upstream/` 或 `boundary/` 中的技能，一并将 [Matt 的许可文件](../licenses/mattpocock-skills-MIT.txt) 放到目标目录下。安装后应能直接找到 `目标技能目录/<技能名>/SKILL.md`。已有同名内容先比较，保留团队的修改。
 
 ## 工具与调用
 
@@ -16,7 +16,7 @@
 | --- | --- |
 | Codex | 输入 `$` 后按英文调用名选择技能，例如 `$paper-assistant`。同名时选择来自业务项目的版本。[官方说明](https://learn.chatgpt.com/docs/build-skills) |
 | WorkBuddy | 在本地项目会话中点名技能。自动发现仍需在桌面端验证，找不到时直接要求读取 `.codebuddy/skills/to-notion/SKILL.md`。[项目配置说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Project) |
-| DeepSeek Harness | 输入 `/to-notion`。Git 项目安装到仓库根目录，支持 `.dsh/skills/` 与 `.agents/skills/`。[目录规则](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md) · [调用方式](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/tool-skill/README.md) |
+| DeepSeek Harness（DSH） | 输入 `/<技能名>`（如 `/paper-note`）。支持 `.dsh/skills/`、`.agents/skills/`，或直接在配置中将 `customSkillDirs` 指向本库的 `skills/core`。[目录规则](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md) · [调用方式](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/tool-skill/README.md) |
 | 其他文件型 Agent | 要求读取 `team-skills/to-notion/SKILL.md` 并依照说明执行，配套技能与共享参考也从同一目录读取。 |
 
 ## 从讨论走到执行安排
@@ -29,11 +29,11 @@
 
 ## 推进一个已领取的任务
 
-- **软件**　读取 [implement](../skills/implement/SKILL.md)，例如「请用 implement 领取 QUEUE-017 的第一步，把提交、验证结果和剩余条件交给 to-pm」。Agent 会按业务项目约定查原票与执行版，按指定范围审查交付。需同步回写时可在同一请求中交办。
-- **整份软件方案**　需要协调多张原票时，用 [implement-all](../skills/implement-all/SKILL.md)。例如「请执行这份已定稿的方案。先告诉我哪些成果已有证据、哪些 Issue 可并行、哪些还缺输入，然后按顺序实施并集成验收。」只需梳理顺序时可明确说「这轮只给执行安排」。
-- **调查**　读取 [research](../skills/research/SKILL.md)，给出问题和要支撑的决定，保留一手来源与研究记录。
-- **正式材料**　读取 [project-docs](../skills/project-docs/SKILL.md)，给出读者、用途、已有依据和格式要求。
-- **演示稿**　读取 [ppt-creater](../skills/ppt-creater/SKILL.md)，给出受众、汇报目的、资料、页数或时长，以及交付格式和位置。例如「请用 ppt-creater，根据这些材料制作一份面向技术评审的 8 页可编辑 PPTX，保存到项目交付目录，并检查内容、版式和可编辑性」。只讨论大纲时明确说明；续改时提供当前文件及修改要求。
+- **软件**　读取 [implement](../skills/boundary/implement/SKILL.md)，例如「请用 implement 领取 QUEUE-017 的第一步，把提交、验证结果和剩余条件交给 to-pm」。Agent 会按业务项目约定查原票与执行版，按指定范围审查交付。需同步回写时可在同一请求中交办。
+- **整份软件方案**　需要协调多张原票时，用 [implement-all](../skills/boundary/implement-all/SKILL.md)。例如「请执行这份已定稿的方案。先告诉我哪些成果已有证据、哪些 Issue 可并行、哪些还缺输入，然后按顺序实施并集成验收。」只需梳理顺序时可明确说「这轮只给执行安排」。
+- **调查**　读取 [research](../skills/upstream/research/SKILL.md)，给出问题和要支撑的决定，保留一手来源与研究记录。
+- **正式材料**　读取 [project-docs](../skills/core/project-docs/SKILL.md)，给出读者、用途、已有依据和格式要求。
+- **演示稿**　读取 [ppt-creater](../skills/core/ppt-creater/SKILL.md)，给出受众、汇报目的、资料、页数或时长，以及交付格式和位置。例如「请用 ppt-creater，根据这些材料制作一份面向技术评审的 8 页可编辑 PPTX，保存到项目交付目录，并检查内容、版式和可编辑性」。只讨论大纲时明确说明；续改时提供当前文件及修改要求。
 
 完成后可这样交回结果：
 
@@ -41,7 +41,7 @@
 
 ## 从论文共读到正式笔记
 
-阅读讲解、论文解构和继续讨论用 [paper-assistant](../skills/paper-assistant/SKILL.md)。准备阶段性归档或整理已有草稿时，用 [paper-note](../skills/paper-note/SKILL.md)，提供共读材料和笔记存放位置。
+阅读讲解、论文解构和继续讨论用 [paper-assistant](../skills/core/paper-assistant/SKILL.md)。准备阶段性归档或整理已有草稿时，用 [paper-note](../skills/core/paper-note/SKILL.md)，提供共读材料和笔记存放位置。
 
 > 请用 paper-note，将这篇论文的共读记录整理成正式阅读笔记。先读取 [笔记存放位置] 的 README，按其中约定保存并维护索引。已有笔记是 [文件或链接]，保留我的原话和手动批注，只整理我们实际读过、讨论过的范围。
 
@@ -49,7 +49,7 @@
 
 ## 团队如何更新
 
-从新版技能库的根目录运行原安装命令，加上 `--check`。例如 Codex 项目可执行 `python3 scripts/install.py "../我的项目/.agents/skills" --check`。检查只读取文件。若只是缺失文件，重跑安装命令就会补齐。若有同名文件内容不同，脚本会在写入前列出冲突。
+从新版技能库的根目录运行原安装命令，加上 `--check`。例如 DSH 项目可执行 `python3 scripts/install.py "../我的项目/.dsh/skills" --pack core --check`（Codex 项目把目录换成 `.agents/skills`，安装多包时传入相同的 `--pack`）。检查只读取文件。若只是缺失文件，重跑安装命令就会补齐。若有同名文件内容不同，脚本会在写入前列出冲突。
 
 有冲突时，先把新版安装到一个临时空目录，将差异与业务项目的已安装版本比较。保留团队定制，合并希望采用的改动，确认上游已删除的文件是否也应在项目中移除。用原来的试用请求复验后，在业务仓库中记录此次更新。安装器只补文件，其他组件和旧文件由项目维护者决定是否保留。
 
@@ -57,10 +57,10 @@ V0.21 起，整份软件方案改用 `$implement-all`，单张 Issue 或票内�
 
 正式文档技能统一叫 `project-docs`。曾单独安装 `formal-project-docs` 的成员，在核对新版后把旧目录移到技能目录之外备份，并将个人调用改为 `$project-docs`。
 
-只支持单技能上传的客户端需要每个包自带它使用的参考文件。部分技能会读取兄弟目录 `_shared/`，逐个上传原始文件夹会丢失这些引用。可读本地项目时，优先采用 README 中的整套安装方式。
+现在全部技能均已改为**单技能自包含**（不再依赖外部 `_shared/` 兄弟目录）。仅支持单技能上传的客户端直接上传对应技能文件夹即可；若团队自用 Notion 套件，需将 `notion-workspace-rules` 与 `init-notion-project`／`to-notion`／`to-pm` 一并安装。可读本地项目时，仍优先采用 README 中的按包安装或 DSH `customSkillDirs` 挂载方式。
 
 ## 运行环境
 
 Notion 写入需要页面、数据库、关系和视图的相应权限。缺少写入能力时交付标明状态的草案。研究、审查与并行实现按各自方法使用子 Agent；实现还需代码执行、测试和版本管理工具。生成 Word、演示文稿、表格或 PDF 时，需要相应的制作与渲染工具。本机安装、云端安装和按路径读取是三种不同的使用条件，分别验证。
 
-`ppt-creater` 提供内容规划、视觉设计与交付检查的方法，实际制作使用当前环境的演示文稿能力（如 `presentations`）。本地文件任务通过可用的工作区依赖工具定位运行库，生成配图时还需图像生成能力。随附的 `scripts/inspect_pptx.py` 仅依赖 Python 标准库，可盘点原生文字与对象数量、核对名称覆盖；视觉和可编辑性检查还需查看实际交付物。运行示例见[检查与交付](../skills/ppt-creater/references/review-delivery.md)。
+`ppt-creater` 提供内容规划、视觉设计与交付检查的方法，实际制作使用当前环境的演示文稿能力（如 `presentations`）。本地文件任务通过可用的工作区依赖工具定位运行库，生成配图时还需图像生成能力。随附的 `scripts/inspect_pptx.py` 仅依赖 Python 标准库，可盘点原生文字与对象数量、核对名称覆盖；视觉和可编辑性检查还需查看实际交付物。运行示例见[检查与交付](../skills/core/ppt-creater/references/review-delivery.md)。
