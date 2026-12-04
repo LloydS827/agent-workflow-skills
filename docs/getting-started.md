@@ -16,7 +16,7 @@
 | --- | --- |
 | Codex | 输入 `$` 后按英文调用名选择技能，例如 `$cav-paper-assistant`。同名时选择来自业务项目的版本。[官方说明](https://learn.chatgpt.com/docs/build-skills) |
 | WorkBuddy | 在本地项目会话中点名技能。自动发现仍需在桌面端验证，找不到时直接要求读取 `.codebuddy/skills/to-notion/SKILL.md`。[项目配置说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Project) |
-| DeepSeek Harness（DSH） | 输入 `/<技能名>`（如 `/paper-note`）。支持 `.dsh/skills/`、`.agents/skills/`，或直接在配置中将 `customSkillDirs` 指向本库的 `skills/core`。[目录规则](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md) · [调用方式](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/tool-skill/README.md) |
+| DeepSeek Harness（DSH） | 输入 `/<技能名>`（如 `/cav-paper-note`）。支持 `.dsh/skills/`、`.agents/skills/`，或直接在配置中将 `customSkillDirs` 指向本库的 `skills/core`。[目录规则](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md) · [调用方式](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/tool-skill/README.md) |
 | 其他文件型 Agent | 要求读取 `team-skills/to-notion/SKILL.md` 并依照说明执行，配套技能与共享参考也从同一目录读取。 |
 
 ## 从讨论走到执行安排
@@ -41,9 +41,9 @@
 
 ## 从论文共读到正式笔记
 
-阅读讲解、论文解构和继续讨论用 [cav-paper-assistant](../skills/core/cav-paper-assistant/SKILL.md)。准备阶段性归档或整理已有草稿时，用 [paper-note](../skills/core/paper-note/SKILL.md)，提供共读材料和笔记存放位置。
+阅读讲解、论文解构和继续讨论用 [cav-paper-assistant](../skills/core/cav-paper-assistant/SKILL.md)。准备阶段性归档或整理已有草稿时，用 [cav-paper-note](../skills/core/cav-paper-note/SKILL.md)，提供共读材料和笔记存放位置。
 
-> 请用 paper-note，将这篇论文的共读记录整理成正式阅读笔记。先读取 [笔记存放位置] 的 README，按其中约定保存并维护索引。已有笔记是 [文件或链接]，保留我的原话和手动批注，只整理我们实际读过、讨论过的范围。
+> 请用 cav-paper-note，将这篇论文的共读记录整理成正式阅读笔记。先读取 [笔记存放位置] 的 README，按其中约定保存并维护索引。已有笔记是 [文件或链接]，保留我的原话、图片和手动批注，只整理我们实际读过、讨论过的范围。
 
 笔记按速览、阅读笔记和关键链接组织。“我的结论”记录读者已表达或确认的判断，作者主张、AI 重建和场景假设在正文中标明。后续有新认识时，从已有笔记续写相关主题，核对保存结果和索引。在线笔记按本次请求与存放处 README 使用对应工具，具体平台及权限取决于运行环境。
 

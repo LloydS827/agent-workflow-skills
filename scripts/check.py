@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BUCKETS = {
     "core": {
         "cav-paper-assistant",
-        "paper-note",
+        "cav-paper-note",
         "ppt-creater",
         "project-docs",
         "cav-skill-builder",
@@ -84,7 +84,7 @@ IMPLICIT = {
     "grilling",
     "notion-workspace-rules",
     "cav-paper-assistant",
-    "paper-note",
+    "cav-paper-note",
     "ppt-creater",
     "prototype",
     "research",

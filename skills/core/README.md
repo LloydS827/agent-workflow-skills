@@ -14,5 +14,5 @@
 允许 Agent 按当前任务自主选用，也可由用户直接点名。
 
 - **[cav-paper-assistant](./cav-paper-assistant/SKILL.md)**：陪读并精读指定论文，按冷读指路、原文解构、难点手算讨论与场景迁移推进，并续写工作阅读笔记。
-- **[paper-note](./paper-note/SKILL.md)**：将论文共读记录、讨论和已有草稿整理或续写为正式阅读笔记，按存放处 README 完成保存与索引维护。
+- **[cav-paper-note](./cav-paper-note/SKILL.md)**：将论文共读记录、讨论和指定范围的阅读整理或续写为正式阅读笔记，按存放处 README 完成归档、索引与往返链接维护。
 - **[ppt-creater](./ppt-creater/SKILL.md)**：规划、制作和修改可编辑演示稿，贯通资料整理、叙事分镜、视觉设计与交付检查。
