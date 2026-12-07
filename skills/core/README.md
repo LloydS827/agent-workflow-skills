@@ -6,7 +6,7 @@
 
 设置 `disable-model-invocation: true`（DSH / Agent Skills）与 `policy.allow_implicit_invocation: false`（Codex），仅由用户点名启动。
 
-- **[project-docs](./project-docs/SKILL.md)**：将项目证据制作成可独立阅读的正式方案、报告、演示文稿或预算，并检查最终交付文件。
+- **[cav-project-docs](./cav-project-docs/SKILL.md)**：将项目证据制作成排版美观、图文并茂、术语一致且收件人可独立阅读的正式文字方案、报告或预算，并完成内容与呈现检查。
 - **[cav-skill-builder](./cav-skill-builder/SKILL.md)**：从使用经验或固定需求新建技能，或根据真实问题修订已有技能，并通过独立对照试验证明改进有效。
 
 ## 允许模型或人调用（Model-invoked）
@@ -15,4 +15,4 @@
 
 - **[cav-paper-assistant](./cav-paper-assistant/SKILL.md)**：陪读并精读指定论文，按冷读指路、原文解构、难点手算讨论与场景迁移推进，并续写工作阅读笔记。
 - **[cav-paper-note](./cav-paper-note/SKILL.md)**：将论文共读记录、讨论和指定范围的阅读整理或续写为正式阅读笔记，按存放处 README 完成归档、索引与往返链接维护。
-- **[ppt-creater](./ppt-creater/SKILL.md)**：规划、制作和修改可编辑演示稿，贯通资料整理、叙事分镜、视觉设计与交付检查。
+- **[cav-ppt-creator](./cav-ppt-creator/SKILL.md)**：规划、制作和修订可编辑演示稿，贯通简洁页标题、Excalidraw 架构图与配图设计及交付检查。

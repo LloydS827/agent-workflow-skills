@@ -8,11 +8,11 @@
 
 | 要做的事 | 项目内入口 | 调用方式 | 交给下一步的成果 |
 | --- | --- | --- | --- |
-| 交付报告、汇报或预算 | [project-docs](../skills/core/project-docs/SKILL.md) | 显式 | 外部读者可独立使用、按指定格式检查过的正式材料 |
+| 交付正式文字方案、报告或预算 | [cav-project-docs](../skills/core/cav-project-docs/SKILL.md) | 显式 | 排版美观、图文并茂、术语一致且外部读者可独立使用的正式文档或预算工作簿 |
 | 新建或修订技能 | [cav-skill-builder](../skills/core/cav-skill-builder/SKILL.md) | 显式 | 单技能自包含的技能文件、调用示例与独立对照验证结果 |
 | 精读并讨论论文 | [cav-paper-assistant](../skills/core/cav-paper-assistant/SKILL.md) | 隐式／显式 | 防剧透冷读路线、可见原文解构、难点手算讨论与可交接的工作笔记 |
 | 整理或续写正式论文笔记 | [cav-paper-note](../skills/core/cav-paper-note/SKILL.md) | 隐式／显式 | 按速览、阅读笔记、关键链接归档并维护索引、往返链接与阅读状态护栏的正式笔记 |
-| 规划、制作或修订演示稿 | [ppt-creater](../skills/core/ppt-creater/SKILL.md) | 隐式／显式 | 经过内容、视觉与可编辑性检查的演示稿（或大纲草稿） |
+| 规划、制作或修订演示稿 | [cav-ppt-creator](../skills/core/cav-ppt-creator/SKILL.md) | 隐式／显式 | 简洁页标题、Excalidraw 架构图与配图协调的可编辑演示稿（或大纲草稿） |
 
 ## 2. Upstream · 源自 Matt Pocock 的原版技能（17 项）
 

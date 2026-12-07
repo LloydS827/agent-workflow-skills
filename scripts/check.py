@@ -21,8 +21,8 @@ BUCKETS = {
     "core": {
         "cav-paper-assistant",
         "cav-paper-note",
-        "ppt-creater",
-        "project-docs",
+        "cav-ppt-creator",
+        "cav-project-docs",
         "cav-skill-builder",
     },
     "upstream": {
@@ -64,7 +64,7 @@ EXPLICIT = {
     "implement-all",
     "improve-codebase-architecture",
     "init-notion-project",
-    "project-docs",
+    "cav-project-docs",
     "retro",
     "setup-matt-pocock-skills",
     "simplify",
@@ -85,7 +85,7 @@ IMPLICIT = {
     "notion-workspace-rules",
     "cav-paper-assistant",
     "cav-paper-note",
-    "ppt-creater",
+    "cav-ppt-creator",
     "prototype",
     "research",
     "tdd",

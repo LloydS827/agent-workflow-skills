@@ -1,4 +1,4 @@
-# Agent Workflow Skills
+# Agent Workflow Skills · V0.3.0
 
 一套可按需组合的研发与知识工作流技能集，支持 **DeepSeek Harness（DSH）**、Codex、WorkBuddy、Antigravity 及其他兼容 Agent Skills 标准的工具。
 
@@ -11,7 +11,7 @@
 | [skills/boundary/](skills/boundary/README.md) | **边界待解耦技能（过渡桶）**：方法论通用但尚含 Notion／`to-pm` 耦合，后续解耦后迁入开源桶 | 3 项 | 过渡期按需（`--pack boundary`） |
 | [skills/notion/](skills/notion/README.md) | **Notion 强绑定自用套件**：维护者／团队自用的 Notion 主页与双库工作流 | 4 项 | **仅团队自用，不推荐社区默认安装**（`--pack notion`） |
 
-> 仓库当前处于分阶段重构中：已完成第 1 步（仓库分层与单技能自包含改造），接下来将依次开展 `core/` 通用技能重构、`upstream/` 核心技能筛选汉化、`boundary/` 解耦，以及通用开源工作流与团队自用工作流的梳理。
+> **V0.3.0 阶段说明**：已完成第 1 步（四桶物理分层、单技能自包含与 DSH 按包安装）与第 2 步（全部 5 项 `core/` 自建通用技能盲测重构，统一全小写 `cav-*` 前缀，并彻底解耦 `cav-project-docs` 与 `cav-ppt-creator`）。后续将继续推进 `upstream/` 核心技能筛选汉化、`boundary/` 解耦及开源／自用工作流梳理。
 
 ## 安装
 
@@ -24,7 +24,7 @@ DSH 的本地技能加载器（`@deepseek-ai/dsh-skill-filesystem`）直接扫�
 **方式一：安装到业务项目（推荐）**
 
 ```sh
-git clone https://github.com/LloydS827/agent-workflow-skills.git
+git clone --branch v0.3.0 https://github.com/LloydS827/agent-workflow-skills.git
 cd agent-workflow-skills
 python3 scripts/install.py "/path/to/project/.dsh/skills" --pack core
 python3 scripts/install.py "/path/to/project/.dsh/skills" --pack core --check
@@ -64,8 +64,8 @@ python3 scripts/install.py --list
 
 当前文档仍保留 V0.24 团队研发主流程作为参考，实际任务可按需选用其中部分节点，无需机械走完全部步骤；开源通用工作流与团队自用工作流将在本轮重构第 5 步统一整理。[完整工作流设计](docs/workflow.md) · [会议待办收集示例](examples/meeting-actions.md)
 
-- **日常常用独立入口**：论文精读与成稿（`cav-paper-assistant` → `cav-paper-note`）、演示稿制作（`ppt-creater`）、正式项目材料（`project-docs`）、新建或修订技能（`cav-skill-builder`）。
-- **团队 Notion 主流程（自用参考）**：`grill-with-docs` → `init-notion-project` → `to-notion` → `simplify` → `to-pm` → `implement`／`implement-all`／`project-docs` → `to-pm` 回写（需在 Agent 中接入并授权 [Notion MCP](https://developers.notion.com/guides/mcp/get-started-with-mcp)，规则见 [notion-workspace-rules](skills/notion/notion-workspace-rules/SKILL.md)）。
+- **日常常用独立入口**：论文精读与成稿（`cav-paper-assistant` → `cav-paper-note`）、演示稿制作（`cav-ppt-creator`）、正式项目材料（`cav-project-docs`）、新建或修订技能（`cav-skill-builder`）。
+- **团队 Notion 主流程（自用参考）**：`grill-with-docs` → `init-notion-project` → `to-notion` → `simplify` → `to-pm` → `implement`／`implement-all`／`cav-project-docs` → `to-pm` 回写（需在 Agent 中接入并授权 [Notion MCP](https://developers.notion.com/guides/mcp/get-started-with-mcp)，规则见 [notion-workspace-rules](skills/notion/notion-workspace-rules/SKILL.md)）。
 
 ## 全部 29 项技能
 
@@ -75,11 +75,11 @@ Codex 中的显示名与下表英文调用名一致（输入 `$<技能名>`）�
 
 | 技能 | 调用方式 | 作用 |
 | --- | --- | --- |
-| [project-docs](skills/core/project-docs/SKILL.md) | 显式 | 将项目证据制作成可独立阅读的正式方案、报告、演示文稿或预算，并检查最终交付文件 |
+| [cav-project-docs](skills/core/cav-project-docs/SKILL.md) | 显式 | 将项目证据制作成排版美观、图文并茂、术语一致且收件人可独立阅读的正式文字方案、报告或预算 |
 | [cav-skill-builder](skills/core/cav-skill-builder/SKILL.md) | 显式 | 从使用经验或固定需求新建技能，或根据真实问题修订已有技能，并通过独立对照试验证明改进有效 |
 | [cav-paper-assistant](skills/core/cav-paper-assistant/SKILL.md) | 隐式／显式 | 陪读并精读指定论文，按冷读指路、原文解构、难点手算讨论与场景迁移推进，并续写工作笔记 |
 | [cav-paper-note](skills/core/cav-paper-note/SKILL.md) | 隐式／显式 | 将论文共读记录、讨论和指定范围阅读整理或续写为正式笔记，按存放处 README 归档维护索引 |
-| [ppt-creater](skills/core/ppt-creater/SKILL.md) | 隐式／显式 | 规划、制作与修订可编辑演示稿，贯通叙事分镜、视觉设计与交付检查 |
+| [cav-ppt-creator](skills/core/cav-ppt-creator/SKILL.md) | 隐式／显式 | 规划、制作与修订可编辑演示稿：简洁页标题、Excalidraw 架构图、配图排版与交付检查 |
 
 ### 2. Upstream · Matt Pocock 原版技能（待筛选汉化，17 项）
 
