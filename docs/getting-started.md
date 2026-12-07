@@ -4,7 +4,7 @@
 
 按 [README 的安装说明](../README.md#安装)把技能装进目标项目，再在 Agent 中打开这个项目。试用修订版本时，确认选中的入口来自刚安装的目录。对于按路径读取的工具，用「读取 `team-skills/<技能名>/SKILL.md`」启动，相互调用的技能也从同一目录读取。下文给出的是技能名。
 
-做需求追问与方案澄清可以直接使用 [cav-grill-me](../skills/core/cav-grill-me/SKILL.md)（既可 `/cav-grill-me` 显式点名，也可直接用中文说“帮我拷问一下这个方案”；默认不改本地文档，收敛后由你决定是否保存 `GLOSSARY.md` 与 ADR）。需要跨会话推进多个相互依赖的决定时选 [cav-decision-map](../skills/core/cav-decision-map/SKILL.md)（优先使用目标工程已配置的 tracker，未配置时自动使用本地 `.decision-map/` Markdown 目录，同样支持中文自然语言触发）。要访问 Notion，先在 Agent 中启用 Notion 插件或配置 Notion MCP，并完成工作区授权。告诉 Agent 页面名称即可开始查找，有现成链接也可直接用。新项目优先使用你指定的父页，其次沿用当前业务项目的位置约定。
+做需求追问与方案澄清可以直接使用 [cav-grill-me](../skills/core/cav-grill-me/SKILL.md)（中文名「方案推敲」；支持 `/cav-grill-me`、英文简名如“帮我 `grillme` 一下这个方案”，或中文显式点名“用「方案推敲」技能…”；默认不改本地文档，收敛后由你决定是否保存 `GLOSSARY.md` 与 ADR）。需要跨会话推进多个相互依赖的决定时选 [cav-decision-map](../skills/core/cav-decision-map/SKILL.md)（中文名「决策地图」，英文简名 `decision-map`／`dmap`；优先使用目标工程已配置的 tracker，未配置时自动使用本地 `.decision-map/` Markdown 目录）。普通中文对话未点名技能时不会自动触发 `core/` 技能。要访问 Notion，先在 Agent 中启用 Notion 插件或配置 Notion MCP，并完成工作区授权。告诉 Agent 页面名称即可开始查找，有现成链接也可直接用。新项目优先使用你指定的父页，其次沿用当前业务项目的位置约定。
 
 ## 手动复制安装
 

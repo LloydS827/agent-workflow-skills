@@ -1,10 +1,10 @@
 ---
 name: cav-skill-builder
-description: 从使用经验或固定需求新建技能，或根据真实问题修订已有技能，并通过独立对照试验证明改进有效。
+description: "【技能构建】从使用经验或固定需求新建技能，或根据真实问题修订已有技能，并通过独立对照试验证明改进有效。仅限显式调用（/cav-skill-builder 或 $cav-skill-builder）。"
 disable-model-invocation: true
 ---
 
-# 创建或改进技能
+# 技能构建
 
 由用户显式调用（如 `/cav-skill-builder` 或 `$cav-skill-builder`）。适用于把可复用的判断方法沉淀为新技能，或依据真实使用反馈修订已有技能。交付单技能自包含的技能文件、调用示例与对照验证结果；若已有工具或更轻量的做法就能满足需求，直接给出方案并结束。
 

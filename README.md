@@ -11,7 +11,7 @@
 | [skills/boundary/](skills/boundary/README.md) | **边界待解耦技能（过渡桶）**：方法论通用但尚含 Notion／`to-pm` 耦合，后续解耦后迁入开源桶 | 3 项 | 过渡期按需（`--pack boundary`） |
 | [skills/notion/](skills/notion/README.md) | **Notion 强绑定自用套件**：维护者／团队自用的 Notion 主页与双库工作流 | 4 项 | **仅团队自用，不推荐社区默认安装**（`--pack notion`） |
 
-> **当前阶段说明**：基于 `v0.3.0` 基线已完成第 1 步（四桶物理分层、单技能自包含与 DSH 按包安装）、第 2 步（首批 5 项 `cav-*` 核心技能盲测重构），并已完成第 3 步第 1 批（对齐 `mattpocock/skills` `v1.3.2`，将 `grilling`、`grill-me`、`grill-with-docs`、`domain-modeling` 4 合 1 为 `cav-grill-me`，将 `wayfinder` 优化并更名为 `cav-decision-map`，两者均开放中文自然语言触发并统一合入 `skills/core/`，MIT 归属见 [SOURCES.md](SOURCES.md)）。后续将继续推进其余通用小技能改造、`boundary/` 解耦及开源／自用工作流梳理。
+> **当前阶段说明**：基于 `v0.3.0` 基线已完成第 1 步（四桶物理分层、单技能自包含与 DSH 按包安装）、第 2 步（首批 5 项 `cav-*` 核心技能盲测重构），并已完成第 3 步第 1 批（对齐 `mattpocock/skills` `v1.3.2`，将 `grilling`、`grill-me`、`grill-with-docs`、`domain-modeling` 4 合 1 为 `cav-grill-me`「方案推敲」，将 `wayfinder` 更名优化为 `cav-decision-map`「决策地图」，并统一全部 7 项 `core/` 技能的中文名与“英文简名 + 中文显式点名、禁泛化中文误触”严格门控规则，MIT 归属见 [SOURCES.md](SOURCES.md)）。后续将继续推进其余通用小技能改造、`boundary/` 解耦及开源／自用工作流梳理。
 
 ## 安装
 
@@ -69,19 +69,19 @@ python3 scripts/install.py --list
 
 ## 全部 27 项技能
 
-受 DSH 与 Agent Skills 规范要求，命令名统一采用全小写英文 kebab-case（Codex 输入 `$<技能名>`，DSH 输入 `/<技能名>`）；标注“隐式／显式”的技能同时支持直接用中文自然语言意图触发。
+受 DSH 与 `agentskills.io` 规范限制，原生命令名统一为全小写英文 kebab-case（DSH 输入 `/<技能名>`，Codex 输入 `$<技能名>`）。`core/` 中标注“严格门控”的技能支持**英文简名触发**（去 `cav-` 前缀及约定缩写如 `grillme`、`dmap`）或**中文名显式点名**（如“用「方案推敲」技能…”），普通中文对话未点名时不自动触发；`cav-skill-builder` 保持仅原生命令硬显式调用。
 
 ### 1. Core · Cav 通用核心技能（开源核心，7 项）
 
-| 技能 | 调用方式 | 作用 |
-| --- | --- | --- |
-| [cav-project-docs](skills/core/cav-project-docs/SKILL.md) | 显式 | 将项目证据制作成排版美观、图文并茂、术语一致且收件人可独立阅读的正式文字方案、报告或预算 |
-| [cav-skill-builder](skills/core/cav-skill-builder/SKILL.md) | 显式 | 从使用经验或固定需求新建技能，或根据真实问题修订已有技能，并通过独立对照试验证明改进有效 |
-| [cav-decision-map](skills/core/cav-decision-map/SKILL.md) | 隐式／显式 | 将超单会话的大范围探索规划为跨会话决策地图与决策子项，逐次收敛直至路线清晰（支持 `.decision-map/` 本地零配置兜底） |
-| [cav-grill-me](skills/core/cav-grill-me/SKILL.md) | 隐式／显式 | 沿设计树前沿逐轮深入追问理清方案，顺手识别术语与关键决策（默认不写盘，结束时可选保存 `GLOSSARY.md` 与 ADR）；也可直达维护术语表与 ADR |
-| [cav-paper-assistant](skills/core/cav-paper-assistant/SKILL.md) | 隐式／显式 | 陪读并精读指定论文，按冷读指路、原文解构、难点手算讨论与场景迁移推进，并续写工作笔记 |
-| [cav-paper-note](skills/core/cav-paper-note/SKILL.md) | 隐式／显式 | 将论文共读记录、讨论和指定范围阅读整理或续写为正式笔记，按存放处 README 归档维护索引 |
-| [cav-ppt-creator](skills/core/cav-ppt-creator/SKILL.md) | 隐式／显式 | 规划、制作与修订可编辑演示稿：简洁页标题、Excalidraw 架构图、配图排版与交付检查 |
+| 英文命令名 | 中文名 | 英文简名触发 | 门控方式 | 作用 |
+| --- | --- | --- | --- | --- |
+| [cav-grill-me](skills/core/cav-grill-me/SKILL.md) | 方案推敲 | `grill-me` / `grillme` / `grill` | 严格门控 | 沿设计树前沿逐轮追问理清方案，顺手识别术语与关键决策（默认不写盘，结束时可选保存 `GLOSSARY.md` 与 ADR）；也可直达维护术语表与 ADR |
+| [cav-decision-map](skills/core/cav-decision-map/SKILL.md) | 决策地图 | `decision-map` / `dmap` / `wayfinder` | 严格门控 | 将超单会话的大范围探索规划为跨会话决策地图与决策子项，逐次收敛直至路线清晰（支持 `.decision-map/` 本地零配置兜底） |
+| [cav-paper-assistant](skills/core/cav-paper-assistant/SKILL.md) | 论文精读 | `paper-assistant` | 严格门控 | 陪读并精读指定论文，按冷读指路、原文解构、难点手算讨论与场景迁移推进，并续写工作笔记 |
+| [cav-paper-note](skills/core/cav-paper-note/SKILL.md) | 论文笔记 | `paper-note` | 严格门控 | 将论文共读记录、讨论和指定范围阅读整理或续写为正式笔记，按存放处 README 归档维护索引 |
+| [cav-ppt-creator](skills/core/cav-ppt-creator/SKILL.md) | PPT 制作 | `ppt-creator` | 严格门控 | 规划、制作与修订可编辑演示稿：简洁页标题、Excalidraw 架构图、配图排版与交付检查 |
+| [cav-project-docs](skills/core/cav-project-docs/SKILL.md) | 正式文档 | `project-docs` | 严格门控 | 将项目证据制作成排版美观、图文并茂、术语一致且收件人可独立阅读的正式文字方案、报告或预算 |
+| [cav-skill-builder](skills/core/cav-skill-builder/SKILL.md) | 技能构建 | *（仅原生命令）* | 仅硬显式 | 从使用经验或固定需求新建技能，或根据真实问题修订已有技能，并通过独立对照试验证明改进有效 |
 
 ### 2. Upstream · 待改造的 Matt Pocock 原版技能（13 项）
 

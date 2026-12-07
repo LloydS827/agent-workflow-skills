@@ -291,6 +291,17 @@ V0.21 发布时将整份方案入口更名为 `implement-all`。在四种项目�
 
 静态检查（`python3 scripts/check.py`）与临时项目 `--pack core` 安装及 `--check` 校验均在修订后重跑通过（`core` 含 **7 项 `cav-*` 技能、26 个文件**，已确认 `LICENSE-mattpocock-skills-MIT.txt` 随 `--pack core` 一并安装，旧英文 4 项及 4 个中间目录均已移除）。尚未覆盖的真实环境边界：真实外部 issue tracker（GitHub/GitLab/Notion）原生阻塞边、`decision-map:research` 并行调研分支，以及桌面客户端发现（本机 `dsh` 未安装；非交互调用 `codex --version` 超时挂起未取得列表输出）。
 
+### 2026-12-07 · `core/` 全量中文名统一与严格门控触发校验
+
+统一 7 项 `core/` 技能的 4 字风格中文名（`cav-grill-me`「方案推敲」、`cav-decision-map`「决策地图」、`cav-paper-assistant`「论文精读」、`cav-paper-note`「论文笔记」、`cav-ppt-creator`「PPT 制作」、`cav-project-docs`「正式文档」、`cav-skill-builder`「技能构建」），移除生硬的“拷问”措辞，并在 `agents/openai.yaml` 的 `short_description` 统一加 `【中文名】` 前缀。同步调整调用门控：前 6 项未设 `disable-model-invocation`（`cav-project-docs` 由硬显式转为严格门控），在 `description` 明确**仅允许英文名／简名（去 `cav-` 前缀及 `grillme`/`dmap` 等缩写）或中文名显式点名触发、禁止普通中文语义自动触发**；`cav-skill-builder` 保持硬显式（`disable-model-invocation: true`）。
+
+使用 1 个隔离只读子 Agent（仅读取 6 个对模型可见技能的 `SKILL.md` frontmatter，模拟 DSH `<available_skills>` 路由）测试 15 条用户输入：
+- **英文简名触发（6/6 命中）**：`grillme` → `cav-grill-me`、`dmap` → `cav-decision-map`、`paper-assistant` → `cav-paper-assistant`、`paper-note` → `cav-paper-note`、`ppt-creator` → `cav-ppt-creator`、`project-docs` → `cav-project-docs`。
+- **中文名显式点名（4/4 命中）**：「方案推敲」→ `cav-grill-me`、「决策地图」→ `cav-decision-map`、「正式文档」→ `cav-project-docs`、「论文笔记」→ `cav-paper-note`。
+- **普通中文防误触（5/5 返回 `NONE`）**：邮件措辞“推敲”、周末自驾游“路线地图”、早会“简短笔记”、英文摘要翻译、两百字汇报“文档草稿”均未误触发。
+
+同时确认 `cav-project-docs` 与 `cav-ppt-creator` 仍保持 0 互相引用；全仓除历史验证记录外零残留“拷问”。*注：本测试验证的是基于真实 frontmatter 的提示词级路由；DSH／Codex 真实客户端下的实机触发仍待环境可用后抽测。*
+
 ## 发布前
 
 确定正式名称、自有内容许可和发行方式，保留第三方许可。逐个目标环境核对入口发现、配套参考可读及外部工具能力。公开示例使用合成或经确认可公开的材料。

@@ -1,3 +1,3 @@
 interface:
   display_name: "cav-grill-me"
-  short_description: "逐轮深入追问理清方案，顺手识别术语与关键决策，结束时可选保存 GLOSSARY.md 与 ADR"
+  short_description: "【方案推敲】沿设计树逐轮追问理清方案，顺手识别术语与决策，结束时可选保存 GLOSSARY.md 与 ADR"

@@ -4,17 +4,17 @@
 
 ## 1. Core · Cav 通用核心技能（开源核心，7 项）
 
-统一采用 `cav-*` 前缀，不依赖特定项目管理工具，默认通过 `--pack core` 安装（自动随附上游 MIT 许可副本）。标注“隐式／显式”的技能同时支持中文自然语言触发。详见 [core/README.md](../skills/core/README.md)。
+统一采用 `cav-*` 前缀，不依赖特定项目管理工具，默认通过 `--pack core` 安装（自动随附上游 MIT 许可副本）。前 6 项采用**严格门控**（支持 `/cav-xxx`、去 `cav-` 英文简名触发与中文名显式点名，禁止泛化中文口语误触）；`cav-skill-builder` 保持仅原生命令硬显式调用。详见 [core/README.md](../skills/core/README.md)。
 
-| 要做的事 | 项目内入口 | 调用方式 | 交给下一步的成果 |
-| --- | --- | --- | --- |
-| 交付正式文字方案、报告或预算 | [cav-project-docs](../skills/core/cav-project-docs/SKILL.md) | 显式 | 排版美观、图文并茂、术语一致且外部读者可独立使用的正式文档或预算工作簿 |
-| 新建或修订技能 | [cav-skill-builder](../skills/core/cav-skill-builder/SKILL.md) | 显式 | 单技能自包含的技能文件、调用示例与独立对照验证结果 |
-| 跨会话梳理复杂决策依赖与迷雾 | [cav-decision-map](../skills/core/cav-decision-map/SKILL.md) | 隐式／显式 | 低分辨率决策地图、独立决策子项与前沿队列（未配外部 tracker 时默认 `.decision-map/`） |
-| 追问理清方案并按需沉淀术语／ADR | [cav-grill-me](../skills/core/cav-grill-me/SKILL.md) | 隐式／显式 | 经设计树逐轮追问确认的共识摘要，以及用户同意后保存的 `GLOSSARY.md` 与达标 ADR |
-| 精读并讨论论文 | [cav-paper-assistant](../skills/core/cav-paper-assistant/SKILL.md) | 隐式／显式 | 防剧透冷读路线、可见原文解构、难点手算讨论与可交接的工作笔记 |
-| 整理或续写正式论文笔记 | [cav-paper-note](../skills/core/cav-paper-note/SKILL.md) | 隐式／显式 | 按速览、阅读笔记、关键链接归档并维护索引、往返链接与阅读状态护栏的正式笔记 |
-| 规划、制作或修订演示稿 | [cav-ppt-creator](../skills/core/cav-ppt-creator/SKILL.md) | 隐式／显式 | 简洁页标题、Excalidraw 架构图与配图协调的可编辑演示稿（或大纲草稿） |
+| 要做的事 | 英文命令名 | 中文名 | 英文简名触发 | 门控方式 | 交给下一步的成果 |
+| --- | --- | --- | --- | --- | --- |
+| 追问理清方案并按需沉淀术语／ADR | [cav-grill-me](../skills/core/cav-grill-me/SKILL.md) | 方案推敲 | `grill-me` / `grillme` / `grill` | 严格门控 | 经设计树逐轮追问确认的共识摘要，以及用户同意后保存的 `GLOSSARY.md` 与达标 ADR |
+| 跨会话梳理复杂决策依赖与迷雾 | [cav-decision-map](../skills/core/cav-decision-map/SKILL.md) | 决策地图 | `decision-map` / `dmap` / `wayfinder` | 严格门控 | 低分辨率决策地图、独立决策子项与前沿队列（未配外部 tracker 时默认 `.decision-map/`） |
+| 精读并讨论论文 | [cav-paper-assistant](../skills/core/cav-paper-assistant/SKILL.md) | 论文精读 | `paper-assistant` | 严格门控 | 防剧透冷读路线、可见原文解构、难点手算讨论与可交接的工作笔记 |
+| 整理或续写正式论文笔记 | [cav-paper-note](../skills/core/cav-paper-note/SKILL.md) | 论文笔记 | `paper-note` | 严格门控 | 按速览、阅读笔记、关键链接归档并维护索引、往返链接与阅读状态护栏的正式笔记 |
+| 规划、制作或修订演示稿 | [cav-ppt-creator](../skills/core/cav-ppt-creator/SKILL.md) | PPT 制作 | `ppt-creator` | 严格门控 | 简洁页标题、Excalidraw 架构图与配图协调的可编辑演示稿（或大纲草稿） |
+| 交付正式文字方案、报告或预算 | [cav-project-docs](../skills/core/cav-project-docs/SKILL.md) | 正式文档 | `project-docs` | 严格门控 | 排版美观、图文并茂、术语一致且外部读者可独立使用的正式文档或预算工作簿 |
+| 新建或修订技能 | [cav-skill-builder](../skills/core/cav-skill-builder/SKILL.md) | 技能构建 | *（仅原生命令）* | 仅硬显式 | 单技能自包含的技能文件、调用示例与独立对照验证结果 |
 
 ## 2. Upstream · 待改造的 Matt Pocock 原版技能（13 项）
 

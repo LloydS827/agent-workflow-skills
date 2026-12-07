@@ -56,7 +56,6 @@ BUCKETS = {
 }
 
 EXPLICIT = {
-    "cav-project-docs",
     "cav-skill-builder",
     "handoff",
     "implement",
@@ -78,6 +77,7 @@ IMPLICIT = {
     "cav-paper-assistant",
     "cav-paper-note",
     "cav-ppt-creator",
+    "cav-project-docs",
     "code-review",
     "codebase-design",
     "diagnosing-bugs",

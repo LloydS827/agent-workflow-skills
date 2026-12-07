@@ -1,5 +1,5 @@
 interface:
   display_name: "cav-skill-builder"
-  short_description: "根据实践经验或固定需求创建技能，或修订已有技能并用具体任务检验效果"
+  short_description: "【技能构建】新建或修订技能并做独立对照验证"
 policy:
   allow_implicit_invocation: false
