@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 BUCKETS = {
     "core": {
+        "cav-decision-map",
+        "cav-grill-me",
         "cav-paper-assistant",
         "cav-paper-note",
         "cav-ppt-creator",
@@ -29,9 +31,6 @@ BUCKETS = {
         "code-review",
         "codebase-design",
         "diagnosing-bugs",
-        "domain-modeling",
-        "grill-with-docs",
-        "grilling",
         "handoff",
         "improve-codebase-architecture",
         "prototype",
@@ -41,7 +40,6 @@ BUCKETS = {
         "tdd",
         "teach",
         "triage",
-        "wayfinder",
         "writing-for-agents",
     },
     "boundary": {
@@ -58,34 +56,32 @@ BUCKETS = {
 }
 
 EXPLICIT = {
-    "grill-with-docs",
+    "cav-project-docs",
+    "cav-skill-builder",
     "handoff",
     "implement",
     "implement-all",
     "improve-codebase-architecture",
     "init-notion-project",
-    "cav-project-docs",
     "retro",
     "setup-matt-pocock-skills",
     "simplify",
-    "cav-skill-builder",
     "teach",
     "to-notion",
     "to-pm",
     "triage",
-    "wayfinder",
 }
 
 IMPLICIT = {
-    "code-review",
-    "codebase-design",
-    "diagnosing-bugs",
-    "domain-modeling",
-    "grilling",
-    "notion-workspace-rules",
+    "cav-decision-map",
+    "cav-grill-me",
     "cav-paper-assistant",
     "cav-paper-note",
     "cav-ppt-creator",
+    "code-review",
+    "codebase-design",
+    "diagnosing-bugs",
+    "notion-workspace-rules",
     "prototype",
     "research",
     "tdd",

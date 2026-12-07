@@ -11,12 +11,12 @@ LICENSE = ROOT / "licenses/mattpocock-skills-MIT.txt"
 
 PACK_ORDER = ("core", "upstream", "boundary", "notion")
 PACK_DESCRIPTIONS = {
-    "core": "自建通用技能（开源核心，默认安装，不依赖特定平台）",
-    "upstream": "源自 Matt Pocock 的原版技能（MIT 许可，待挑选汉化与优化）",
+    "core": "Cav 通用核心技能（开源核心，默认安装，不依赖特定平台）",
+    "upstream": "尚未改造的 Matt Pocock 原版英文技能（MIT 许可，按需安装）",
     "boundary": "边界待解耦技能（过渡桶，含 Notion/to-pm 耦合，待重构解耦）",
     "notion": "Notion 强绑定自用套件（团队/维护者自用，不推荐社区默认安装）",
 }
-MIT_PACKS = {"upstream", "boundary"}
+MIT_PACKS = {"core", "upstream", "boundary"}
 
 
 def discover_packs():

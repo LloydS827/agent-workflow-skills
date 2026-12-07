@@ -1,0 +1,3 @@
+interface:
+  display_name: "cav-decision-map"
+  short_description: "将超单会话的大范围探索规划为决策地图与决策子项，逐次收敛直至路线清晰"

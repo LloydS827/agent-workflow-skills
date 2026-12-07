@@ -4,11 +4,11 @@
 
 按 [README 的安装说明](../README.md#安装)把技能装进目标项目，再在 Agent 中打开这个项目。试用修订版本时，确认选中的入口来自刚安装的目录。对于按路径读取的工具，用「读取 `team-skills/<技能名>/SKILL.md`」启动，相互调用的技能也从同一目录读取。下文给出的是技能名。
 
-只做需求澄清时可以直接使用 [grill-with-docs](../skills/upstream/grill-with-docs/SKILL.md)。需要跨会话推进多个相互依赖的决定时选 [wayfinder](../skills/upstream/wayfinder/SKILL.md)，提前明确目标工程的 tracker。要访问 Notion，先在 Agent 中启用 Notion 插件或配置 Notion MCP，并完成工作区授权。告诉 Agent 页面名称即可开始查找，有现成链接也可直接用。新项目优先使用你指定的父页，其次沿用当前业务项目的位置约定。
+做需求追问与方案澄清可以直接使用 [cav-grill-me](../skills/core/cav-grill-me/SKILL.md)（既可 `/cav-grill-me` 显式点名，也可直接用中文说“帮我拷问一下这个方案”；默认不改本地文档，收敛后由你决定是否保存 `GLOSSARY.md` 与 ADR）。需要跨会话推进多个相互依赖的决定时选 [cav-decision-map](../skills/core/cav-decision-map/SKILL.md)（优先使用目标工程已配置的 tracker，未配置时自动使用本地 `.decision-map/` Markdown 目录，同样支持中文自然语言触发）。要访问 Notion，先在 Agent 中启用 Notion 插件或配置 Notion MCP，并完成工作区授权。告诉 Agent 页面名称即可开始查找，有现成链接也可直接用。新项目优先使用你指定的父页，其次沿用当前业务项目的位置约定。
 
 ## 手动复制安装
 
-从 GitHub 下载并解压整个技能库。在业务项目中创建 README 对应的技能目录，将需要使用的分桶（推荐默认仅复制 `skills/core/` 下的各个技能文件夹；需要上游原版或自用 Notion 套件时再复制对应分桶下的技能文件夹）平铺复制到目标技能目录。若复制了 `upstream/` 或 `boundary/` 中的技能，一并将 [Matt 的许可文件](../licenses/mattpocock-skills-MIT.txt) 放到目标目录下。安装后应能直接找到 `目标技能目录/<技能名>/SKILL.md`。已有同名内容先比较，保留团队的修改。
+从 GitHub 下载并解压整个技能库。在业务项目中创建 README 对应的技能目录，将需要使用的分桶（推荐默认仅复制 `skills/core/` 下的各个技能文件夹；需要上游原版或自用 Notion 套件时再复制对应分桶下的技能文件夹）平铺复制到目标技能目录。复制 `core/`、`upstream/` 或 `boundary/` 中的技能时，一并将 [Matt 的许可文件](../licenses/mattpocock-skills-MIT.txt) 放到目标目录下。安装后应能直接找到 `目标技能目录/<技能名>/SKILL.md`。已有同名内容先比较，保留团队的修改。
 
 ## 工具与调用
 
@@ -23,7 +23,7 @@
 
 可使用[会议待办练习](../examples/meeting-actions.md)的输入，或换成真实项目的讨论结论。把下面方括号中的内容换成你的项目与需求。
 
-> 请使用安装在这个业务项目里的技能。先用 grill-with-docs 确认第一版的目标与验收条件，再依次用 init-notion-project、to-notion、simplify、to-pm，将方案和执行安排写入 [目标父页或已有主页]，项目名为 [名称]。已有共识和材料如下：[内容]。重大取舍交给我决定。最后返回实际入口、最终保留的范围和仍待验证的事项。
+> 请使用安装在这个业务项目里的技能。先用 cav-grill-me 确认第一版的目标与验收条件（并在确认后按需保存术语表与 ADR），再依次用 init-notion-project、to-notion、simplify、to-pm，将方案和执行安排写入 [目标父页或已有主页]，项目名为 [名称]。已有共识和材料如下：[内容]。重大取舍交给我决定。最后返回实际入口、最终保留的范围和仍待验证的事项。
 
 已有项目复用原主页。已明确需求可跳过澄清，已有候选方案从 simplify 开始；能核实该版本经 simplify 定稿时，直接用 to-pm 拆票。初始化仅预留区域，to-pm 在需要时建立或复用里程碑与 Issues 数据库。详情见[工作流设计](workflow.md)。
 

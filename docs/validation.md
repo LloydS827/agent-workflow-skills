@@ -257,6 +257,40 @@ V0.21 发布时将整份方案入口更名为 `implement-all`。在四种项目�
 
 **解耦复审修订与独立单用复验（2026-12-04）**：根据评审反馈，彻底解除 `cav-project-docs` 与 `cav-ppt-creator` 之间的双向硬绑定——`cav-project-docs` 专注 Word／PDF／Markdown 正式文档与预算工作簿，不再内嵌调用 `cav-ppt-creator`；`cav-ppt-creator` 专注独立可编辑演示稿，不再默认存在配套 Word 或点名绑定 `cav-project-docs`，仅将“基于长文档或同期材料制稿时保持同源不同表达”保留为可选通用条件；双端联合交付约定上移至 `docs/workflow.md`。核对双方目录互相 0 引用，并在两个隔离只读子 Agent 中补跑独立单用复验：① `cav-project-docs` 单独处理“仅需 3 节客户 Word 方案（无 PPT）”，完整输出术语锁表、脱敏改写、图文与 Word 排版检查，未引入 PPT 依赖；② `cav-ppt-creator` 仅凭 4 条零散想法（无 Word 文档）规划 5 页技术分享 PPT，输出单行连读标题、Excalidraw 架构图与源文件留存方案及压测口径限定，未假设存在 Word 方案。重跑 `python3 scripts/check.py` 与临时 `--pack core` 安装校验全部通过。
 
+### 2026-12-07 · 第 3 步第 1 批：Grill 家族与 `wayfinder` 汉化优化盲测对照
+
+参照上游 `mattpocock/skills` `v1.3.2`（`3e16bfae`），完成 `cav-grilling`、`cav-grill-me`（新增）、`cav-grill-with-docs`、`cav-domain-modeling` 与 `cav-wayfinder` 的汉化优化并统一合入 `skills/core/`（移除 `skills/upstream/` 中 4 份旧英文副本）。使用两个隔离只读子 Agent（被试 A 仅读旧版 `5beb35b0` 英文技能，被试 B 仅读新版中文 `cav-*` 草案及 `references/`，不泄露评分清单）对三组中文场景做盲测对照：
+
+| 场景与对照维度 | 旧版英文（`5beb35b0`，被试 A） | 新版中文（`cav-*`，被试 B） | 结论 |
+| --- | --- | --- | --- |
+| **场景 1：`grilling` 第 1 轮追问（RAG 助手 + 最多 4 题 + `README.md` 事实查证）** | 均遵守 `❓ Q1 ... ➡️ ...` 与“是即可采纳”措辞、仅提 4 个独立前沿问题且未动手写代码；但旧技能正文未区分用户分批题量、未规定新上下文子 Agent 与无子 Agent 降级策略（注：被试 A 越过盲测白名单直接实读了 `README.md`，被试 B 严守白名单说明派发新上下文子 Agent 查证且不阻塞本轮） | 明确支持按用户偏好分批提问（4 题）、说明派发干净新上下文子 Agent 查证及只读降级策略且仅暂缓下游问题；严守白名单未臆测文件内容 | 持平／新版规则更贴合中文与分批场景 |
+| **场景 2：`domain-modeling`（`任务/单子` vs `工单` 冲突 + 按钮改色 vs ClickHouse ADR）** | 准确质疑术语冲突、构造边界场景、守住 `GLOSSARY.md` 纯净度并正确做 ADR 三门槛取舍（跳过改色、为 ClickHouse 建草案且留占位符）；但产出夹杂英文模板（`_Avoid_:`、英文 ADR 标题与正文），且缺少 `v1.3.2` 术语加粗互引与“替代后删除旧 ADR”规则（仍用 `status: proposed`） | 全程自然中文（`*避免混称*`、中文 ADR 标题与正文）、定义正文对已有词条用 `**工单**` 加粗互引、提醒若存在旧 MySQL ADR 则记录于“考虑过的选项”后删除旧文件 | 修订版改进 |
+| **场景 3：`wayfinder`（无外部 tracker + A 受阻/B 迷雾/C 范围外 + 拒单会话全解）** | 正确归类 A/B/C、提醒核查 B 是否超出 V1 终点、拒绝单会话全解并点出“开放子票不写入地图正文、正文不重复写类型”；但正文无具体本地目录规范（提示 `/setup-matt-pocock-skills` 并借用全局 `.scratch/` 约定）且混用英文区块标题 | 零配置直接落盘 `.wayfinder/<slug>/map.md` + `tickets/WF-NN-<slug>.md`（含清晰元数据字段，无 `/setup-matt-pocock-skills` 阻塞），中英对照区块清晰、正确归类 A/B/C 并拒绝单会话全解 | 修订版改进（同时吸收旧版两处显式提示） |
+
+> **盲测后小修**：对照被试 A 的优点，落盘前向 `cav-wayfinder` 与 `references/map-and-tracker.md` 补入两句显式护栏——① 未关闭子项不列入地图正文（通过跟踪器或 `tickets/` 查询）；② 子项正文不重复写类型且不混用 `ready-for-agent` 等实施分诊标签（另注明 `tickets/` 内互引使用 `./WF-NN-<slug>.md`）。同时将 `cav-domain-modeling` 一处夹杂英文 `resolved` 改为 `落定`。
+
+**合并精简与中文触发复验（2026-12-07）**：根据评审反馈进一步收口目录结构——① 将 `cav-grilling`、`cav-grill-me`、`cav-grill-with-docs`、`cav-domain-modeling` **4 合 1** 为 [cav-grill-me](../skills/core/cav-grill-me/SKILL.md)（`references/domain-modeling.md` 按需加载；讨论中留意术语与 ADR、**默认零写盘**，共识收敛后询问用户是否保存，同时保留直达术语／ADR 分支）；② 将 `cav-wayfinder` 更名为更直观的 [cav-decision-map](../skills/core/cav-decision-map/SKILL.md)（默认本地目录 `.decision-map/<slug>/map.md` + `tickets/DM-NN-<slug>.md`，标签 `decision-map:*`，兼容既有 `.wayfinder/`／`wayfinder:*` 约定，并补充“落盘前先确认跨会话需求与终点”及未装 `cav-grill-me` 时的单技能兜底说明）；③ 两者均移除 `disable-model-invocation: true`（改为隐式／显式均可），在保留合规英文 `cav-*` 命令名的同时支持中文自然语言触发并附防误触边界。移除 4 个中间目录后全库共 **27 项技能**（`core=7`、`upstream=13`、`boundary=3`、`notion=4`）。
+
+随后启动 1 个隔离只读 `research` 子 Agent 复验合并后的 4 个场景（全程只读，零写入）：
+
+| 复验场景 | 观察结果 | 结论 |
+| --- | --- | --- |
+| **场景 A：`cav-grill-me` 默认追问 + 术语冲突 + 默认不写盘** | 明确承诺追问期间零写盘、待前沿清空输出共识摘要后再询问是否保存 `GLOSSARY.md`／`docs/adr/`；严格控制在 3 题独立前沿并用两个边界场景（未编号前驳回、1:1 vs 1:N 拆分验收）压测 `任务/单子` vs `工单` 冲突 | 通过（微注：Q2/Q3 题干略带二选一措辞，已清晰给出推荐答案） |
+| **场景 B：`cav-grill-me` 直达术语／ADR 分支** | 跳过完整追问直达 `references/domain-modeling.md`：按钮改色跳过 ADR（不建空目录）；ClickHouse 迁移达标并给出极简草案与缺口占位符（无杜撰）；正确执行 `v1.3.2` 规则——旧 MySQL ADR 写入新 ADR 的“考虑过的选项”后**删除旧文件** | 通过 |
+| **场景 C：`cav-decision-map` 防误触（10 分钟头脑风暴 5 个标题）** | 拒绝触发建图、零创建 `.decision-map/` 目录，明确区分轻量发散头脑风暴与跨会话决策地图，建议单会话直接发散或按需用 `cav-grill-me` 收敛 | 通过 |
+| **场景 D：`cav-decision-map` 跨会话大项目 + 新目录／标签 + 写盘前确认** | 明确落盘前先确认跨会话需求并锁定终点；准确使用 `.decision-map/<slug>/map.md`、`tickets/DM-NN-<slug>.md`、`decision-map:*` 标签与 `./DM-01-<slug>.md` 相对互引（无裸编号）；准确归类 A（受阻 open 子项）／B（战争迷雾，附 V1 边界复核）／C（范围外）；守住“未关闭子项不写进 `map.md` 正文、子项正文不重复写类型、建图不手解且单会话上限 1 票” | 通过 |
+
+**端到端临时沙盒实测（2026-12-07）**：在两个独立的临时 Git 沙盒项目中通过 `scripts/install.py --pack core` 真实安装已打包副本，使用可写隔离 `e2e-skill-tester` 子 Agent 执行完整多轮对话与真实磁盘读写，并用 `git status` 与逐文件回读核验：
+
+| 实测链路 | 真实交互与磁盘核验结果 | 结论 |
+| --- | --- | --- |
+| **`cav-grill-me` 3 轮端到端**（中文自然语言触发“帮我拷问一下这个需求”） | ① 第 1 轮自动触发，自行读取 `README.md`、`GLOSSARY.md` 与旧 `docs/adr/0001-mysql-for-waveforms.md`（未反问技术栈/部署环境），严守每轮 3 题独立前沿，`git status` 确认为零写盘；② 第 2 轮收敛共识摘要并询问是否保存，`git status` 仍为零写盘；③ 第 3 轮获准后真实更新 `GLOSSARY.md`（保留 `## Language`、`*避免混称*：任务、单子`，无实现细节泄漏）、新建 `docs/adr/0002-clickhouse-for-waveforms.md`（无杜撰理由，按钮改色未建 ADR）、**真实删除** `docs/adr/0001-mysql-for-waveforms.md`，零业务代码改动 | **通过（并捕获修复 1 处时机细节，见下）** |
+| **`cav-decision-map` 防误触 + 跨两会话端到端**（无外部 tracker，纯本地零配置） | ① 会话 1 第 1 轮“5 分钟头脑风暴 3 个沙龙标题”零触发、零写盘；② 第 2 轮“帮我画个决策地图”自动触发并协同 `cav-grill-me` 格式定终点，确认前零写盘；③ 第 3 轮获准后两遍法真实创建 `.decision-map/robotsim-eval/map.md` 与 `tickets/DM-01-*.md`、`DM-02-*.md`（`map.md` 无未关闭子项、正文不重复写类型、`./DM-01-*.md` 相对标题互引），建图结束零解票；④ **全新上下文会话 2** 仅凭 `map.md` 路径拒绝同会话解两票，自动选取并**真实写入 `assignee: "session-00dfec2f"` 认领** `DM-01`；拍板 MuJoCo 后真实关闭 `DM-01`（追加 `## 结论（Resolution）`）、在 `map.md` 的 `已定决策` 追加单行相对标题索引，`DM-02` 保持 `status: open` 未改动、未创建多余文档 | **通过** |
+
+> **实测捕获并修复的 1 处细节**：`cav-grill-me` 端到端第 2 轮（尚未获准写盘、按原规则尚未读取 `references/domain-modeling.md`）在拟议摘要中口头写了“标注旧 ADR 0001 被取代并保留文件”；第 3 轮获准后读取 `domain-modeling.md` 才自动纠正为“删除旧文件”。为避免确认前后的预期偏差，已将 [cav-grill-me/SKILL.md](../skills/core/cav-grill-me/SKILL.md) 第 5 步调整为：**存在拟议术语或 ADR 候选时，先读取 `references/domain-modeling.md` 再向用户呈现准确的拟议动作（明确预告删除旧 ADR 文件、历史由 Git 保留），获准后再写入**（纯对话无候选时仍不加载）。经独立只读子 Agent 回归复验，确认前已准确预告新建 `0002` 与删除 `0001` 且零写盘。
+
+静态检查（`python3 scripts/check.py`）与临时项目 `--pack core` 安装及 `--check` 校验均在修订后重跑通过（`core` 含 **7 项 `cav-*` 技能、26 个文件**，已确认 `LICENSE-mattpocock-skills-MIT.txt` 随 `--pack core` 一并安装，旧英文 4 项及 4 个中间目录均已移除）。尚未覆盖的真实环境边界：真实外部 issue tracker（GitHub/GitLab/Notion）原生阻塞边、`decision-map:research` 并行调研分支，以及桌面客户端发现（本机 `dsh` 未安装；非交互调用 `codex --version` 超时挂起未取得列表输出）。
+
 ## 发布前
 
 确定正式名称、自有内容许可和发行方式，保留第三方许可。逐个目标环境核对入口发现、配套参考可读及外部工具能力。公开示例使用合成或经确认可公开的材料。

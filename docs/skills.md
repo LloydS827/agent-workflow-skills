@@ -2,25 +2,26 @@
 
 本库按职责与耦合程度分为四个物理分桶（`skills/<bucket>/<skill-name>/SKILL.md`），所有技能保持单技能自包含。每个桶下的 `README.md` 同步列出显式与隐式调用分类。
 
-## 1. Core · 自建通用技能（开源核心，5 项）
+## 1. Core · Cav 通用核心技能（开源核心，7 项）
 
-不依赖特定项目管理工具，默认通过 `--pack core` 安装。详见 [core/README.md](../skills/core/README.md)。
+统一采用 `cav-*` 前缀，不依赖特定项目管理工具，默认通过 `--pack core` 安装（自动随附上游 MIT 许可副本）。标注“隐式／显式”的技能同时支持中文自然语言触发。详见 [core/README.md](../skills/core/README.md)。
 
 | 要做的事 | 项目内入口 | 调用方式 | 交给下一步的成果 |
 | --- | --- | --- | --- |
 | 交付正式文字方案、报告或预算 | [cav-project-docs](../skills/core/cav-project-docs/SKILL.md) | 显式 | 排版美观、图文并茂、术语一致且外部读者可独立使用的正式文档或预算工作簿 |
 | 新建或修订技能 | [cav-skill-builder](../skills/core/cav-skill-builder/SKILL.md) | 显式 | 单技能自包含的技能文件、调用示例与独立对照验证结果 |
+| 跨会话梳理复杂决策依赖与迷雾 | [cav-decision-map](../skills/core/cav-decision-map/SKILL.md) | 隐式／显式 | 低分辨率决策地图、独立决策子项与前沿队列（未配外部 tracker 时默认 `.decision-map/`） |
+| 追问理清方案并按需沉淀术语／ADR | [cav-grill-me](../skills/core/cav-grill-me/SKILL.md) | 隐式／显式 | 经设计树逐轮追问确认的共识摘要，以及用户同意后保存的 `GLOSSARY.md` 与达标 ADR |
 | 精读并讨论论文 | [cav-paper-assistant](../skills/core/cav-paper-assistant/SKILL.md) | 隐式／显式 | 防剧透冷读路线、可见原文解构、难点手算讨论与可交接的工作笔记 |
 | 整理或续写正式论文笔记 | [cav-paper-note](../skills/core/cav-paper-note/SKILL.md) | 隐式／显式 | 按速览、阅读笔记、关键链接归档并维护索引、往返链接与阅读状态护栏的正式笔记 |
 | 规划、制作或修订演示稿 | [cav-ppt-creator](../skills/core/cav-ppt-creator/SKILL.md) | 隐式／显式 | 简洁页标题、Excalidraw 架构图与配图协调的可编辑演示稿（或大纲草稿） |
 
-## 2. Upstream · 源自 Matt Pocock 的原版技能（17 项）
+## 2. Upstream · 待改造的 Matt Pocock 原版技能（13 项）
 
-保持上游英文原版与 MIT 许可，后续从中挑选核心工程技能进行汉化与优化。详见 [upstream/README.md](../skills/upstream/README.md)。
+保留尚未汉化改造的上游英文原版与 MIT 许可，后续继续按批挑选汉化与优化。详见 [upstream/README.md](../skills/upstream/README.md)。
 
 | 场景 | 项目内技能 |
 | --- | --- |
-| 澄清需求与决策 | [grill-with-docs](../skills/upstream/grill-with-docs/SKILL.md)（显式）澄清需求并记录术语与 ADR · [grilling](../skills/upstream/grilling/SKILL.md) 按轮次追问 · [domain-modeling](../skills/upstream/domain-modeling/SKILL.md) 维护术语与持久决定 · [wayfinder](../skills/upstream/wayfinder/SKILL.md)（显式）跨会话梳理复杂决策依赖 |
 | 调研与设计 | [research](../skills/upstream/research/SKILL.md) 查一手来源并留下带引用笔记 · [prototype](../skills/upstream/prototype/SKILL.md) 用原型检验逻辑或界面 · [codebase-design](../skills/upstream/codebase-design/SKILL.md) 推敲深模块接口 · [improve-codebase-architecture](../skills/upstream/improve-codebase-architecture/SKILL.md)（显式）寻找结构改进点 |
 | 实现检查与调试 | [tdd](../skills/upstream/tdd/SKILL.md) 用行为测试驱动实现 · [code-review](../skills/upstream/code-review/SKILL.md) 按规范与需求双轴审查变更 · [diagnosing-bugs](../skills/upstream/diagnosing-bugs/SKILL.md) 诊断故障与性能退化 |
 | 协作、学习与维护 | [triage](../skills/upstream/triage/SKILL.md)（显式）分类核实待办请求 · [handoff](../skills/upstream/handoff/SKILL.md)（显式）交接会话 · [retro](../skills/upstream/retro/SKILL.md)（显式）复盘并改进 Agent 环境 · [teach](../skills/upstream/teach/SKILL.md)（显式）组织跨会话学习 · [setup-matt-pocock-skills](../skills/upstream/setup-matt-pocock-skills/SKILL.md)（显式）配置工程 tracker 与领域文档 · [writing-for-agents](../skills/upstream/writing-for-agents/SKILL.md) 编写技能与 Agent 指令 |

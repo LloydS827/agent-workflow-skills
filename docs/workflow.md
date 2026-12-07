@@ -10,14 +10,14 @@
 | --- | --- |
 | Notion 项目主页 | 团队共用一个正式入口。方案写入原生正文，Issues 和里程碑记录执行安排与结果。 |
 | 项目目录、版本库、实验环境 | 代码、数据、模型、实验记录和交付文件保留在原位置。方案与任务链接到对应版本和证据。 |
-| 工程项目的 issue tracker | wayfinder 的决策地图、triage 等按目标项目的配置工作；可选 GitHub、GitLab 或本地 Markdown。 |
+| 工程项目的 issue tracker | `cav-decision-map` 的决策地图、`triage` 等按目标项目的配置工作；可选 GitHub、GitLab、Notion，未配置外部 tracker 时 `cav-decision-map` 默认使用 `.decision-map/` 本地 Markdown。 |
 | 其他团队记录 | 项目经理按团队约定人工维护，例如语雀。研究资料与工程软件由当前任务和可用工具决定。 |
 
 ## 每一步如何交接
 
 | 环节 | 输入与工作 | 交给下一步 |
 | --- | --- | --- |
-| 讨论澄清 | 用 grill-with-docs 处理一般需求。grilling 在一轮中只问当前能回答的问题，domain-modeling 记录已解决的术语与持久决定。跨会话、依赖复杂时可选 wayfinder，先建图，再逐次解决决策子 Issue。 | 目标、约束、关键取舍、待验证的问题。 |
+| 讨论澄清 | 一般需求用 `cav-grill-me` 按设计树前沿逐轮追问并主动查证事实，顺手识别术语冲突与关键取舍，收敛后按用户意愿保存 `GLOSSARY.md` 与达标 ADR（也可直达维护术语表／ADR）。超单会话、依赖复杂时用 `cav-decision-map` 先建决策地图，再逐次会话解决决策子项。 | 目标、约束、关键取舍、待验证的问题。 |
 | 项目初始化 | 首次组织 Notion 项目时，init-notion-project 在指定父页下建立或复用主页。已有内容与人工布局保留。 | 一个正式项目入口。任务和里程碑区域先占位。 |
 | 形成方案 | to-notion 读取已有讨论和证据，补足会改变目标、路线或验收的缺口。研究任务明确基线、对照与测量条件。 | 同一方案页上的候选范围、依据、预期行为和验收条件。 |
 | 简化 | simplify 检查需求来源，比较取消、复用、缩小或延后。把转移给人工、协作者和后续维护的成本算进去。 | 在原页确定本轮执行方案及验收条件。无需再删也可定稿。关键取舍待定时只交建议。 |
@@ -41,7 +41,7 @@
 3. **项目文档** 按实际用途整理方案与决定、技术与接口、验证与成果。常用文档从主页可达。
 4. **过程与归档** 保留历史决定、阶段记录和必要的数据源入口。
 
-Issue 采用稳定编号。单项 ticket 默认是 Issue 内的执行步骤，有独立责任、排期、依赖或验收需要时再拆出。wayfinder 的决策子 Issue 独立跟踪一个决定，遵循所选 tracker 的约定。术语和数据库布局分别见[术语表](../GLOSSARY.md)与[Notion 项目约定](../skills/notion/notion-workspace-rules/references/notion-project.md)。
+Issue 采用稳定编号。单项 ticket 默认是 Issue 内的执行步骤，有独立责任、排期、依赖或验收需要时再拆出。`cav-decision-map` 的决策子项独立跟踪一个决定或前置调研，遵循所选 tracker 的约定（或默认 `.decision-map/` 本地 Markdown）。术语和数据库布局分别见[术语表](../GLOSSARY.md)与[Notion 项目约定](../skills/notion/notion-workspace-rules/references/notion-project.md)。
 
 ## 结果如何回到方案
 

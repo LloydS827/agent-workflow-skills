@@ -24,6 +24,9 @@ to-notion 借鉴 to-spec 综合已有讨论的做法，to-pm 沿用 to-tickets �
 
 ## 后续修订
 
+- **2026-12-07 · 第 3 步第 1 批（Grill 家族合并与 `wayfinder` 更名优化并合入 `core/`）**：参照上游 [mattpocock/skills `v1.3.2`（`3e16bfae7f8810fc16e49adce5e7fe0773c79762`）](https://github.com/mattpocock/skills/tree/3e16bfae7f8810fc16e49adce5e7fe0773c79762)（MIT 许可，作者 Matt Pocock），完成原 `grilling`、`grill-with-docs`、`domain-modeling`、`wayfinder` 及上游新增 `grill-me` 的中文化、合并精简与盲测对照，统一迁入 `skills/core/`（全库调整为 27 项：`core=7`、`upstream=13`、`boundary=3`、`notion=4`），并移除 `skills/upstream/` 中对应的 4 份旧英文副本。项目逻辑上所有 `cav-*` 技能在 `core/` 内统一归类、不再内部拆分来源；法律归属与许可在本文件与 `licenses/mattpocock-skills-MIT.txt` 完整保留。除翻译与中文术语本地化外，主要行为变化如下：
+  - [cav-grill-me](skills/core/cav-grill-me/SKILL.md)（4 合 1，整合 `productivity/grilling`、`productivity/grill-me`、`engineering/grill-with-docs` 与 `engineering/domain-modeling`）：消除薄壳包装与多入口负担；`SKILL.md` 负责设计树前沿追问（吸收 `v1.3.2` 新上下文子 Agent 查事实、无子 Agent 降级、分批控制题量、共识摘要），`references/domain-modeling.md` 按需加载术语表与 ADR 规范（吸收 `v1.3.2` 术语加粗互引与替代后删除旧 ADR 规则，并泛化至非纯代码项目）；追问期间**默认零写盘**，顺手提示术语冲突与 ADR 候选，收敛后由用户决定是否落盘（同时保留直达术语／ADR 分支与显式要求边聊边记的选项）；改为隐式／显式均可，支持中文自然语言触发与跨技能直接调用。
+  - [cav-decision-map](skills/core/cav-decision-map/SKILL.md)（源自 `engineering/wayfinder` 并更名）：以更直观的 `cav-decision-map` 命名（与单次发散头脑风暴区分）；将地图模板、子项模板与跟踪器约定拆至 `references/map-and-tracker.md`；移除 `/setup-matt-pocock-skills` 前置阻塞，未配置外部 tracker 时零配置默认落盘至 `.decision-map/<slug>/map.md` + `tickets/DM-NN-<slug>.md`（标签 `decision-map:*`，既有项目若沿用 `.wayfinder/` 或 `wayfinder:*` 则无缝保持兼容）；明确保留未关闭子项不写进地图正文、子项正文不重复写类型、单会话最多解 1 票等核心约束；改为隐式／显式均可支持中文自然语言触发，并新增“写盘／建票前必须先确认跨会话需求与终点”护栏及未装 `cav-grill-me` 时的单技能兜底说明。
 - **2026-12-04 · 仓库分层与单技能自包含重构（第 1 步）**：借鉴 `mattpocock/skills` 的两层物理分桶与单技能自包含约定，将 `skills/` 重组为 `core/`（5 项自建通用技能，开源核心）、`upstream/`（17 项 Matt 原版）、`boundary/`（3 项待解耦过渡技能）和 `notion/`（4 项 Notion 强绑定自用套件）。原顶层 `skills/_shared/` 封装为 `skills/notion/notion-workspace-rules/`（含 `references/notion-project.md` 与 `references/record-writing.md`），消除全部技能的跨目录 `../` 硬链接。安装脚本改为默认仅安装 `--pack core`，主力支持 DeepSeek Harness（DSH）等合规工具，并新增本机软链脚本 `scripts/link-skills.sh`。
 - **2026-12-04 · 第 2 步重构收官（`cav-ppt-creator`）**：完成原 `ppt-creater` 的内部重构与独立盲测对照，修正拼写并更名为 [cav-ppt-creator](skills/core/cav-ppt-creator/SKILL.md)。强化单行简洁页标题与连读主线、Excalidraw 架构图优先策略（保留源文件）、真实图／生成图分工，并与 `cav-project-docs` 彻底解耦（各自独立可用，需要双端同步时在工作流层组合）。至此 `core/` 全部 5 项开源通用核心技能重构完成。
 - **2026-12-04 · 第 2 步重构（`cav-project-docs`）**：移除原语雀私有表述，专注正式文字方案、报告与预算工作簿（不再硬绑定演示稿技能），强化唯一规范术语表（跨摘要／正文／表格／图内文字／图注一致）、全文自包含、图文并茂与 Word 排版规范，经独立盲测对照后更名为 [cav-project-docs](skills/core/cav-project-docs/SKILL.md)。
@@ -37,4 +40,4 @@ to-notion 借鉴 to-spec 综合已有讨论的做法，to-pm 沿用 to-tickets �
 
 每项导入技能都在本项目内继续维护。中文化时保留作者与许可，记录翻译之外的行为变化；可用文件清单或上游固定版本回看修订前内容。项目自有内容的发行许可和公开发布方式另行确定。
 
-首次跨工具适配在五项自建技能的 `SKILL.md` 中补齐了 `disable-model-invocation: true`，使读取该字段的客户端也能沿用项目的显式调用约定。原始 SHA-256 清单保留作对照。安装包含 Matt 衍生技能的包（`upstream`／`boundary`）时，安装脚本会将上游许可副本一并复制到目标目录。
+首次跨工具适配在五项自建技能的 `SKILL.md` 中补齐了 `disable-model-invocation: true`，使读取该字段的客户端也能沿用项目的显式调用约定。原始 SHA-256 清单保留作对照。安装包含 Matt 衍生技能的包（`core`／`upstream`／`boundary`）时，安装脚本会将上游许可副本一并复制到目标目录。
