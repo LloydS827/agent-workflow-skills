@@ -8,7 +8,7 @@
 
 - **[init-notion-project](./init-notion-project/SKILL.md)**：为新项目建立 Notion 主页，或补齐已有主页的缺项，返回项目主页链接。
 - **[to-notion](./to-notion/SKILL.md)**：把讨论和证据整理为待简化的候选方案，或在 Notion 原页更新技术决定与阶段结论。
-- **[to-pm](./to-pm/SKILL.md)**：将 `simplify` 定稿的执行方案拆成可领取的 Issue 和可操作的 ticket，或回写已有任务与里程碑。
+- **[to-pm](./to-pm/SKILL.md)**：将 `cav-simplify` 定稿的执行方案拆成可领取的 Issue 和可操作的 ticket，或回写已有任务与里程碑。
 
 ## 允许模型或人调用（Model-invoked）
 

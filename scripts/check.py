@@ -27,6 +27,7 @@ BUCKETS = {
         "cav-ppt-creator",
         "cav-project-docs",
         "cav-research",
+        "cav-simplify",
         "cav-skill-builder",
         "cav-teach",
         "cav-wait-what",
@@ -46,7 +47,6 @@ BUCKETS = {
     "boundary": {
         "implement",
         "implement-all",
-        "simplify",
     },
     "notion": {
         "init-notion-project",
@@ -64,7 +64,6 @@ EXPLICIT = {
     "init-notion-project",
     "retro",
     "setup-matt-pocock-skills",
-    "simplify",
     "to-notion",
     "to-pm",
     "triage",
@@ -79,6 +78,7 @@ IMPLICIT = {
     "cav-ppt-creator",
     "cav-project-docs",
     "cav-research",
+    "cav-simplify",
     "cav-teach",
     "cav-wait-what",
     "code-review",

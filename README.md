@@ -1,4 +1,4 @@
-# Agent Workflow Skills · V0.3.0
+# Agent Workflow Skills · V0.4.0
 
 一套可按需组合的研发与知识工作流技能集，支持 **DeepSeek Harness（DSH）**、Codex、WorkBuddy、Antigravity 及其他兼容 Agent Skills 标准的工具。
 
@@ -6,16 +6,16 @@
 
 | 分桶 | 定位 | 数量 | 安装建议 |
 | --- | --- | --- | --- |
-| [skills/core/](skills/core/README.md) | **Cav 通用核心技能（开源核心）**：统一采用 `cav-*` 前缀，不依赖特定项目管理工具，可跨环境直接使用 | 11 项 | **推荐默认安装**（`--pack core`） |
+| [skills/core/](skills/core/README.md) | **Cav 通用核心技能（开源核心）**：统一采用 `cav-*` 前缀，不依赖特定项目管理工具，可跨环境直接使用 | 12 项 | **推荐默认安装**（`--pack core`） |
 | [skills/upstream/](skills/upstream/README.md) | **尚未改造的 Matt Pocock 原版技能**：保留上游英文原版（MIT 许可），以软件编码类为主 | 10 项 | 按需安装（`--pack upstream`） |
-| [skills/boundary/](skills/boundary/README.md) | **边界待解耦技能（过渡桶）**：方法论通用但尚含 Notion／`to-pm` 耦合，后续解耦后迁入开源桶 | 3 项 | 过渡期按需（`--pack boundary`） |
+| [skills/boundary/](skills/boundary/README.md) | **边界待解耦技能（过渡桶）**：2 项软件实现技能尚含 Notion／`to-pm` 耦合，后续与编码类一并改造 | 2 项 | 过渡期按需（`--pack boundary`） |
 | [skills/notion/](skills/notion/README.md) | **Notion 强绑定自用套件**：维护者／团队自用的 Notion 主页与双库工作流 | 4 项 | **仅团队自用，不推荐社区默认安装**（`--pack notion`） |
 
-> **当前阶段说明**：基于 `v0.3.0` 基线已完成第 1 步（四桶物理分层、单技能自包含与 DSH 按包安装）、第 2 步（首批 5 项 `cav-*` 核心技能盲测重构），并已推进第 3 步前两批（对齐 `mattpocock/skills` `v1.3.2` 完成 `cav-grill-me`「方案推敲」、`cav-decision-map`「决策地图」、`cav-wait-what`「通俗重讲」、`cav-handoff`「会话交接」、`cav-research`「一手调研」、`cav-teach`「专题导学」改造，统一中文名与严格门控规则并合入 `skills/core/`，MIT 归属见 [SOURCES.md](SOURCES.md)）。后续将继续处理剩余软件编码类技能、`boundary/` 解耦及开源／自用工作流梳理。
+> **当前阶段说明**：已完成全部 **12 项**通用核心技能（`skills/core/cav-*`）的改造、中文名统一与严格门控设计——包括最新按**五步工作法**重构并彻底解耦 Notion／`to-pm` 的 `cav-simplify`（「方案精简」）。剩余 10 项 `upstream/` 与 2 项 `boundary/`（`implement`、`implement-all`）将在后续统一按软件编码类改造（拟采用 `cavsw-` 前缀），并梳理开源／自用工作流。
 
 ## 安装
 
-默认只安装**开源核心**（`core` 桶，11 项 `cav-*` 通用核心技能，安装脚本会自动随附上游 MIT 许可副本），不带入维护者个人／团队强绑定的 `notion` 套件。
+默认只安装**开源核心**（`core` 桶，12 项 `cav-*` 通用核心技能，安装脚本会自动随附上游 MIT 许可副本），不带入维护者个人／团队强绑定的 `notion` 套件。
 
 ### DeepSeek Harness（DSH，主力支持）
 
@@ -24,7 +24,7 @@ DSH 的本地技能加载器（`@deepseek-ai/dsh-skill-filesystem`）直接扫�
 **方式一：安装到业务项目（推荐）**
 
 ```sh
-git clone --branch v0.3.0 https://github.com/LloydS827/agent-workflow-skills.git
+git clone --branch v0.4.0 https://github.com/LloydS827/agent-workflow-skills.git
 cd agent-workflow-skills
 python3 scripts/install.py "/path/to/project/.dsh/skills" --pack core
 python3 scripts/install.py "/path/to/project/.dsh/skills" --pack core --check
@@ -64,19 +64,20 @@ python3 scripts/install.py --list
 
 当前文档仍保留 V0.24 团队研发主流程作为参考，实际任务可按需选用其中部分节点，无需机械走完全部步骤；开源通用工作流与团队自用工作流将在本轮重构第 5 步统一整理。[完整工作流设计](docs/workflow.md) · [会议待办收集示例](examples/meeting-actions.md)
 
-- **日常常用独立入口**：方案推敲（`cav-grill-me`）、跨会话决策地图（`cav-decision-map`）、通俗重讲（`cav-wait-what`）、会话交接（`cav-handoff`）、一手调研（`cav-research`）、专题导学（`cav-teach`）、论文精读与笔记（`cav-paper-assistant` → `cav-paper-note`）、PPT 制作（`cav-ppt-creator`）、正式文档（`cav-project-docs`）、技能构建（`cav-skill-builder`）。
-- **团队 Notion 主流程（自用参考）**：`cav-grill-me` → `init-notion-project` → `to-notion` → `simplify` → `to-pm` → `implement`／`implement-all`／`cav-project-docs` → `to-pm` 回写（需在 Agent 中接入并授权 [Notion MCP](https://developers.notion.com/guides/mcp/get-started-with-mcp)，规则见 [notion-workspace-rules](skills/notion/notion-workspace-rules/SKILL.md)）。
+- **日常常用独立入口**：方案推敲（`cav-grill-me`）、跨会话决策地图（`cav-decision-map`）、方案精简（`cav-simplify`）、通俗重讲（`cav-wait-what`）、会话交接（`cav-handoff`）、一手调研（`cav-research`）、专题导学（`cav-teach`）、论文精读与笔记（`cav-paper-assistant` → `cav-paper-note`）、PPT 制作（`cav-ppt-creator`）、正式文档（`cav-project-docs`）、技能构建（`cav-skill-builder`）。
+- **团队 Notion 主流程（自用参考）**：`cav-grill-me` → `init-notion-project` → `to-notion` → `cav-simplify` → `to-pm` → `implement`／`implement-all`／`cav-project-docs` → `to-pm` 回写（需在 Agent 中接入并授权 [Notion MCP](https://developers.notion.com/guides/mcp/get-started-with-mcp)，规则见 [notion-workspace-rules](skills/notion/notion-workspace-rules/SKILL.md)）。
 
 ## 全部 28 项技能
 
 受 DSH 与 `agentskills.io` 规范限制，原生命令名统一为全小写英文 kebab-case（DSH 输入 `/<技能名>`，Codex 输入 `$<技能名>`）。`core/` 中标注“严格门控”的技能支持**英文简名触发**（去 `cav-` 前缀及约定缩写如 `grillme`、`dmap`、`waitwhat`）或**中文名显式点名**（如“用「方案推敲」技能…”），普通中文对话未点名时不自动触发；`cav-skill-builder` 保持仅原生命令硬显式调用。
 
-### 1. Core · Cav 通用核心技能（开源核心，11 项）
+### 1. Core · Cav 通用核心技能（开源核心，12 项）
 
 | 英文命令名 | 中文名 | 英文简名触发 | 门控方式 | 作用 |
 | --- | --- | --- | --- | --- |
 | [cav-grill-me](skills/core/cav-grill-me/SKILL.md) | 方案推敲 | `grill-me` / `grillme` / `grill` | 严格门控 | 沿设计树前沿逐轮追问理清方案，顺手识别术语与关键决策（默认不写盘，结束时可选保存 `GLOSSARY.md` 与 ADR）；也可直达维护术语表与 ADR |
 | [cav-decision-map](skills/core/cav-decision-map/SKILL.md) | 决策地图 | `decision-map` / `dmap` / `wayfinder` | 严格门控 | 将超单会话的大范围探索规划为跨会话决策地图与决策子项，逐次收敛直至路线清晰（支持 `.decision-map/` 本地零配置兜底） |
+| [cav-simplify](skills/core/cav-simplify/SKILL.md) | 方案精简 | `simplify` | 严格门控 | 按五步工作法（质疑需求→零基删除→仅优化留存→拦截过早加速→拦截过早自动化）压出最小可执行方案与验收条件 |
 | [cav-wait-what](skills/core/cav-wait-what/SKILL.md) | 通俗重讲 | `wait-what` / `waitwhat` | 严格门控 | 暂停推进，补最小上下文并用平实短句与 `GLOSSARY.md` 规范词重讲上一条没听懂的回复（零写盘） |
 | [cav-handoff](skills/core/cav-handoff/SKILL.md) | 会话交接 | `handoff` | 严格门控 | 压缩当前对话为带时间戳、时效警示、去重引用与建议技能的脱敏交接文档，默认存至系统临时目录 |
 | [cav-research](skills/core/cav-research/SKILL.md) | 一手调研 | `research` | 严格门控 | 优先派发独立上下文后台子 Agent 查证官方文档／源码等一手来源，输出带逐条引用的 Markdown 笔记 |
@@ -95,13 +96,12 @@ python3 scripts/install.py --list
 | 编码与调试 | [tdd](skills/upstream/tdd/SKILL.md) 用行为测试驱动实现 · [code-review](skills/upstream/code-review/SKILL.md) 按规范和需求双轴审查变更 · [diagnosing-bugs](skills/upstream/diagnosing-bugs/SKILL.md) 诊断复杂故障与性能退化 |
 | 协作与维护 | [triage](skills/upstream/triage/SKILL.md) 分类和核实待办请求 · [retro](skills/upstream/retro/SKILL.md) 复盘并改进 Agent 环境 · [setup-matt-pocock-skills](skills/upstream/setup-matt-pocock-skills/SKILL.md) 配置工程任务跟踪与领域文档 · [writing-for-agents](skills/upstream/writing-for-agents/SKILL.md) 编写技能与 Agent 指令 |
 
-### 3. Boundary · 边界待解耦技能（过渡桶，3 项）
+### 3. Boundary · 边界待解耦技能（过渡桶，2 项）
 
 | 技能 | 调用方式 | 说明 |
 | --- | --- | --- |
-| [simplify](skills/boundary/simplify/SKILL.md) | 显式 | 用删除测试删减范围并定稿执行方案（待剥离 Notion／`to-pm` 耦合） |
-| [implement](skills/boundary/implement/SKILL.md) | 显式 | 按方案、Issue 或票内步骤实现软件（源自 Matt 改写，待剥离 Notion／`to-pm` 耦合） |
-| [implement-all](skills/boundary/implement-all/SKILL.md) | 显式 | 按依赖统筹整份软件方案的多任务并行实现与集成验收（源自 Matt `implement-spec` 改写，待剥离耦合） |
+| [implement](skills/boundary/implement/SKILL.md) | 显式 | 按方案、Issue 或票内步骤实现软件（源自 Matt 改写，待剥离 Notion／`to-pm` 耦合并与编码类统一改造） |
+| [implement-all](skills/boundary/implement-all/SKILL.md) | 显式 | 按依赖统筹整份软件方案的多任务并行实现与集成验收（源自 Matt `implement-spec` 改写，待与编码类统一改造） |
 
 ### 4. Notion · 团队自用套件（不推荐社区默认安装，4 项）
 

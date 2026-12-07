@@ -2,14 +2,15 @@
 
 本库按职责与耦合程度分为四个物理分桶（`skills/<bucket>/<skill-name>/SKILL.md`），所有技能保持单技能自包含。每个桶下的 `README.md` 同步列出显式与隐式调用分类。
 
-## 1. Core · Cav 通用核心技能（开源核心，11 项）
+## 1. Core · Cav 通用核心技能（开源核心，12 项）
 
-统一采用 `cav-*` 前缀，不依赖特定项目管理工具，默认通过 `--pack core` 安装（自动随附上游 MIT 许可副本）。前 10 项采用**严格门控**（支持 `/cav-xxx`、去 `cav-` 英文简名触发与中文名显式点名，禁止泛化中文口语误触）；`cav-skill-builder` 保持仅原生命令硬显式调用。详见 [core/README.md](../skills/core/README.md)。
+统一采用 `cav-*` 前缀，不依赖特定项目管理工具，默认通过 `--pack core` 安装（自动随附上游 MIT 许可副本）。前 11 项采用**严格门控**（支持 `/cav-xxx`、去 `cav-` 英文简名触发与中文名显式点名，禁止泛化中文口语误触）；`cav-skill-builder` 保持仅原生命令硬显式调用。详见 [core/README.md](../skills/core/README.md)。
 
 | 要做的事 | 英文命令名 | 中文名 | 英文简名触发 | 门控方式 | 交给下一步的成果 |
 | --- | --- | --- | --- | --- | --- |
 | 追问理清方案并按需沉淀术语／ADR | [cav-grill-me](../skills/core/cav-grill-me/SKILL.md) | 方案推敲 | `grill-me` / `grillme` / `grill` | 严格门控 | 经设计树逐轮追问确认的共识摘要，以及用户同意后保存的 `GLOSSARY.md` 与达标 ADR |
 | 跨会话梳理复杂决策依赖与迷雾 | [cav-decision-map](../skills/core/cav-decision-map/SKILL.md) | 决策地图 | `decision-map` / `dmap` / `wayfinder` | 严格门控 | 低分辨率决策地图、独立决策子项与前沿队列（未配外部 tracker 时默认 `.decision-map/`） |
+| 按五步工作法精简方案并定验收 | [cav-simplify](../skills/core/cav-simplify/SKILL.md) | 方案精简 | `simplify` | 严格门控 | 五步诊断摘要（含幽灵需求、试删加回信号、复杂度转移与过早加速/自动化拦截）或可直接执行的精简定稿 |
 | 暂停并用大白话重讲没听懂的回复 | [cav-wait-what](../skills/core/cav-wait-what/SKILL.md) | 通俗重讲 | `wait-what` / `waitwhat` | 严格门控 | 补齐最小上下文、沿用 `GLOSSARY.md` 的平实短句重述（零写盘） |
 | 把当前会话交接给新 Agent | [cav-handoff](../skills/core/cav-handoff/SKILL.md) | 会话交接 | `handoff` | 严格门控 | 存放在系统临时目录、带时间戳警示与建议技能清单的脱敏交接文档 |
 | 基于一手来源调研问题 | [cav-research](../skills/core/cav-research/SKILL.md) | 一手调研 | `research` | 严格门控 | 由独立上下文核查官方文档／源码后沉淀的带逐条引用 Markdown 研究笔记 |
@@ -30,13 +31,12 @@
 | 实现检查与调试 | [tdd](../skills/upstream/tdd/SKILL.md) 用行为测试驱动实现 · [code-review](../skills/upstream/code-review/SKILL.md) 按规范与需求双轴审查变更 · [diagnosing-bugs](../skills/upstream/diagnosing-bugs/SKILL.md) 诊断故障与性能退化 |
 | 协作与维护 | [triage](../skills/upstream/triage/SKILL.md)（显式）分类核实待办请求 · [retro](../skills/upstream/retro/SKILL.md)（显式）复盘并改进 Agent 环境 · [setup-matt-pocock-skills](../skills/upstream/setup-matt-pocock-skills/SKILL.md)（显式）配置工程 tracker 与领域文档 · [writing-for-agents](../skills/upstream/writing-for-agents/SKILL.md) 编写技能与 Agent 指令 |
 
-## 3. Boundary · 边界待解耦技能（过渡桶，3 项）
+## 3. Boundary · 边界待解耦技能（过渡桶，2 项）
 
-方法论通用但当前仍包含 Notion／`to-pm` 耦合，计划在重构后续步骤完成解耦后迁入正式开源桶。详见 [boundary/README.md](../skills/boundary/README.md)。
+当前剩余 2 项软件实现技能仍包含 Notion／`to-pm` 耦合，计划与 `upstream/` 编码类技能一并解耦改造（拟采用 `cavsw-` 前缀）。详见 [boundary/README.md](../skills/boundary/README.md)。
 
 | 要做的事 | 项目内入口 | 调用方式 | 交给下一步的成果 |
 | --- | --- | --- | --- |
-| 判断哪些工作值得做 | [simplify](../skills/boundary/simplify/SKILL.md) | 显式 | 经删除测试定稿的可执行范围、验收条件与延后依据 |
 | 实现单项软件行为 | [implement](../skills/boundary/implement/SKILL.md) | 显式 | 指定范围的实现、测试、代码审查与可回写原任务的证据 |
 | 统筹整份软件方案 | [implement-all](../skills/boundary/implement-all/SKILL.md) | 显式 | 核对原票与现状后的并行调度、集成版本与整体验收报告 |
 

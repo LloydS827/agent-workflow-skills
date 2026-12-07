@@ -327,6 +327,22 @@ V0.21 发布时将整份方案入口更名为 `implement-all`。在四种项目�
 
 静态检查（`python3 scripts/check.py`）与临时项目 `--pack core` 安装及 `--check` 校验通过（`core` 含 **11 项 `cav-*` 技能、36 个文件**，含 `LICENSE-mattpocock-skills-MIT.txt`，全仓零残留 `skills/upstream/{handoff,research,teach}` 链接）。*尚未实测的真实环境边界：`cav-research` 联网后台子 Agent 并发检索、`cav-teach` 多会话 HTML 单课与 `./assets/` 组件复用，以及 DSH／Codex 真实客户端自动发现。*
 
+### 2026-12-07 · 第 4 步：`cav-simplify`（「方案精简」，原 `boundary/simplify`）五步工作法重构与盲测对照
+
+将原 `skills/boundary/simplify` 彻底剥离 Notion／`to-notion`／`to-pm`／`notion-workspace-rules` 硬耦合，参考五步工作法（质疑需求 → 零基删除 → 仅优化留存 → 拦截过早加速 → 拦截过早自动化）重构为 [cav-simplify](../skills/core/cav-simplify/SKILL.md) 并新增按需参考 `references/five-step-guide.md`，沿用严格门控规范迁入 `skills/core/`（全库 **28 项**：`core=12`、`upstream=10`、`boundary=2`、`notion=4`）；下游 `skills/notion/` 与 `skills/boundary/implement-all` 改为单向引用 `cav-simplify`。
+
+1. **零耦合与静态／安装校验**：`grep -rniE "notion|to-pm|to-notion|notion-workspace-rules" skills/core/cav-simplify/` 返回 0 命中；`python3 scripts/check.py` 通过；临时 `--pack core` 安装及 `--check` 通过（**12 项技能、39 个文件**，含 `LICENSE-mattpocock-skills-MIT.txt`）。
+2. **触发路由测试（6/6 通过）**：在 11 个可见 `core/` 技能 frontmatter 中，`simplify`、`cav-simplify`、「方案精简」技能 3/3 命中 `cav-simplify`；`grillme` 命中 `cav-grill-me`；“300 字介绍简化成 100 字”“精简润色” 2/2 返回 `NONE`。
+3. **3 个未见跨领域场景盲测对照（均避开 `references/five-step-guide.md` 既有样例）**：两个隔离只读 `research` 子 Agent 分别仅读旧版 `boundary/simplify`（`db7ed16` 快照）与新版 `cav-simplify`——
+
+| 未见场景 | 旧版 `simplify`（被试 A） | 新版 `cav-simplify`（被试 B） | 结论 |
+| --- | --- | --- | --- |
+| **场景 1：合同到期提醒**（40 份 + 幽灵法务需求 + ES/Redis + 10 周自动化） | 3 栏表正确质疑法务来源并延后 ②③，但把需求、加速、自动化混在同一平面，缺“试删＋加回信号／回退成本”；且结尾仍带 `to-pm`／Notion 耦合措辞 | 严格按五步顺序分层（幽灵需求标「待核实」且不擅自降标、试删加回信号、复杂度转移账本、单独拦截 ES+Redis 过早加速与 10 周过早自动化并拆出 4 个分项启用门槛），0 平台耦合 | **新版明显改进** |
+| **场景 2：柔性指尖抓取实验**（20 次 + 刚性对照组 + `±0.0005 N` + 3 极端工况 + 3 周转盘） | 同样守住刚性对照组归因底线、算对 600 倍精度冗余、指出 20 次样本口径，并贴心指出可先核查历史基线可复用性与保留基础标定 | 同样守住底线、算对 600 倍冗余与常规砝码校核；额外精准拆分“实时 3D 看板（过早实时化／加速）”与“3 周转盘（过早自动化）”，为 3 种极端工况给出试删 + 3 条加回信号 + 回退成本，且不对被拦截项做第 3 步优化 | **新版改进** |
+| **场景 3：本地 `v2.1` 增量定稿**（非 Notion 项目 + 巡检表加 1 列固件版本号） | 准确锁定局部增量、不动 4 个在办模块、给「无需再删」与「已定稿未归档」；**但即便用户明示不用 Notion，仍输出 `可直接交给 to-pm 的执行正文`** | 同等精准锁定局部增量、不动 4 个在办模块、给「无需再删」（含回溯第 1 步保守自检）与「已定稿未归档」，**100% 平台无关（0 提及 `to-pm`/Notion）** | **新版改进** |
+
+*尚未实测的真实环境边界：真实在线文档（Notion／Craft）原页更新回读，以及 DSH／Codex 真实客户端自动发现。*
+
 ## 发布前
 
 确定正式名称、自有内容许可和发行方式，保留第三方许可。逐个目标环境核对入口发现、配套参考可读及外部工具能力。公开示例使用合成或经确认可公开的材料。
