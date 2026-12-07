@@ -24,6 +24,13 @@ to-notion 借鉴 to-spec 综合已有讨论的做法，to-pm 沿用 to-tickets �
 
 ## 后续修订
 
+- **2026-12-07 · 第 5 步（构建 `skills/coding/` 5 项 `cavsw-*` 软件工程套件并清空过渡桶）**：参照上游 [mattpocock/skills `v1.3.2`（`3e16bfae7f8810fc16e49adce5e7fe0773c79762`）](https://github.com/mattpocock/skills/tree/3e16bfae7f8810fc16e49adce5e7fe0773c79762)（MIT 许可，作者 Matt Pocock），对剩余 12 项技能（`upstream/` 10 项 + `boundary/` `implement`、`implement-all`）完成筛选与物理隔离，新建独立可选分桶 `skills/coding/`（`--pack coding`，统一 `cavsw-*` 前缀与严格门控），清空移除 `skills/upstream/` 与 `skills/boundary/` 两个过渡桶，全库收口为 **21 项技能**（`core=12`、`coding=5`、`notion=4`）：
+  - [cavsw-tdd](skills/coding/cavsw-tdd/SKILL.md)（「测试驱动」，源自 `engineering/tdd`）：`tests.md` 与 `mocking.md` 归入 `references/`；移除对已淘汰 `codebase-design` 的悬空引用（改为内联“窄接口、深模块”提示），更新 `code-review` 引用至 `cavsw-code-review`。
+  - [cavsw-code-review](skills/coding/cavsw-code-review/SKILL.md)（「代码审查」，源自 `engineering/code-review`）：Fowler 12 项异味基线拆至 `references/smell-baseline.md`；移除 `/setup-matt-pocock-skills` 前置提示，改为零配置多源定位规格（含 `.decision-map/`）；补充无子 Agent 环境下的两次独立顺序审查降级。
+  - [cavsw-debug](skills/coding/cavsw-debug/SKILL.md)（「故障诊断」，源自 `engineering/diagnosing-bugs`）：保留完整六阶段诊断闭环，10 种反馈回路拆至 `references/feedback-loops.md`，保留并汉化 `scripts/hitl-loop.template.sh`（统一 `[REDACTED]` 脱敏占位）。
+  - [cavsw-prototype](skills/coding/cavsw-prototype/SKILL.md)（「原型验证」，源自 `engineering/prototype`）：`LOGIC.md` 与 `UI.md` 汉化归入 `references/logic-prototype.md` 与 `references/ui-prototype.md`；同步更新 `cav-decision-map` 中的引用。
+  - [cavsw-implement](skills/coding/cavsw-implement/SKILL.md)（「任务实现」，2 合 1，整合原 `boundary/implement` 与 `boundary/implement-all`，源出 Matt `implement`／`implement-spec`）：合并为单任务（模式 A）与整方案并行编排集成（模式 B）双分支，彻底剥离 Notion／`to-pm`／`notion-workspace-rules` 硬耦合，细节收至 `references/orchestration-guide.md`。
+  - **经筛选移除（6 项）**：`codebase-design`、`improve-codebase-architecture`、`retro`、`triage`、`writing-for-agents`、`setup-matt-pocock-skills`（历史导入 SHA-256 仍保留于 `docs/source-baseline.json`）。
 - **2026-12-07 · 第 4 步（`cav-simplify`「方案精简」五步工作法重构与解耦）**：将原维护者自建 `skills/boundary/simplify` 彻底剥离 Notion／`to-notion`／`to-pm`／`notion-workspace-rules` 硬耦合，参考五步工作法（质疑需求 → 零基删除 → 仅优化留存 → 拦截过早加速 → 拦截过早自动化）升级重构为跨领域通用的 [cav-simplify](skills/core/cav-simplify/SKILL.md) 并新增按需参考 `references/five-step-guide.md`（含四类反模式与四个跨领域极简样例），沿用 `【方案精简】` 严格门控约定迁入 `skills/core/`（全库 28 项：`core=12`、`upstream=10`、`boundary=2`、`notion=4`）。下游 `skills/notion/` 与 `skills/boundary/implement-all` 改为单向引用 `cav-simplify`（零反向耦合）。`boundary/` 剩余 2 项软件实现技能（`implement`、`implement-all`）保留待后续与编码类技能统一改造。
 - **2026-12-07 · 第 3 步第 2 批（高频通用小技能改造并合入 `core/`）**：参照上游 [mattpocock/skills `v1.3.2`（`3e16bfae7f8810fc16e49adce5e7fe0773c79762`）](https://github.com/mattpocock/skills/tree/3e16bfae7f8810fc16e49adce5e7fe0773c79762)（MIT 许可，作者 Matt Pocock），将原 `handoff`、`research`、`teach` 连同上游新增 `wait-what` 改造为 4 项 `cav-*` 技能并统一合入 `skills/core/`（全库 28 项：`core=11`、`upstream=10`、`boundary=3`、`notion=4`），移除 `skills/upstream/` 中对应的 3 份旧英文副本；全部沿用“4 字中文名 + `【中文名】` 前缀 + 英文简名／中文显式点名严格门控”规范。除中文化外主要行为变化：
   - [cav-wait-what](skills/core/cav-wait-what/SKILL.md)（「通俗重讲」，源自 `v1.3.2` 新增 `productivity/wait-what`）：将航空简化技术英语（ASD-STE100）本地化为受控平实中文规则（先结论后展开、短句主动语态、一词一义、随文白话解释术语；英文对话仍沿用 ASD-STE100），保留最小上下文补齐与 `GLOSSARY.md`／`GLOSSARY-MAP.md` 术语对齐，明示零写盘且待用户确认后再继续。
@@ -43,8 +50,8 @@ to-notion 借鉴 to-spec 综合已有讨论的做法，to-pm 沿用 to-tickets �
 - **2026-12-04 · 第 2 步重构起步（`cav-` 前缀约定与 `cav-skill-builder`）**：确立自有及重构升格技能统一采用全小写 `cav-` 前缀（遵循 DSH 与 `agentskills.io` 的 kebab-case 命名规范）。率先完成原 `skill-builder` 的内部重构与独立盲测对照，更名为 [cav-skill-builder](skills/core/cav-skill-builder/SKILL.md)，新增 `references/packaging-and-eval.md`。
 - **2026-12-04 · 第 2 步重构（`cav-paper-assistant`）**：完成原 `paper-assistant` 的内部重构与三场景独立盲测对照，更名为 [cav-paper-assistant](skills/core/cav-paper-assistant/SKILL.md)。强化冷读防剧透、未见原文防先验记忆脑补、场景迁移事实/假设边界及与正式成稿技能的分工交接。
 - **V0.22**：新增两项团队自建技能。原 `skill-builder`（现 [cav-skill-builder](skills/core/cav-skill-builder/SKILL.md)）来自团队修订及试用技能的实践；原 `paper-assistant`（现 [cav-paper-assistant](skills/core/cav-paper-assistant/SKILL.md)）来自团队根据 Andrej Karpathy 阅读法整理的论文陪读流程。本版统一以英文调用名作为 Codex 显示名，并支持沿用已有 Notion 项目的版式与看板设置。
-- **V0.21**：将上游 `implement-spec` 更名为本项目的 [implement-all](skills/boundary/implement-all/SKILL.md)，负责跨 Issue 调度与集成验收。[implement](skills/boundary/implement/SKILL.md) 承接单张 Issue 或其中一步。上表和导入快照保留上游原名。
+- **V0.21**：将上游 `implement-spec` 更名为 `implement-all`，负责跨 Issue 调度与集成验收；`implement` 承接单张 Issue 或其中一步（现已解耦 2 合 1 为 [cavsw-implement](skills/coding/cavsw-implement/SKILL.md)）。上表和导入快照保留上游原名。
 
 每项导入技能都在本项目内继续维护。中文化时保留作者与许可，记录翻译之外的行为变化；可用文件清单或上游固定版本回看修订前内容。项目自有内容的发行许可和公开发布方式另行确定。
 
-首次跨工具适配在五项自建技能的 `SKILL.md` 中补齐了 `disable-model-invocation: true`，使读取该字段的客户端也能沿用项目的显式调用约定。原始 SHA-256 清单保留作对照。安装包含 Matt 衍生技能的包（`core`／`upstream`／`boundary`）时，安装脚本会将上游许可副本一并复制到目标目录。
+首次跨工具适配在五项自建技能的 `SKILL.md` 中补齐了 `disable-model-invocation: true`，使读取该字段的客户端也能沿用项目的显式调用约定。原始 SHA-256 清单保留作对照。安装包含 Matt 衍生技能的包（`core`／`coding`）时，安装脚本会将上游许可副本一并复制到目标目录。

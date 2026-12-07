@@ -1,6 +1,6 @@
 # 参与与维护
 
-本项目按职责与耦合度将技能分为四个物理分桶（`skills/core/`、`skills/upstream/`、`skills/boundary/`、`skills/notion/`），优先在对应桶的原技能目录中逐项校订和定制，让调用者始终有一个明确入口。需要协助新建或修订技能时，可点名调用 [cav-skill-builder](skills/core/cav-skill-builder/SKILL.md)。当前使用方法见 [README](README.md)，原始版本见[来源说明](SOURCES.md)。
+本项目按职责与耦合度将技能分为三个物理分桶（`skills/core/` 通用核心 `cav-*`、`skills/coding/` 软件工程 `cavsw-*`、`skills/notion/` 团队自用套件），优先在对应桶的原技能目录中逐项校订和定制，让调用者始终有一个明确入口。需要协助新建或修订技能时，可点名调用 [cav-skill-builder](skills/core/cav-skill-builder/SKILL.md)。当前使用方法见 [README](README.md)，原始版本见[来源说明](SOURCES.md)。
 
 ## 修订一项技能
 

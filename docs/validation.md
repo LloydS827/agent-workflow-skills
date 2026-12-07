@@ -343,6 +343,28 @@ V0.21 发布时将整份方案入口更名为 `implement-all`。在四种项目�
 
 *尚未实测的真实环境边界：真实在线文档（Notion／Craft）原页更新回读，以及 DSH／Codex 真实客户端自动发现。*
 
+### 2026-12-07 · 第 5 步：`skills/coding/`（5 项 `cavsw-*`）构建、过渡桶清理与校验
+
+参照上游 `mattpocock/skills` `v1.3.2`（`3e16bfae`），完成剩余 12 项技能筛选与物理隔离：新建 `skills/coding/`（`--pack coding`，统一 `cavsw-*` 前缀与严格门控），收录 `cavsw-tdd`（测试驱动）、`cavsw-code-review`（代码审查）、`cavsw-debug`（故障诊断）、`cavsw-prototype`（原型验证）及 2 合 1 解耦后的 `cavsw-implement`（任务实现，合并原 `boundary/implement` 与 `implement-all`）；移除 6 项经筛选淘汰技能（`codebase-design`、`improve-codebase-architecture`、`retro`、`triage`、`writing-for-agents`、`setup-matt-pocock-skills`），清空并删除 `skills/upstream/` 与 `skills/boundary/` 过渡桶，全库收口为 **21 项技能**（`core=12`、`coding=5`、`notion=4`）。同步更新 `scripts/check.py`、`scripts/install.py`（`MIT_PACKS = {"core", "coding"}`）、`scripts/link-skills.sh`、`cav-decision-map`（`cavsw-prototype` 引用）与仓库文档。
+
+1. **静态、脚本语法、零耦合与分包安装校验（全部通过）**：
+   - `python3 scripts/check.py` → `PASS: 21 skills (core=12, coding=5, notion=4)`；
+   - `bash -n scripts/link-skills.sh` 与 `bash -n skills/coding/cavsw-debug/scripts/hitl-loop.template.sh` 均通过；
+   - `grep -rniE "notion|to-pm|to-notion|setup-matt-pocock-skills|codebase-design" skills/coding/` → **0 命中**；
+   - 临时 `--pack coding` 安装及 `--check` 通过（5 项技能、19 个文件，含 `LICENSE-mattpocock-skills-MIT.txt`）；`--pack core,coding` 安装及 `--check` 通过（17 项技能、57 个文件）；负例 `--pack upstream` 按预期报错拒绝。
+2. **跨桶触发路由测试（13/13 通过）**：向隔离只读子 Agent 仅暴露 `core/`（11 项）+ `coding/`（5 项）共 16 个可见技能的 frontmatter——英文简名 8/8 命中（`tdd`、`review`、`code-review`、`debug`、`proto`、`implement`、`implement-all`、`simplify`），中文显式点名 3/3 命中（「测试驱动」「故障诊断」「任务实现」），普通中文防误触 2/2 返回 `NONE`（Python 语法报错解释、三行冒泡排序伪代码）。
+3. **同题旧版原版（`v1.3.2` 英文 + `boundary/`）vs 新版 `cavsw-*` 盲测对照（5/5 零退化）**：两个隔离只读 `research` 子 Agent（被试 A 仅读旧版原版，被试 B 仅读新版 `skills/coding/`）执行相同 5 题，另实跑 `cavsw-debug/scripts/hitl-loop.template.sh`（macOS Bash 管道输入输出 `ERRORED=y` / `ERROR_MSG=mock error redacted`，退出码 0）：
+
+| 技能 | 旧版原版（被试 A） | 新版 `cavsw-*`（被试 B） | 结论 |
+| --- | --- | --- | --- |
+| `tdd` → `cavsw-tdd` | 三大反模式与接缝确认完整；**但引用已淘汰的 `codebase-design`（悬空）** 与旧名 `code-review` | 三大反模式与接缝 catch/miss 确认 100% 保真；**消除悬空引用**（内联“窄接口、深模块”）并精确对接 `cavsw-code-review` | **新版改进** |
+| `code-review` → `cavsw-code-review` | 双轴隔离、禁跨轴选最大问题、仓库规范优先完整；**但未配 tracker 时硬提示运行已淘汰的 `/setup-matt-pocock-skills`**，缺无子 Agent 降级 | 双轴规则 100% 保真；**零配置移除 `/setup-matt-pocock-skills`**、支持 `.decision-map/`，并补无子 Agent 顺序双轴降级 | **新版改进** |
+| `diagnosing-bugs` → `cavsw-debug` | 六阶段闭环、`<REDACTED>`、1% 放大、无回路禁猜、`[DEBUG-...]` 清理完整 | 六阶段硬规则 100% 保真，统一 `[REDACTED]`，渐进披露至 `references/feedback-loops.md`；`hitl-loop.template.sh` 实跑通过 | **持平**（结构更清爽） |
+| `prototype` → `cavsw-prototype` | 逻辑原型单文件 HTML、拒 React/SQLite/单测、纯模块与 DOM 隔离、进临时分支完整 | 全部护栏 100% 保真，汉化拆至 `references/logic-prototype.md` 与 `ui-prototype.md` | **持平** |
+| `implement` + `implement-all` → `cavsw-implement` | 拆在 2 个独立技能；**两份正文均强提及 `notion-workspace-rules` 与 `to-pm`** | **2 合 1**（模式 A 单任务局部不关整票 + 模式 B “只给执行安排”停在步骤 2）规则 100% 保真，**0 Notion／`to-pm` 耦合** | **新版明显改进** |
+
+*尚未实测的真实环境边界：真实代码仓中的 `cavsw-code-review` 双并行子 Agent diff 审查、`cavsw-debug` 真实交互终端排查、`cavsw-implement` 多 worktree 并发集成，以及 DSH／Codex 真实客户端自动发现。*
+
 ## 发布前
 
 确定正式名称、自有内容许可和发行方式，保留第三方许可。逐个目标环境核对入口发现、配套参考可读及外部工具能力。公开示例使用合成或经确认可公开的材料。

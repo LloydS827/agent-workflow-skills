@@ -8,7 +8,7 @@
 
 ## 手动复制安装
 
-从 GitHub 下载并解压整个技能库。在业务项目中创建 README 对应的技能目录，将需要使用的分桶（推荐默认仅复制 `skills/core/` 下的各个技能文件夹；需要上游原版或自用 Notion 套件时再复制对应分桶下的技能文件夹）平铺复制到目标技能目录。复制 `core/`、`upstream/` 或 `boundary/` 中的技能时，一并将 [Matt 的许可文件](../licenses/mattpocock-skills-MIT.txt) 放到目标目录下。安装后应能直接找到 `目标技能目录/<技能名>/SKILL.md`。已有同名内容先比较，保留团队的修改。
+从 GitHub 下载并解压整个技能库。在业务项目中创建 README 对应的技能目录，将需要使用的分桶（推荐默认仅复制 `skills/core/` 下的各个技能文件夹；软件工程项目按需加拷 `skills/coding/`；自用 Notion 套件再复制 `skills/notion/`）平铺复制到目标技能目录。复制 `core/` 或 `coding/` 中的技能时，一并将 [Matt 的许可文件](../licenses/mattpocock-skills-MIT.txt) 放到目标目录下。安装后应能直接找到 `目标技能目录/<技能名>/SKILL.md`。已有同名内容先比较，保留团队的修改。
 
 ## 工具与调用
 
@@ -29,8 +29,7 @@
 
 ## 推进一个已领取的任务
 
-- **软件**　读取 [implement](../skills/boundary/implement/SKILL.md)，例如「请用 implement 领取 QUEUE-017 的第一步，把提交、验证结果和剩余条件交给 to-pm」。Agent 会按业务项目约定查原票与执行版，按指定范围审查交付。需同步回写时可在同一请求中交办。
-- **整份软件方案**　需要协调多张原票时，用 [implement-all](../skills/boundary/implement-all/SKILL.md)。例如「请执行这份已定稿的方案。先告诉我哪些成果已有证据、哪些 Issue 可并行、哪些还缺输入，然后按顺序实施并集成验收。」只需梳理顺序时可明确说「这轮只给执行安排」。
+- **软件实现与整方案编排**　使用 [cavsw-implement](../skills/coding/cavsw-implement/SKILL.md)（中文名「任务实现」，简名 `implement`／`implement-all`，需安装 `--pack coding`）。单任务示例：「请用 implement 领取 QUEUE-017 的第一步，交付提交、测试与审查证据」；整方案示例：「请用 implement-all 执行这份已定稿的方案；只需梳理顺序时可说‘这轮只给执行安排’」。配套可选 [cavsw-tdd](../skills/coding/cavsw-tdd/SKILL.md)（测试驱动）、[cavsw-code-review](../skills/coding/cavsw-code-review/SKILL.md)（代码审查）、[cavsw-debug](../skills/coding/cavsw-debug/SKILL.md)（故障诊断）与 [cavsw-prototype](../skills/coding/cavsw-prototype/SKILL.md)（原型验证）。
 - **一手调研**　使用 [cav-research](../skills/core/cav-research/SKILL.md)（中文名「一手调研」，简名 `research`），给出问题和要支撑的决定，优先由独立上下文核查官方文档／源码并保留逐条引用。
 - **通俗重讲与会话交接**　上一条回复没听懂时用 [cav-wait-what](../skills/core/cav-wait-what/SKILL.md)（「通俗重讲」，简名 `wait-what`／`waitwhat`）零写盘重述；需要切换新会话时用 [cav-handoff](../skills/core/cav-handoff/SKILL.md)（「会话交接」，简名 `handoff`）生成脱敏交接文档存至系统临时目录。
 - **专题导学**　跨会话系统学一项新技能时用 [cav-teach](../skills/core/cav-teach/SKILL.md)（「专题导学」，简名 `teach`），先确认独立学习目录并立好 `MISSION.md`。

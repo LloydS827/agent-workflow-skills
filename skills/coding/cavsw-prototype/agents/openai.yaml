@@ -1,0 +1,3 @@
+interface:
+  display_name: "cavsw-prototype"
+  short_description: "【原型验证】构建可抛弃的逻辑（单文件 HTML）或 UI（多变体切换）原型快速验证设计"

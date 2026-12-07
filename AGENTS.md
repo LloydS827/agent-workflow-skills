@@ -2,7 +2,7 @@
 
 修改前阅读 [README](README.md) 和[贡献说明](CONTRIBUTING.md)。涉及步骤、工具分工或验收方式时，查阅[工作流设计](docs/workflow.md)及[术语表](GLOSSARY.md)。
 
-本目录是整套技能的维护源，按四个两层物理分桶组织：`skills/core/`（自建通用开源核心）、`skills/upstream/`（Matt Pocock 原版引入）、`skills/boundary/`（待解耦过渡桶）和 `skills/notion/`（Notion 强绑定自用套件，不推荐社区默认安装）。修改或试用技能时，从这里的 `skills/<bucket>/<skill>/` 读取入口与参考。沿用各技能的显式或隐式调用策略。人的关键决定、稳定任务编号和原始证据都要保留。
+本目录是整套技能的维护源，按三个两层物理分桶组织：`skills/core/`（Cav 通用开源核心 `cav-*`，默认安装）、`skills/coding/`（CavSW 软件工程套件 `cavsw-*`，按需安装）和 `skills/notion/`（Notion 强绑定自用套件，不推荐社区默认安装）。修改或试用技能时，从这里的 `skills/<bucket>/<skill>/` 读取入口与参考。沿用各技能的严格门控或硬显式调用策略。人的关键决定、稳定任务编号和原始证据都要保留。
 
 所有技能必须保持**单技能自包含**：技能目录内的 Markdown 链接不得越界指向其他技能或上层目录；调用其他隐式技能时写明按技能名调用，需要另一个显式入口时写成给人的交接指引。
 

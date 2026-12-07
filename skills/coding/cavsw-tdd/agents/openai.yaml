@@ -1,0 +1,3 @@
+interface:
+  display_name: "cavsw-tdd"
+  short_description: "【测试驱动】先确认公共接缝，按红→绿垂直切片写行为测试与最小实现"

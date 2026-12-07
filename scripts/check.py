@@ -32,21 +32,12 @@ BUCKETS = {
         "cav-teach",
         "cav-wait-what",
     },
-    "upstream": {
-        "code-review",
-        "codebase-design",
-        "diagnosing-bugs",
-        "improve-codebase-architecture",
-        "prototype",
-        "retro",
-        "setup-matt-pocock-skills",
-        "tdd",
-        "triage",
-        "writing-for-agents",
-    },
-    "boundary": {
-        "implement",
-        "implement-all",
+    "coding": {
+        "cavsw-code-review",
+        "cavsw-debug",
+        "cavsw-implement",
+        "cavsw-prototype",
+        "cavsw-tdd",
     },
     "notion": {
         "init-notion-project",
@@ -58,15 +49,9 @@ BUCKETS = {
 
 EXPLICIT = {
     "cav-skill-builder",
-    "implement",
-    "implement-all",
-    "improve-codebase-architecture",
     "init-notion-project",
-    "retro",
-    "setup-matt-pocock-skills",
     "to-notion",
     "to-pm",
-    "triage",
 }
 
 IMPLICIT = {
@@ -81,13 +66,12 @@ IMPLICIT = {
     "cav-simplify",
     "cav-teach",
     "cav-wait-what",
-    "code-review",
-    "codebase-design",
-    "diagnosing-bugs",
+    "cavsw-code-review",
+    "cavsw-debug",
+    "cavsw-implement",
+    "cavsw-prototype",
+    "cavsw-tdd",
     "notion-workspace-rules",
-    "prototype",
-    "tdd",
-    "writing-for-agents",
 }
 
 EXPECTED = {name for names in BUCKETS.values() for name in names}

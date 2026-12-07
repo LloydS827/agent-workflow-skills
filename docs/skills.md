@@ -1,6 +1,6 @@
 # 技能目录
 
-本库按职责与耦合程度分为四个物理分桶（`skills/<bucket>/<skill-name>/SKILL.md`），所有技能保持单技能自包含。每个桶下的 `README.md` 同步列出显式与隐式调用分类。
+本库按职责与耦合程度分为三个物理分桶（`skills/<bucket>/<skill-name>/SKILL.md`），所有技能保持单技能自包含。每个桶下的 `README.md` 同步列出调用约定与清单。
 
 ## 1. Core · Cav 通用核心技能（开源核心，12 项）
 
@@ -21,26 +21,19 @@
 | 交付正式文字方案、报告或预算 | [cav-project-docs](../skills/core/cav-project-docs/SKILL.md) | 正式文档 | `project-docs` | 严格门控 | 排版美观、图文并茂、术语一致且外部读者可独立使用的正式文档或预算工作簿 |
 | 新建或修订技能 | [cav-skill-builder](../skills/core/cav-skill-builder/SKILL.md) | 技能构建 | *（仅原生命令）* | 仅硬显式 | 单技能自包含的技能文件、调用示例与独立对照验证结果 |
 
-## 2. Upstream · 待改造的 Matt Pocock 原版技能（10 项）
+## 2. Coding · CavSW 软件工程技能（开源可选，5 项）
 
-保留尚未汉化改造的上游英文原版与 MIT 许可（以软件编码类为主），后续统一处理。详见 [upstream/README.md](../skills/upstream/README.md)。
+统一采用 `cavsw-*` 前缀，与通用核心物理隔离，按需通过 `--pack coding` 安装（自动随附上游 MIT 许可副本）。全部采用严格门控（支持 `/cavsw-xxx`、英文简名与中文名显式点名）。详见 [coding/README.md](../skills/coding/README.md)。
 
-| 场景 | 项目内技能 |
-| --- | --- |
-| 原型与架构 | [prototype](../skills/upstream/prototype/SKILL.md) 用原型检验逻辑或界面 · [codebase-design](../skills/upstream/codebase-design/SKILL.md) 推敲深模块接口 · [improve-codebase-architecture](../skills/upstream/improve-codebase-architecture/SKILL.md)（显式）寻找结构改进点 |
-| 实现检查与调试 | [tdd](../skills/upstream/tdd/SKILL.md) 用行为测试驱动实现 · [code-review](../skills/upstream/code-review/SKILL.md) 按规范与需求双轴审查变更 · [diagnosing-bugs](../skills/upstream/diagnosing-bugs/SKILL.md) 诊断故障与性能退化 |
-| 协作与维护 | [triage](../skills/upstream/triage/SKILL.md)（显式）分类核实待办请求 · [retro](../skills/upstream/retro/SKILL.md)（显式）复盘并改进 Agent 环境 · [setup-matt-pocock-skills](../skills/upstream/setup-matt-pocock-skills/SKILL.md)（显式）配置工程 tracker 与领域文档 · [writing-for-agents](../skills/upstream/writing-for-agents/SKILL.md) 编写技能与 Agent 指令 |
+| 要做的事 | 英文命令名 | 中文名 | 英文简名触发 | 门控方式 | 交给下一步的成果 |
+| --- | --- | --- | --- | --- | --- |
+| 用行为测试驱动实现 | [cavsw-tdd](../skills/coding/cavsw-tdd/SKILL.md) | 测试驱动 | `tdd` | 严格门控 | 经确认接缝上的红→绿垂直切片测试与最小实现代码 |
+| 双轴审查代码变更 | [cavsw-code-review](../skills/coding/cavsw-code-review/SKILL.md) | 代码审查 | `code-review` / `review` | 严格门控 | 独立并排的 `## Standards`（规范＋异味）与 `## Spec`（需求）审查报告 |
+| 诊断复杂故障与性能退化 | [cavsw-debug](../skills/coding/cavsw-debug/SKILL.md) | 故障诊断 | `debug` / `diagnose` / `diagnosing-bugs` | 严格门控 | 紧致可报红复现回路、根因假设验证、正确接缝回归测试、修复与清理记录 |
+| 构建可抛弃原型验证设计 | [cavsw-prototype](../skills/coding/cavsw-prototype/SKILL.md) | 原型验证 | `prototype` / `proto` | 严格门控 | 单文件可双击逻辑 HTML 演示或同路由多变体 UI 原型，及临时分支存档指针 |
+| 实现单任务或统筹整份软件方案 | [cavsw-implement](../skills/coding/cavsw-implement/SKILL.md) | 任务实现 | `implement` / `implement-all` | 严格门控 | 单任务／集成版本的实现、测试、双轴审查与可回到原任务的验收证据 |
 
-## 3. Boundary · 边界待解耦技能（过渡桶，2 项）
-
-当前剩余 2 项软件实现技能仍包含 Notion／`to-pm` 耦合，计划与 `upstream/` 编码类技能一并解耦改造（拟采用 `cavsw-` 前缀）。详见 [boundary/README.md](../skills/boundary/README.md)。
-
-| 要做的事 | 项目内入口 | 调用方式 | 交给下一步的成果 |
-| --- | --- | --- | --- |
-| 实现单项软件行为 | [implement](../skills/boundary/implement/SKILL.md) | 显式 | 指定范围的实现、测试、代码审查与可回写原任务的证据 |
-| 统筹整份软件方案 | [implement-all](../skills/boundary/implement-all/SKILL.md) | 显式 | 核对原票与现状后的并行调度、集成版本与整体验收报告 |
-
-## 4. Notion · 团队自用套件（4 项，不推荐社区默认安装）
+## 3. Notion · 团队自用套件（4 项，不推荐社区默认安装）
 
 强依赖 Notion MCP 与本团队项目主页／双库约定，仅按需通过 `--pack notion` 自用安装。详见 [notion/README.md](../skills/notion/README.md)。
 

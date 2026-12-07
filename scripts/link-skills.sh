@@ -12,7 +12,7 @@ DESTS=()
 
 usage() {
   cat <<'EOF'
-Usage: scripts/link-skills.sh [--pack core|upstream|boundary|notion|all] [--dest DIR ...] [--force]
+Usage: scripts/link-skills.sh [--pack core|coding|notion|all] [--dest DIR ...] [--force]
 
 Defaults:
   --pack  core
@@ -20,7 +20,7 @@ Defaults:
 
 Examples:
   ./scripts/link-skills.sh
-  ./scripts/link-skills.sh --pack core,upstream
+  ./scripts/link-skills.sh --pack core,coding
   ./scripts/link-skills.sh --pack all
 EOF
 }
@@ -62,14 +62,14 @@ IFS=',' read -r -a RAW_PACKS <<< "$PACKS"
 for p in "${RAW_PACKS[@]}"; do
   case "$p" in
     all)
-      SELECTED_BUCKETS=(core upstream boundary notion)
+      SELECTED_BUCKETS=(core coding notion)
       break
       ;;
-    core|upstream|boundary|notion)
+    core|coding|notion)
       SELECTED_BUCKETS+=("$p")
       ;;
     *)
-      echo "error: unknown pack '$p' (expected core, upstream, boundary, notion, or all)" >&2
+      echo "error: unknown pack '$p' (expected core, coding, notion, or all)" >&2
       exit 2
       ;;
   esac

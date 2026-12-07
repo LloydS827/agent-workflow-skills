@@ -1,0 +1,3 @@
+interface:
+  display_name: "cavsw-code-review"
+  short_description: "【代码审查】从指定基点并行执行规范与需求双轴代码审查，独立汇报不混排"
