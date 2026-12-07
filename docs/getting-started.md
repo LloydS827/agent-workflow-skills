@@ -31,7 +31,9 @@
 
 - **软件**　读取 [implement](../skills/boundary/implement/SKILL.md)，例如「请用 implement 领取 QUEUE-017 的第一步，把提交、验证结果和剩余条件交给 to-pm」。Agent 会按业务项目约定查原票与执行版，按指定范围审查交付。需同步回写时可在同一请求中交办。
 - **整份软件方案**　需要协调多张原票时，用 [implement-all](../skills/boundary/implement-all/SKILL.md)。例如「请执行这份已定稿的方案。先告诉我哪些成果已有证据、哪些 Issue 可并行、哪些还缺输入，然后按顺序实施并集成验收。」只需梳理顺序时可明确说「这轮只给执行安排」。
-- **调查**　读取 [research](../skills/upstream/research/SKILL.md)，给出问题和要支撑的决定，保留一手来源与研究记录。
+- **一手调研**　使用 [cav-research](../skills/core/cav-research/SKILL.md)（中文名「一手调研」，简名 `research`），给出问题和要支撑的决定，优先由独立上下文核查官方文档／源码并保留逐条引用。
+- **通俗重讲与会话交接**　上一条回复没听懂时用 [cav-wait-what](../skills/core/cav-wait-what/SKILL.md)（「通俗重讲」，简名 `wait-what`／`waitwhat`）零写盘重述；需要切换新会话时用 [cav-handoff](../skills/core/cav-handoff/SKILL.md)（「会话交接」，简名 `handoff`）生成脱敏交接文档存至系统临时目录。
+- **专题导学**　跨会话系统学一项新技能时用 [cav-teach](../skills/core/cav-teach/SKILL.md)（「专题导学」，简名 `teach`），先确认独立学习目录并立好 `MISSION.md`。
 - **正式材料**　读取 [cav-project-docs](../skills/core/cav-project-docs/SKILL.md)，给出读者、用途、已有依据和格式要求。
 - **演示稿**　读取 [cav-ppt-creator](../skills/core/cav-ppt-creator/SKILL.md)，给出受众、汇报目的、资料、页数或时长，以及交付格式和位置。例如「请用 cav-ppt-creator，根据这些资料制作面向技术评审的 8 页可编辑 PPTX，保存到项目交付目录，并检查内容、版式和可编辑性」。只讨论大纲时明确说明；续改时提供当前文件及修改要求。
 

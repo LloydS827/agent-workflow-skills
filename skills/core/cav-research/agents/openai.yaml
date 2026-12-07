@@ -1,0 +1,3 @@
+interface:
+  display_name: "cav-research"
+  short_description: "【一手调研】用独立上下文查证官方文档/源码等一手来源，输出带引用的 Markdown 笔记"

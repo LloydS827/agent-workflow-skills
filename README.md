@@ -2,20 +2,20 @@
 
 一套可按需组合的研发与知识工作流技能集，支持 **DeepSeek Harness（DSH）**、Codex、WorkBuddy、Antigravity 及其他兼容 Agent Skills 标准的工具。
 
-当前仓库按社区主流的**两层物理分桶（`skills/<bucket>/<skill-name>/SKILL.md`）**重构分层，全库共 **27 项技能**（含 1 项 Notion 自用约定技能），且每项技能均保持**单技能自包含**（无跨目录相对链接）：
+当前仓库按社区主流的**两层物理分桶（`skills/<bucket>/<skill-name>/SKILL.md`）**重构分层，全库共 **28 项技能**（含 1 项 Notion 自用约定技能），且每项技能均保持**单技能自包含**（无跨目录相对链接）：
 
 | 分桶 | 定位 | 数量 | 安装建议 |
 | --- | --- | --- | --- |
-| [skills/core/](skills/core/README.md) | **Cav 通用核心技能（开源核心）**：统一采用 `cav-*` 前缀，不依赖特定项目管理工具，可跨环境直接使用 | 7 项 | **推荐默认安装**（`--pack core`） |
-| [skills/upstream/](skills/upstream/README.md) | **尚未改造的 Matt Pocock 原版技能**：保留上游英文原版（MIT 许可），后续继续按批挑选汉化与优化 | 13 项 | 按需安装（`--pack upstream`） |
+| [skills/core/](skills/core/README.md) | **Cav 通用核心技能（开源核心）**：统一采用 `cav-*` 前缀，不依赖特定项目管理工具，可跨环境直接使用 | 11 项 | **推荐默认安装**（`--pack core`） |
+| [skills/upstream/](skills/upstream/README.md) | **尚未改造的 Matt Pocock 原版技能**：保留上游英文原版（MIT 许可），以软件编码类为主 | 10 项 | 按需安装（`--pack upstream`） |
 | [skills/boundary/](skills/boundary/README.md) | **边界待解耦技能（过渡桶）**：方法论通用但尚含 Notion／`to-pm` 耦合，后续解耦后迁入开源桶 | 3 项 | 过渡期按需（`--pack boundary`） |
 | [skills/notion/](skills/notion/README.md) | **Notion 强绑定自用套件**：维护者／团队自用的 Notion 主页与双库工作流 | 4 项 | **仅团队自用，不推荐社区默认安装**（`--pack notion`） |
 
-> **当前阶段说明**：基于 `v0.3.0` 基线已完成第 1 步（四桶物理分层、单技能自包含与 DSH 按包安装）、第 2 步（首批 5 项 `cav-*` 核心技能盲测重构），并已完成第 3 步第 1 批（对齐 `mattpocock/skills` `v1.3.2`，将 `grilling`、`grill-me`、`grill-with-docs`、`domain-modeling` 4 合 1 为 `cav-grill-me`「方案推敲」，将 `wayfinder` 更名优化为 `cav-decision-map`「决策地图」，并统一全部 7 项 `core/` 技能的中文名与“英文简名 + 中文显式点名、禁泛化中文误触”严格门控规则，MIT 归属见 [SOURCES.md](SOURCES.md)）。后续将继续推进其余通用小技能改造、`boundary/` 解耦及开源／自用工作流梳理。
+> **当前阶段说明**：基于 `v0.3.0` 基线已完成第 1 步（四桶物理分层、单技能自包含与 DSH 按包安装）、第 2 步（首批 5 项 `cav-*` 核心技能盲测重构），并已推进第 3 步前两批（对齐 `mattpocock/skills` `v1.3.2` 完成 `cav-grill-me`「方案推敲」、`cav-decision-map`「决策地图」、`cav-wait-what`「通俗重讲」、`cav-handoff`「会话交接」、`cav-research`「一手调研」、`cav-teach`「专题导学」改造，统一中文名与严格门控规则并合入 `skills/core/`，MIT 归属见 [SOURCES.md](SOURCES.md)）。后续将继续处理剩余软件编码类技能、`boundary/` 解耦及开源／自用工作流梳理。
 
 ## 安装
 
-默认只安装**开源核心**（`core` 桶，7 项 `cav-*` 通用核心技能，安装脚本会自动随附上游 MIT 许可副本），不带入维护者个人／团队强绑定的 `notion` 套件。
+默认只安装**开源核心**（`core` 桶，11 项 `cav-*` 通用核心技能，安装脚本会自动随附上游 MIT 许可副本），不带入维护者个人／团队强绑定的 `notion` 套件。
 
 ### DeepSeek Harness（DSH，主力支持）
 
@@ -64,32 +64,36 @@ python3 scripts/install.py --list
 
 当前文档仍保留 V0.24 团队研发主流程作为参考，实际任务可按需选用其中部分节点，无需机械走完全部步骤；开源通用工作流与团队自用工作流将在本轮重构第 5 步统一整理。[完整工作流设计](docs/workflow.md) · [会议待办收集示例](examples/meeting-actions.md)
 
-- **日常常用独立入口**：需求追问与术语／ADR 沉淀（`cav-grill-me`）、跨会话决策地图（`cav-decision-map`）、论文精读与成稿（`cav-paper-assistant` → `cav-paper-note`）、演示稿制作（`cav-ppt-creator`）、正式项目材料（`cav-project-docs`）、新建或修订技能（`cav-skill-builder`）。
+- **日常常用独立入口**：方案推敲（`cav-grill-me`）、跨会话决策地图（`cav-decision-map`）、通俗重讲（`cav-wait-what`）、会话交接（`cav-handoff`）、一手调研（`cav-research`）、专题导学（`cav-teach`）、论文精读与笔记（`cav-paper-assistant` → `cav-paper-note`）、PPT 制作（`cav-ppt-creator`）、正式文档（`cav-project-docs`）、技能构建（`cav-skill-builder`）。
 - **团队 Notion 主流程（自用参考）**：`cav-grill-me` → `init-notion-project` → `to-notion` → `simplify` → `to-pm` → `implement`／`implement-all`／`cav-project-docs` → `to-pm` 回写（需在 Agent 中接入并授权 [Notion MCP](https://developers.notion.com/guides/mcp/get-started-with-mcp)，规则见 [notion-workspace-rules](skills/notion/notion-workspace-rules/SKILL.md)）。
 
-## 全部 27 项技能
+## 全部 28 项技能
 
-受 DSH 与 `agentskills.io` 规范限制，原生命令名统一为全小写英文 kebab-case（DSH 输入 `/<技能名>`，Codex 输入 `$<技能名>`）。`core/` 中标注“严格门控”的技能支持**英文简名触发**（去 `cav-` 前缀及约定缩写如 `grillme`、`dmap`）或**中文名显式点名**（如“用「方案推敲」技能…”），普通中文对话未点名时不自动触发；`cav-skill-builder` 保持仅原生命令硬显式调用。
+受 DSH 与 `agentskills.io` 规范限制，原生命令名统一为全小写英文 kebab-case（DSH 输入 `/<技能名>`，Codex 输入 `$<技能名>`）。`core/` 中标注“严格门控”的技能支持**英文简名触发**（去 `cav-` 前缀及约定缩写如 `grillme`、`dmap`、`waitwhat`）或**中文名显式点名**（如“用「方案推敲」技能…”），普通中文对话未点名时不自动触发；`cav-skill-builder` 保持仅原生命令硬显式调用。
 
-### 1. Core · Cav 通用核心技能（开源核心，7 项）
+### 1. Core · Cav 通用核心技能（开源核心，11 项）
 
 | 英文命令名 | 中文名 | 英文简名触发 | 门控方式 | 作用 |
 | --- | --- | --- | --- | --- |
 | [cav-grill-me](skills/core/cav-grill-me/SKILL.md) | 方案推敲 | `grill-me` / `grillme` / `grill` | 严格门控 | 沿设计树前沿逐轮追问理清方案，顺手识别术语与关键决策（默认不写盘，结束时可选保存 `GLOSSARY.md` 与 ADR）；也可直达维护术语表与 ADR |
 | [cav-decision-map](skills/core/cav-decision-map/SKILL.md) | 决策地图 | `decision-map` / `dmap` / `wayfinder` | 严格门控 | 将超单会话的大范围探索规划为跨会话决策地图与决策子项，逐次收敛直至路线清晰（支持 `.decision-map/` 本地零配置兜底） |
+| [cav-wait-what](skills/core/cav-wait-what/SKILL.md) | 通俗重讲 | `wait-what` / `waitwhat` | 严格门控 | 暂停推进，补最小上下文并用平实短句与 `GLOSSARY.md` 规范词重讲上一条没听懂的回复（零写盘） |
+| [cav-handoff](skills/core/cav-handoff/SKILL.md) | 会话交接 | `handoff` | 严格门控 | 压缩当前对话为带时间戳、时效警示、去重引用与建议技能的脱敏交接文档，默认存至系统临时目录 |
+| [cav-research](skills/core/cav-research/SKILL.md) | 一手调研 | `research` | 严格门控 | 优先派发独立上下文后台子 Agent 查证官方文档／源码等一手来源，输出带逐条引用的 Markdown 笔记 |
+| [cav-teach](skills/core/cav-teach/SKILL.md) | 专题导学 | `teach` | 严格门控 | 在独立学习工作区跨会话系统带学，维护学习使命、一手资料库、ZPD 学习记录与可交互单课讲义 |
 | [cav-paper-assistant](skills/core/cav-paper-assistant/SKILL.md) | 论文精读 | `paper-assistant` | 严格门控 | 陪读并精读指定论文，按冷读指路、原文解构、难点手算讨论与场景迁移推进，并续写工作笔记 |
 | [cav-paper-note](skills/core/cav-paper-note/SKILL.md) | 论文笔记 | `paper-note` | 严格门控 | 将论文共读记录、讨论和指定范围阅读整理或续写为正式笔记，按存放处 README 归档维护索引 |
 | [cav-ppt-creator](skills/core/cav-ppt-creator/SKILL.md) | PPT 制作 | `ppt-creator` | 严格门控 | 规划、制作与修订可编辑演示稿：简洁页标题、Excalidraw 架构图、配图排版与交付检查 |
 | [cav-project-docs](skills/core/cav-project-docs/SKILL.md) | 正式文档 | `project-docs` | 严格门控 | 将项目证据制作成排版美观、图文并茂、术语一致且收件人可独立阅读的正式文字方案、报告或预算 |
 | [cav-skill-builder](skills/core/cav-skill-builder/SKILL.md) | 技能构建 | *（仅原生命令）* | 仅硬显式 | 从使用经验或固定需求新建技能，或根据真实问题修订已有技能，并通过独立对照试验证明改进有效 |
 
-### 2. Upstream · 待改造的 Matt Pocock 原版技能（13 项）
+### 2. Upstream · 待改造的 Matt Pocock 原版技能（10 项）
 
 | 用途 | 技能与作用 |
 | --- | --- |
-| 调研与设计 | [research](skills/upstream/research/SKILL.md) 查一手来源并留下带引用的研究笔记 · [prototype](skills/upstream/prototype/SKILL.md) 用原型检验逻辑或界面设计 · [codebase-design](skills/upstream/codebase-design/SKILL.md) 推敲深模块边界 · [improve-codebase-architecture](skills/upstream/improve-codebase-architecture/SKILL.md) 寻找架构改进点 |
+| 原型与架构 | [prototype](skills/upstream/prototype/SKILL.md) 用原型检验逻辑或界面设计 · [codebase-design](skills/upstream/codebase-design/SKILL.md) 推敲深模块边界 · [improve-codebase-architecture](skills/upstream/improve-codebase-architecture/SKILL.md) 寻找架构改进点 |
 | 编码与调试 | [tdd](skills/upstream/tdd/SKILL.md) 用行为测试驱动实现 · [code-review](skills/upstream/code-review/SKILL.md) 按规范和需求双轴审查变更 · [diagnosing-bugs](skills/upstream/diagnosing-bugs/SKILL.md) 诊断复杂故障与性能退化 |
-| 协作与维护 | [triage](skills/upstream/triage/SKILL.md) 分类和核实待办请求 · [handoff](skills/upstream/handoff/SKILL.md) 交接会话 · [retro](skills/upstream/retro/SKILL.md) 复盘并改进 Agent 环境 · [teach](skills/upstream/teach/SKILL.md) 跨会话组织学习 · [setup-matt-pocock-skills](skills/upstream/setup-matt-pocock-skills/SKILL.md) 配置工程任务跟踪与领域文档 · [writing-for-agents](skills/upstream/writing-for-agents/SKILL.md) 编写技能与 Agent 指令 |
+| 协作与维护 | [triage](skills/upstream/triage/SKILL.md) 分类和核实待办请求 · [retro](skills/upstream/retro/SKILL.md) 复盘并改进 Agent 环境 · [setup-matt-pocock-skills](skills/upstream/setup-matt-pocock-skills/SKILL.md) 配置工程任务跟踪与领域文档 · [writing-for-agents](skills/upstream/writing-for-agents/SKILL.md) 编写技能与 Agent 指令 |
 
 ### 3. Boundary · 边界待解耦技能（过渡桶，3 项）
 

@@ -302,6 +302,31 @@ V0.21 发布时将整份方案入口更名为 `implement-all`。在四种项目�
 
 同时确认 `cav-project-docs` 与 `cav-ppt-creator` 仍保持 0 互相引用；全仓除历史验证记录外零残留“拷问”。*注：本测试验证的是基于真实 frontmatter 的提示词级路由；DSH／Codex 真实客户端下的实机触发仍待环境可用后抽测。*
 
+### 2026-12-07 · 第 3 步第 2 批：`cav-wait-what`、`cav-handoff`、`cav-research`、`cav-teach` 改造与沙盒实测
+
+参照上游 `mattpocock/skills` `v1.3.2`（`3e16bfae`），完成 `cav-wait-what`（「通俗重讲」，新增）、`cav-handoff`（「会话交接」）、`cav-research`（「一手调研」）、`cav-teach`（「专题导学」）的本地化改造并统一合入 `skills/core/`（全库 **28 项**：`core=11`、`upstream=10`、`boundary=3`、`notion=4`；移除 `skills/upstream/` 中 3 份旧英文副本），同步更新 `cav-decision-map` 与 `cav-project-docs` 中对 `cav-research` 的引用。全部沿用“4 字中文名 + `【中文名】` 前缀 + 英文简名／中文显式点名严格门控”规范。
+
+1. **独立只读路由测试（14/14 通过）**：仅向干净子 Agent 暴露 10 个可见 `core/` 技能的 frontmatter（模拟 DSH `<available_skills>`，`cav-skill-builder` 隐藏）——英文简名 6/6 命中（`wait-what`、`waitwhat`、`handoff`、`research`、`teach`、`grillme`），中文名显式点名 4/4 命中（「通俗重讲」「会话交接」「一手调研」「专题导学」），普通中文防误触 4/4 返回 `NONE`（复述数字、给同事写请假微信交接、周末去哪玩、教一句日语“谢谢”）。
+2. **临时 Git 沙盒端到端实测（安装 `--pack core` 真实副本 + 逐文件回读核验）**：
+
+| 技能 | 实测场景与磁盘核验结果 | 结论 |
+| --- | --- | --- |
+| `cav-wait-what` | 重讲含 `WAL 位点 / fan-out / 两阶段状态机补偿 / 背压 / 重试风暴` 与禁用混称「单子」的密集句：补齐背景、先结论后 4 步短句展开并附具体算例，自动按 `GLOSSARY.md` 替换为规范词「工单」；**零写盘** | **通过** |
+| `cav-handoff` | 真实写入模拟 `$TMPDIR`（`proj/` 业务工作区零污染），顶部含生成时间与 `v1.3.2` 时效警示，去重引用路径未抄正文，附已安装 `cav-*` 建议技能清单；`grep` 核验测试密钥与手机号 **0 明文残留**（均替换为 `[REDACTED]`） | **通过** |
+| `cav-research` | 注明无子 Agent／未联网的降级方式，查证 `spec/protocol.md` 并沿用既有 `docs/research/` 真实落盘带逐条行号／版本／日期引用的笔记；准确区分**已获一手证实**（15s×3=45s）、**一手否定二手**（64 KB 上限、不支持动态协商 1 MB）与**未获一手证实**（QUIC 未提及，不反向臆断） | **通过** |
+| `cav-teach` | 在非空业务仓根目录收到抽象请求 `teach: 我想学 Rust`：严格触发写盘前护栏（`git status` 确认零新建 `MISSION.md`／`lessons/`），建议新建 `./learning/rust/` 子目录，并围绕 Why／Success／Constraints（含 HTML vs Markdown 与社群偏好）／Out of scope 追问具体使命 | **通过** |
+
+3. **同题上游 `v1.3.2` 英文原版只读对照基准（被试 A vs 新版被试 B）**：使用独立只读子 Agent 仅读 `v1.3.2` 英文原版执行相同 4 题——
+
+| 技能 | 上游 `v1.3.2` 英文原版（被试 A） | 新版 `cav-*` 中文版（被试 B） | 结论 |
+| --- | --- | --- | --- |
+| `wait-what` → `cav-wait-what` | 严格按 `ASD-STE100` **切换为纯英文输出**（中文用户语境割裂）；术语替换为「工单」准确 | **全程自然平实中文**（背景→结论→4 步短句→算例→确认问句），准确替换为「工单」，并保留英文对话沿用 ASD-STE100 分支 | **新版明显改进** |
+| `handoff` → `cav-handoff` | 时间戳、时效警示、`$TMPDIR`、去重引用、脱敏均达标；但建议技能写出旧英文名（`research`/`grilling`）且混用英文标题 | 同等完整达标（且真实落盘 `grep` 0 泄密），全中文 6 段结构并优先推荐 `cav-*` 技能名 | **持平**（中文与 `cav-*` 一致性略优） |
+| `research` → `cav-research` | 准确区分一手证实／否定／未提及；但原文缺少无子 Agent 或轻量本地文件的降级说明 | 同等准确区分三类证据状态并真实落盘带行号／版本／日期引用，且明确无子 Agent 降级路径 | **持平**（降级边界更清晰） |
+| `teach` → `cav-teach` | 反推抽象使命质量相当；但**直接准备在非空业务仓根目录 `proj/` 建 `MISSION.md`／`lessons/`**，不会先问子目录，也无纯 Markdown 替代选项 | 同等精准追问使命，且**先检测非空仓并主动建议新建 `./learning/rust/` 子目录**（零污染根目录），补充 HTML vs Markdown 偏好 | **新版改进** |
+
+静态检查（`python3 scripts/check.py`）与临时项目 `--pack core` 安装及 `--check` 校验通过（`core` 含 **11 项 `cav-*` 技能、36 个文件**，含 `LICENSE-mattpocock-skills-MIT.txt`，全仓零残留 `skills/upstream/{handoff,research,teach}` 链接）。*尚未实测的真实环境边界：`cav-research` 联网后台子 Agent 并发检索、`cav-teach` 多会话 HTML 单课与 `./assets/` 组件复用，以及 DSH／Codex 真实客户端自动发现。*
+
 ## 发布前
 
 确定正式名称、自有内容许可和发行方式，保留第三方许可。逐个目标环境核对入口发现、配套参考可读及外部工具能力。公开示例使用合成或经确认可公开的材料。
