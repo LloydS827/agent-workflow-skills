@@ -365,6 +365,13 @@ V0.21 发布时将整份方案入口更名为 `implement-all`。在四种项目�
 
 *尚未实测的真实环境边界：真实代码仓中的 `cavsw-code-review` 双并行子 Agent diff 审查、`cavsw-debug` 真实交互终端排查、`cavsw-implement` 多 worktree 并发集成，以及 DSH／Codex 真实客户端自动发现。*
 
+### 2026-12-08 · V0.5.0 收口：移除 Notion 强绑定套件、收口为纯开源两桶与工作流重构
+
+按“方法归 Skill、结构归 Template”原则删除 `skills/notion/`（4 项：`init-notion-project`、`to-notion`、`to-pm`、`notion-workspace-rules`，历史源码永久保留于 Git 标签 `v0.4.0`），全库收口为 **2 个纯开源分桶、17 项技能**（`core=12`、`coding=5`），同步重构 `docs/workflow.md`（按需组合的非线性节点指南与多工具栈接入范式）、`README.md`、`docs/skills.md`、`docs/getting-started.md`、`examples/meeting-actions.md`、`GLOSSARY.md`、`CONTRIBUTING.md`、`AGENTS.md` 与安装／软链脚本。
+
+- **静态与脚本校验（通过）**：`python3 scripts/check.py` → `PASS: 17 skills (core=12, coding=5)`；`bash -n scripts/link-skills.sh` 通过；全仓零失效 `skills/notion/` 链接。
+- **分包安装校验（通过）**：临时 `--pack core`（12 项、39 个文件）、`--pack coding`（5 项、19 个文件）、`--pack all`（17 项、57 个文件，均自动随附 `LICENSE-mattpocock-skills-MIT.txt`）安装与 `--check` 全通过；负例 `--pack notion` 按预期拒绝。
+
 ## 发布前
 
 确定正式名称、自有内容许可和发行方式，保留第三方许可。逐个目标环境核对入口发现、配套参考可读及外部工具能力。公开示例使用合成或经确认可公开的材料。

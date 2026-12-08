@@ -1,6 +1,6 @@
-# 自建技能设计与验收
+# 自建技能设计与验收（历史基线）
 
-本页以 2026-10-30 的工作流为起点，记录五项自建技能当前的设计依据和验收场景。全部技能在流程中的位置见[工作流设计](workflow.md)。
+> **历史说明**：本页记录 2026-10-30 初始工作流中五项自建技能的早期设计依据。当前 `project-docs` 与 `simplify` 已演进为平台无关的 [cav-project-docs](../skills/core/cav-project-docs/SKILL.md) 与 [cav-simplify](../skills/core/cav-simplify/SKILL.md)；原 Notion 强绑定技能（`init-notion-project`、`to-notion`、`to-pm`）已随工具解耦退役（历史源码见 Git 标签 `v0.4.0`）。最新技能体系见 [工作流设计](workflow.md)。
 
 ## 共同约定
 

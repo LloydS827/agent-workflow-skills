@@ -39,19 +39,10 @@ BUCKETS = {
         "cavsw-prototype",
         "cavsw-tdd",
     },
-    "notion": {
-        "init-notion-project",
-        "notion-workspace-rules",
-        "to-notion",
-        "to-pm",
-    },
 }
 
 EXPLICIT = {
     "cav-skill-builder",
-    "init-notion-project",
-    "to-notion",
-    "to-pm",
 }
 
 IMPLICIT = {
@@ -71,7 +62,6 @@ IMPLICIT = {
     "cavsw-implement",
     "cavsw-prototype",
     "cavsw-tdd",
-    "notion-workspace-rules",
 }
 
 EXPECTED = {name for names in BUCKETS.values() for name in names}

@@ -1,52 +1,85 @@
-# 研发工作流设计
+# 工作流设计与按需组合指南
 
-适用于软件开发、研究、系统建设和技术材料交付。整个流程围绕三个问题展开：近期要交付什么，怎样用最少的工作得到它，凭什么判断它已经完成。新方案先经简化再拆票，已按执行方案建立的任务可直接领取。
+本技能库不是一条要求从头走到尾的僵化瀑布流水线，而是一组**高内聚、低耦合、零平台绑定的能力节点**。真实工作中，多数任务只需按需组合 **1–3 个节点**；每个技能均保持单技能自包含，可独立安装与单独使用。
 
-## 谁决定，成果存在哪里
+## 一、核心设计哲学：方法归 Skill，结构归 Template
 
-使用者确定目标、优先级和影响交付的取舍。技术负责人维护路线与方案，工程师执行任务并保存原始证据，项目经理根据已确认的变化维护团队的任务安排。Agent 在授权范围内调查、起草、执行和核查。每次迭代细化近期成果，远期只记录方向和重新评估的条件。
+- **Skill 只承载可复用的判断与推进方法**（如何追问、如何按五步工作法做减法、如何双轴审查、如何红→绿测试），不写死特定文档工具或项目管理系统。
+- **页面布局、数据库字段与项目首页结构交给工具原生 Template**（如 Notion 模板、Craft 文档模板、GitHub Issue 模板或仓库 `README.md`），不塞进 Skill 造成耦合与脆性。
+- **人的决定与原始证据始终保留**：Agent 在授权范围内查事实、起草、诊断与执行；价值取舍、目标变更与验收口径由人拍板。
 
-| 记录位置 | 维护内容 |
-| --- | --- |
-| Notion 项目主页 | 团队共用一个正式入口。方案写入原生正文，Issues 和里程碑记录执行安排与结果。 |
-| 项目目录、版本库、实验环境 | 代码、数据、模型、实验记录和交付文件保留在原位置。方案与任务链接到对应版本和证据。 |
-| 工程项目的 issue tracker | `cav-decision-map` 的决策地图、`cavsw-implement` 的任务票等按目标项目的配置工作；可选 GitHub、GitLab、Notion，未配置外部 tracker 时 `cav-decision-map` 默认使用 `.decision-map/` 本地 Markdown。 |
-| 其他团队记录 | 项目经理按团队约定人工维护，例如语雀。研究资料与工程软件由当前任务和可用工具决定。 |
+---
 
-## 每一步如何交接
+## 二、五大能力模块与常见短组合
 
-| 环节 | 输入与工作 | 交给下一步 |
+### 1. 想法与决策收敛（开工前把方向和范围做对）
+
+| 场景 | 选用技能 | 典型产物与出口 |
 | --- | --- | --- |
-| 讨论澄清 | 一般需求用 `cav-grill-me` 按设计树前沿逐轮追问并主动查证事实，顺手识别术语冲突与关键取舍，收敛后按用户意愿保存 `GLOSSARY.md` 与达标 ADR（也可直达维护术语表／ADR）。超单会话、依赖复杂时用 `cav-decision-map` 先建决策地图，再逐次会话解决决策子项。 | 目标、约束、关键取舍、待验证的问题。 |
-| 项目初始化 | 首次组织 Notion 项目时，init-notion-project 在指定父页下建立或复用主页。已有内容与人工布局保留。 | 一个正式项目入口。任务和里程碑区域先占位。 |
-| 形成方案 | to-notion 读取已有讨论和证据，补足会改变目标、路线或验收的缺口。研究任务明确基线、对照与测量条件。 | 同一方案页上的候选范围、依据、预期行为和验收条件。 |
-| 简化 | `cav-simplify`（方案精简）按五步工作法严格把关：质疑需求（追问具名责任人与过度指标）、零基删除（含试删与加回信号）、仅优化留存项并核算复杂度转移、拦截过早加速与过早自动化，最后重走验收与证据底线。 | 五步诊断摘要或最小可执行方案及验收条件。无需再删也可定稿；关键取舍待定时只交建议。 |
-| 组织执行 | to-pm 核对当前版本的 `cav-simplify` 定稿结论，按近期成果拆分工作，区分真正阻止开工的依赖和可以并行的准备。首次需要时建立或复用两个数据库。 | 可领取的 Issue 和可勾选的 ticket，列明输入、动作、交付证据、牵头工种与真正的阻塞。远期先留里程碑。 |
-| 执行与验收 | 软件单任务或整份软件方案均用 `cavsw-implement`（模式 A 承接单张 Issue／单步，模式 B 统筹多任务并行、分支集成与整体验收），配合 `cavsw-tdd`、`cavsw-code-review`、`cavsw-debug` 与 `cavsw-prototype`。调查用 `cav-research`，正式材料用 `cav-project-docs`，演示稿用 `cav-ppt-creator`，现场工作由相应人员执行。 | 实现和测试、研究记录、现场结果或经检查的文件；记录证据、适用条件及剩余差距。 |
+| 模糊想法、单会话需求澄清、统一术语或记录 ADR | [cav-grill-me](../skills/core/cav-grill-me/SKILL.md)（方案推敲） | 逐轮前沿追问与共识摘要；默认零写盘，收敛后可选保存 `GLOSSARY.md` 与 `docs/adr/` |
+| 超单会话的大项目探索、存在战争迷雾与阻塞依赖 | [cav-decision-map](../skills/core/cav-decision-map/SKILL.md)（决策地图） | 跨会话低分辨率决策地图与独立决策子项（支持外部 tracker 或 `.decision-map/` 零配置兜底） |
+| 候选方案过重、怀疑存在伪需求或过早加速／自动化 | [cav-simplify](../skills/core/cav-simplify/SKILL.md)（方案精简） | 五步工作法诊断（质疑需求→零基删除→仅优化留存→拦截过早加速／自动化）或最小可执行定稿 |
 
-主流程中的显式入口由用户点名或明确提出相应任务。用户一次授权多个环节时，按顺序完成，实质取舍由人决定。入口内部可以调用其配套支撑技能。例如 `cavsw-implement` 调用 `cavsw-tdd` 和 `cavsw-code-review`；`cav-research` 也可供其他环节补证。各入口的调用配置随[项目内源码](../skills/)提供。
+- **常见组合**：
+  - *一般新项目*：`cav-grill-me` → `cav-simplify`（跳过不必要的大地图）
+  - *半年期大型探索*：`cav-decision-map`（建图）→ 逐次会话调用 `cav-grill-me` / `cav-research` / `cavsw-prototype` 收敛子项 → `cav-simplify` 定稿
 
-`cav-project-docs`（正式文字方案、报告与预算）与 `cav-ppt-creator`（可编辑演示稿）均为**相互独立的通用技能**，互不依赖，可分别单独安装和使用。当一次交付需要同时产出 Word 方案与汇报 PPT 时，可在工作流层按需组合调用两者，由用户或上层任务传入同一份事实源、规范术语与复用图表以保持口径一致。参考稿改版和用户手动编辑后的续改以当前文件为基准，按授权范围交付。
+### 2. 知识吸收与深度调研
 
-论文学习可用 `cav-paper-assistant` 解构原文、讨论难点并积累阅读记录，再用 [cav-paper-note](../skills/core/cav-paper-note/SKILL.md) 整理为正式笔记或更新已有成稿。交接材料包括论文及所读版本、解构结果、读者原话、讨论结论和未决问题。成稿按笔记存放处的 README 保存、维护索引并回读，保留已有批注与结论的适用条件。用户已有阅读记录时可直接进入成稿。
+| 场景 | 选用技能 | 典型产物与出口 |
+| --- | --- | --- |
+| 查官方文档、源码、标准规范或核实二手传闻 | [cav-research](../skills/core/cav-research/SKILL.md)（一手调研） | 独立上下文核查一手来源，输出带逐条引用的单份 Markdown 笔记，显式标出缺口 |
+| 精读单篇论文、逐节解构与手算难点讨论 | [cav-paper-assistant](../skills/core/cav-paper-assistant/SKILL.md)（论文精读） | 防剧透冷读路线、可见原文解构、难点手算与可续写工作笔记 |
+| 把共读记录或速通理解归档为正式论文笔记 | [cav-paper-note](../skills/core/cav-paper-note/SKILL.md)（论文笔记） | 按目标笔记库 README 规范保存、维护索引与往返链接（不补写未读章节） |
+| 跨多会话系统掌握一门新技能或学科概念 | [cav-teach](../skills/core/cav-teach/SKILL.md)（专题导学） | 独立学习工作区：`MISSION.md`、`RESOURCES.md`、ZPD 学习记录、可交互单课与速查卡 |
 
-简化之后，先依据执行反馈改进方法，再考虑加速；稳定且重复的操作才值得自动化。软件看约定行为和测试，研究看证据是否足以作出判断，系统看约定环境下的实际能力，正式材料看内容和最终呈现。
+- **常见组合**：
+  - *精读并归档论文*：`cav-paper-assistant` → `cav-paper-note`（已有读书记录时可直接单用 `cav-paper-note`）
+  - *系统学新技术*：`cav-teach`（资料缺口按需配合 `cav-research`）
 
-## 团队从主页看到什么
+### 3. 正式材料与汇报交付（彻底解耦，单用／组合皆可）
 
-新项目可沿用已有项目或指定模板的排版，在主页占位中注明看板偏好，供 `to-pm` 首次建库时读取。团队的默认布局如下。
+| 场景 | 选用技能 | 典型产物与出口 |
+| --- | --- | --- |
+| 对外 Word／PDF／Markdown 方案、报告或预算工作簿 | [cav-project-docs](../skills/core/cav-project-docs/SKILL.md)（正式文档） | 术语一致、全文自包含、图文并茂且外部读者可独立决策的正式文档 |
+| 技术评审、方案汇报或教学演示稿 | [cav-ppt-creator](../skills/core/cav-ppt-creator/SKILL.md)（PPT 制作） | 单行简洁页标题、Excalidraw 架构图与源文件留存、排版协调的可编辑 PPTX |
 
-1. **Issues** 默认排在首页最前。第一视图按 Backlog、Todo、In Progress、Done、Canceled 展示并保留空分组。第二视图按工种展示待推进工作。
-2. **里程碑** 记录阶段、核心交付与当前情况。阶段页包含目标、完成条件及关联任务视图，筛选首页同一任务源。
-3. **项目文档** 按实际用途整理方案与决定、技术与接口、验证与成果。常用文档从主页可达。
-4. **过程与归档** 保留历史决定、阶段记录和必要的数据源入口。
+- **解耦与协同约定**：`cav-project-docs` 与 `cav-ppt-creator` 互零依赖，均可单独安装和使用。当一次交付需要**同时产出 Word 方案与汇报 PPT** 时，在工作流层按需组合调用两者，传入**同一份事实源、规范术语表与复用图表**即可保持双端同源一致。
 
-Issue 采用稳定编号。单项 ticket 默认是 Issue 内的执行步骤，有独立责任、排期、依赖或验收需要时再拆出。`cav-decision-map` 的决策子项独立跟踪一个决定或前置调研，遵循所选 tracker 的约定（或默认 `.decision-map/` 本地 Markdown）。术语和数据库布局分别见[术语表](../GLOSSARY.md)与[Notion 项目约定](../skills/notion/notion-workspace-rules/references/notion-project.md)。
+### 4. 软件工程闭环（`--pack coding` 可选套件）
 
-## 结果如何回到方案
+| 场景 | 选用技能 | 典型产物与出口 |
+| --- | --- | --- |
+| 快速验证状态机逻辑或探索 3 套 UI 布局方案 | [cavsw-prototype](../skills/coding/cavsw-prototype/SKILL.md)（原型验证） | 单文件可双击逻辑 HTML 演示或同路由多变体 UI 原型，验证后结论进主干、原型进临时分支 |
+| 按已确认规格实现单任务或并行编排整份软件方案 | [cavsw-implement](../skills/coding/cavsw-implement/SKILL.md)（任务实现） | 模式 A（单任务）或模式 B（整方案并行编排与集成验收），交付提交哈希与实测证据 |
+| 测试驱动开发新功能或修 Bug | [cavsw-tdd](../skills/coding/cavsw-tdd/SKILL.md)（测试驱动） | 先确认公共接口接缝，按红→绿垂直切片写行为测试与最小实现 |
+| 从固定基点审查分支、PR 或未提交改动 | [cavsw-code-review](../skills/coding/cavsw-code-review/SKILL.md)（代码审查） | 并行独立汇报 `## Standards`（规范＋异味）与 `## Spec`（需求），绝不跨轴混排 |
+| 排查疑难 Bug 或性能退化 | [cavsw-debug](../skills/coding/cavsw-debug/SKILL.md)（故障诊断） | 紧致可报红回路→复现最小化→3–5 条可证伪假设→定向插桩→正确接缝回归修复→清理 |
 
-执行者把结果与证据交回原 Issue。to-pm 只更新实际完成的步骤，项目经理按整体条件确认 Issue 与阶段状态。例如会议待办的录入功能通过测试，而成员查看权限仍待验证时，录入步骤可勾选，Issue 保持进行中。
+- **常见组合**：
+  - *常规功能开发*：`cav-grill-me` → `cav-simplify` → `cavsw-implement`（内部协同 `cavsw-tdd` 与 `cavsw-code-review`）
+  - *复杂交互／状态模型先探路*：`cavsw-prototype` → `cavsw-implement`
+  - *线上／测试故障止血*：`cavsw-debug` → `cavsw-code-review`
 
-新证据改变范围、路线或验收时，由 to-notion 在原页单列候选变更，保留现行执行版。`cav-simplify` 定下修订范围后，to-pm 才调整对应任务与依赖。仅补证据或改字沿用原定稿。重复调用前读取人工修改；写入中断先查哪些操作已经成功，再补缺项。各技能共用[记录写入约定](../skills/notion/notion-workspace-rules/references/record-writing.md)。
+### 5. 对话辅助与技能演进（任意时刻穿插）
 
-五项自建技能的具体输入、完成判据和验收场景见[自建技能设计与验收](custom-skill-design.md)。首次试用可按[会议待办示例](../examples/meeting-actions.md)走通方案、任务和反馈。
+- **上一条太晦涩没听懂** → [cav-wait-what](../skills/core/cav-wait-what/SKILL.md)（通俗重讲，零写盘、对齐 `GLOSSARY.md`）
+- **长对话切换全新会话** → [cav-handoff](../skills/core/cav-handoff/SKILL.md)（会话交接，脱敏写入 `$TMPDIR`，带时效警示与建议技能）
+- **沉淀新技能或修订已有技能** → [cav-skill-builder](../skills/core/cav-skill-builder/SKILL.md)（技能构建，仅原生命令硬显式 `/cav-skill-builder`）
+
+---
+
+## 三、接入个人／团队多工具栈的参考范式
+
+本仓库刻意不内置任何单一协作平台的强绑定技能。在真实研发与个人知识管理中，推荐把**工具职责**与**技能职责**解耦：
+
+| 工具层级（举例，可任意替换） | 负责什么 | 配套调用哪些技能 |
+| --- | --- | --- |
+| **本地规划目录／Git 仓库** | 总体规划、代码、数据、实验日志、`GLOSSARY.md`、`docs/adr/`、`.decision-map/` | `cav-decision-map`、`cav-grill-me`、`cav-simplify`、`cav-research`、`cavsw-*` |
+| **个人知识与方案笔记**（如 Craft / Obsidian / 本地 Markdown） | 个人架构思考、长期主题笔记、正式论文归档（按库内 README 约定维护索引） | `cav-paper-assistant` → `cav-paper-note`、`cav-teach` |
+| **团队协作与项目主页**（如 Notion / GitHub / GitLab / 飞书） | 用平台**原生模板（Template）**承载项目主页、议题看板与共享状态 | 将 `cav-simplify` 定稿或 `cavsw-implement` 验收证据按团队既有格式同步 |
+| **日程与待办管理**（如滴答清单 / 日历） | 个人四象限排程、提醒与截止日期 | 人工或轻量任务工具维护，不混入工程技能正文 |
+| **文献检索与引文库**（如 Zotero / Undermind） | 文献海选、PDF 收藏、BibTeX 引文管理 | 筛出目标论文后交给 `cav-paper-assistant` 精读与 `cav-paper-note` 成稿 |
+| **对外交付载体**（Word / PDF / PPTX / Excalidraw） | 客户方案、评审汇报、预算工作簿 | `cav-project-docs`、`cav-ppt-creator` |
+
+> **一条防膨胀经验**：当你想把某套固定目录结构、看板列或页面排版写进 Skill 时，先用 `cav-simplify` 的思路反问——**这是“判断方法”，还是“模板配置”？** 若只是模板配置，直接放进工具原生模板或项目 `README.md`，保持技能库轻盈通用。

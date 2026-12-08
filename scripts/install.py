@@ -9,11 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "skills"
 LICENSE = ROOT / "licenses/mattpocock-skills-MIT.txt"
 
-PACK_ORDER = ("core", "coding", "notion")
+PACK_ORDER = ("core", "coding")
 PACK_DESCRIPTIONS = {
     "core": "Cav 通用核心技能（开源核心，默认安装，不依赖特定平台）",
     "coding": "CavSW 软件工程技能（开源可选，TDD／审查／诊断／原型／实现）",
-    "notion": "Notion 强绑定自用套件（团队/维护者自用，不推荐社区默认安装）",
 }
 MIT_PACKS = {"core", "coding"}
 
@@ -129,8 +128,6 @@ def install(target, selected_packs, check_only):
     pack_label = ", ".join(selected_packs)
     print(f"技能包：{pack_label}（{skill_count} 项技能，{len(files)} 个文件）")
     print(f"目标目录：{target}")
-    if "notion" in selected_packs:
-        print("提示：已包含 notion 团队自用套件（强依赖 Notion MCP 与团队布局）。")
     if check_only:
         print("全部文件均与当前技能库一致。")
     else:
@@ -155,7 +152,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--pack",
         action="append",
-        help="选择要安装的技能包，支持逗号分隔或重复传入：core（默认）、coding、notion、all",
+        help="选择要安装的技能包，支持逗号分隔或重复传入：core（默认）、coding、all",
     )
     parser.add_argument("--check", action="store_true", help="仅核对已安装文件与当前源码")
     parser.add_argument("--list", action="store_true", help="列出可用技能包及其包含的技能")

@@ -1,10 +1,10 @@
 # 技能目录
 
-本库按职责与耦合程度分为三个物理分桶（`skills/<bucket>/<skill-name>/SKILL.md`），所有技能保持单技能自包含。每个桶下的 `README.md` 同步列出调用约定与清单。
+本库按适用范围分为两个纯开源物理分桶（`skills/<bucket>/<skill-name>/SKILL.md`），共 **17 项技能**，全部保持单技能自包含与零平台绑定。每个桶下的 `README.md` 同步列出调用约定与清单。
 
-## 1. Core · Cav 通用核心技能（开源核心，12 项）
+## 1. Core · Cav 通用核心技能（默认安装，12 项）
 
-统一采用 `cav-*` 前缀，不依赖特定项目管理工具，默认通过 `--pack core` 安装（自动随附上游 MIT 许可副本）。前 11 项采用**严格门控**（支持 `/cav-xxx`、去 `cav-` 英文简名触发与中文名显式点名，禁止泛化中文口语误触）；`cav-skill-builder` 保持仅原生命令硬显式调用。详见 [core/README.md](../skills/core/README.md)。
+统一采用 `cav-*` 前缀，跨领域适用且不依赖特定项目管理平台，默认通过 `--pack core` 安装（自动随附上游 MIT 许可副本）。前 11 项采用**严格门控**（支持 `/cav-xxx`、英文简名触发与中文名显式点名，禁止泛化中文口语误触）；`cav-skill-builder` 保持仅原生命令硬显式调用。详见 [core/README.md](../skills/core/README.md)。
 
 | 要做的事 | 英文命令名 | 中文名 | 英文简名触发 | 门控方式 | 交给下一步的成果 |
 | --- | --- | --- | --- | --- | --- |
@@ -21,7 +21,7 @@
 | 交付正式文字方案、报告或预算 | [cav-project-docs](../skills/core/cav-project-docs/SKILL.md) | 正式文档 | `project-docs` | 严格门控 | 排版美观、图文并茂、术语一致且外部读者可独立使用的正式文档或预算工作簿 |
 | 新建或修订技能 | [cav-skill-builder](../skills/core/cav-skill-builder/SKILL.md) | 技能构建 | *（仅原生命令）* | 仅硬显式 | 单技能自包含的技能文件、调用示例与独立对照验证结果 |
 
-## 2. Coding · CavSW 软件工程技能（开源可选，5 项）
+## 2. Coding · CavSW 软件工程技能（按需安装，5 项）
 
 统一采用 `cavsw-*` 前缀，与通用核心物理隔离，按需通过 `--pack coding` 安装（自动随附上游 MIT 许可副本）。全部采用严格门控（支持 `/cavsw-xxx`、英文简名与中文名显式点名）。详见 [coding/README.md](../skills/coding/README.md)。
 
@@ -32,14 +32,3 @@
 | 诊断复杂故障与性能退化 | [cavsw-debug](../skills/coding/cavsw-debug/SKILL.md) | 故障诊断 | `debug` / `diagnose` / `diagnosing-bugs` | 严格门控 | 紧致可报红复现回路、根因假设验证、正确接缝回归测试、修复与清理记录 |
 | 构建可抛弃原型验证设计 | [cavsw-prototype](../skills/coding/cavsw-prototype/SKILL.md) | 原型验证 | `prototype` / `proto` | 严格门控 | 单文件可双击逻辑 HTML 演示或同路由多变体 UI 原型，及临时分支存档指针 |
 | 实现单任务或统筹整份软件方案 | [cavsw-implement](../skills/coding/cavsw-implement/SKILL.md) | 任务实现 | `implement` / `implement-all` | 严格门控 | 单任务／集成版本的实现、测试、双轴审查与可回到原任务的验收证据 |
-
-## 3. Notion · 团队自用套件（4 项，不推荐社区默认安装）
-
-强依赖 Notion MCP 与本团队项目主页／双库约定，仅按需通过 `--pack notion` 自用安装。详见 [notion/README.md](../skills/notion/README.md)。
-
-| 要做的事 | 项目内入口 | 调用方式 | 交给下一步的成果 |
-| --- | --- | --- | --- |
-| 为项目建立 Notion 入口 | [init-notion-project](../skills/notion/init-notion-project/SKILL.md) | 显式 | Notion 项目主页和预留区域 |
-| 把共识写成 Notion 方案 | [to-notion](../skills/notion/to-notion/SKILL.md) | 显式 | 可供简化的候选方案，或已回读的项目证据记录 |
-| 拆解执行、回写与复盘 | [to-pm](../skills/notion/to-pm/SKILL.md) | 显式 | 从简化定稿拆出的 Issue 与 ticket、进展反馈或阶段结论 |
-| 查阅 Notion 布局与写入规则 | [notion-workspace-rules](../skills/notion/notion-workspace-rules/SKILL.md) | 隐式／显式 | 团队 Notion 主页四区布局、双库结构与记录写入回读约定 |

@@ -24,6 +24,7 @@ to-notion 借鉴 to-spec 综合已有讨论的做法，to-pm 沿用 to-tickets �
 
 ## 后续修订
 
+- **2026-12-08 · V0.5.0（移除 Notion 强绑定套件、收口为纯开源两桶并重构工作流）**：按“方法归 Skill、结构归 Template”原则移除 `skills/notion/` 全部 4 项 Notion 强绑定技能（`init-notion-project`、`to-notion`、`to-pm`、`notion-workspace-rules`，历史源码永久保留于 Git 标签 `v0.4.0`），全库收口为 **17 项纯粹、零平台绑定的开源技能**（`core=12`、`coding=5`）。同步更新 `scripts/check.py`、`scripts/install.py`（`--pack core|coding|all`）、`scripts/link-skills.sh`，并重构 `docs/workflow.md` 为按需组合的非线性节点指南与多工具接入范式。
 - **2026-12-07 · 第 5 步（构建 `skills/coding/` 5 项 `cavsw-*` 软件工程套件并清空过渡桶）**：参照上游 [mattpocock/skills `v1.3.2`（`3e16bfae7f8810fc16e49adce5e7fe0773c79762`）](https://github.com/mattpocock/skills/tree/3e16bfae7f8810fc16e49adce5e7fe0773c79762)（MIT 许可，作者 Matt Pocock），对剩余 12 项技能（`upstream/` 10 项 + `boundary/` `implement`、`implement-all`）完成筛选与物理隔离，新建独立可选分桶 `skills/coding/`（`--pack coding`，统一 `cavsw-*` 前缀与严格门控），清空移除 `skills/upstream/` 与 `skills/boundary/` 两个过渡桶，全库收口为 **21 项技能**（`core=12`、`coding=5`、`notion=4`）：
   - [cavsw-tdd](skills/coding/cavsw-tdd/SKILL.md)（「测试驱动」，源自 `engineering/tdd`）：`tests.md` 与 `mocking.md` 归入 `references/`；移除对已淘汰 `codebase-design` 的悬空引用（改为内联“窄接口、深模块”提示），更新 `code-review` 引用至 `cavsw-code-review`。
   - [cavsw-code-review](skills/coding/cavsw-code-review/SKILL.md)（「代码审查」，源自 `engineering/code-review`）：Fowler 12 项异味基线拆至 `references/smell-baseline.md`；移除 `/setup-matt-pocock-skills` 前置提示，改为零配置多源定位规格（含 `.decision-map/`）；补充无子 Agent 环境下的两次独立顺序审查降级。

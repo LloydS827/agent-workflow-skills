@@ -1,3 +1,0 @@
-interface:
-  display_name: "notion-workspace-rules"
-  short_description: "团队 Notion 项目布局、方案存档与记录写入回读约定（供 Notion 自用技能按需读取）"

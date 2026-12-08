@@ -1,42 +1,44 @@
-# Agent Workflow Skills · V0.4.0
+# Agent Workflow Skills · V0.5.0
 
-一套可按需组合的研发与知识工作流技能集，支持 **DeepSeek Harness（DSH）**、Codex、WorkBuddy、Antigravity 及其他兼容 Agent Skills 标准的工具。
+一套**按需组合、零平台绑定、单技能自包含**的研发与知识工作流技能集，支持 **DeepSeek Harness（DSH）**、Codex、WorkBuddy、Antigravity 及其他兼容 Agent Skills 标准的工具。
 
-当前仓库按社区主流的**两层物理分桶（`skills/<bucket>/<skill-name>/SKILL.md`）**组织为 **3 个清晰分桶**，全库共 **21 项技能**（含 1 项 Notion 自用约定技能），且每项技能均保持**单技能自包含**（无跨目录相对链接）：
+全库按两层物理分桶（`skills/<bucket>/<skill-name>/SKILL.md`）组织为 **2 个纯开源分桶，共 17 项技能**（零跨目录相对链接，不绑定特定项目管理平台）：
 
-| 分桶 | 定位 | 数量 | 安装建议 |
-| --- | --- | --- | --- |
-| [skills/core/](skills/core/README.md) | **Cav 通用核心技能（开源核心）**：`cav-*` 前缀，跨领域通用、不依赖特定项目管理工具 | 12 项 | **推荐默认安装**（`--pack core`） |
-| [skills/coding/](skills/coding/README.md) | **CavSW 软件工程技能（开源可选）**：`cavsw-*` 前缀，TDD／审查／诊断／原型／任务实现 | 5 项 | 软件开发按需（`--pack coding`） |
-| [skills/notion/](skills/notion/README.md) | **Notion 强绑定自用套件**：维护者／团队自用的 Notion 主页与双库工作流 | 4 项 | **仅团队自用，不推荐社区默认安装**（`--pack notion`） |
+| 分桶 | 前缀 | 定位 | 数量 | 安装建议 |
+| --- | --- | --- | --- | --- |
+| [skills/core/](skills/core/README.md) | `cav-*` | **Cav 通用核心技能**：跨领域适用（推敲、决策、五步精简、调研、论文、文档、PPT、导学、交接、通俗重讲、技能构建） | 12 项 | **推荐默认安装**（`--pack core`） |
+| [skills/coding/](skills/coding/README.md) | `cavsw-*` | **CavSW 软件工程技能**：软件开发专用（TDD、双轴代码审查、六阶段故障诊断、逻辑/UI 原型、单任务与整方案任务实现） | 5 项 | 软件项目按需（`--pack coding`） |
 
-> **当前阶段说明**：已完成开源通用核心 `skills/core/`（12 项 `cav-*`）与开源软件工程套件 `skills/coding/`（5 项 `cavsw-*`，对齐上游 `v1.3.2` 筛选改造并将 `implement` + `implement-all` 解耦 2 合 1 为 `cavsw-implement`），淘汰 6 项冗余／重叠技能并清空移除原有的 `upstream/` 与 `boundary/` 过渡桶（MIT 归属与历史对照完整保留于 [SOURCES.md](SOURCES.md)）。下一步将讨论 `skills/notion/` 套件定位并梳理开源／自用工作流。
+> **V0.5.0 里程碑说明**：已完成全库体系化重构——全部 17 项技能均完成汉化优化、4 字中文名统一、防误触严格门控与对照验证；原 `upstream/`、`boundary/` 过渡桶及 Notion 强绑定套件已全部清理退役（项目主页布局等归位为工具原生模板，历史版本完整保留于 Git 标签 `v0.4.0`，MIT 归属见 [SOURCES.md](SOURCES.md)）。
 
 ## 安装
 
-默认只安装**开源核心**（`core` 桶，12 项 `cav-*` 通用核心技能，安装脚本会自动随附上游 MIT 许可副本），不带入维护者个人／团队强绑定的 `notion` 套件。
+默认只安装**通用核心**（`core` 桶，12 项 `cav-*` 技能），软件研发项目可按需一并安装 `coding` 桶（`--pack core,coding`）；安装脚本会自动随附上游 MIT 许可副本。
 
 ### DeepSeek Harness（DSH，主力支持）
 
-DSH 的本地技能加载器（`@deepseek-ai/dsh-skill-filesystem`）直接扫描单层技能根目录（`<projectRoot>/.dsh/skills`、`<projectRoot>/.agents/skills`、`customSkillDirs` 或 `~/.dsh/skills`）。
+DSH 本地技能加载器（`@deepseek-ai/dsh-skill-filesystem`）直接扫描单层技能根目录（`<projectRoot>/.dsh/skills`、`<projectRoot>/.agents/skills`、`customSkillDirs` 或 `~/.dsh/skills`）。
 
 **方式一：安装到业务项目（推荐）**
 
 ```sh
-git clone --branch v0.4.0 https://github.com/LloydS827/agent-workflow-skills.git
+git clone --branch v0.5.0 https://github.com/LloydS827/agent-workflow-skills.git
 cd agent-workflow-skills
 python3 scripts/install.py "/path/to/project/.dsh/skills" --pack core
+# 软件研发项目一并安装编码套件：
+# python3 scripts/install.py "/path/to/project/.dsh/skills" --pack core,coding
 python3 scripts/install.py "/path/to/project/.dsh/skills" --pack core --check
 ```
 
-**方式二：在 DSH 配置中直接挂载 `skills/core`**
+**方式二：在 DSH 配置中直接挂载分桶目录**
 
-因 `skills/core/` 本身已是单层 `<skill-name>/SKILL.md` 结构，可直接将克隆后的 `agent-workflow-skills/skills/core` 加入 DSH 的 `customSkillDirs`（无需复制即可自动发现与热更新）。后续开源核心稳定后，将提供原生 DSH Plugin 组合包（`dsh.bundle`）。
+因 `skills/core/` 与 `skills/coding/` 本身已是单层 `<skill-name>/SKILL.md` 结构，可直接将其加入 DSH 的 `customSkillDirs`，无需复制即可自动发现与同步。
 
 **方式三：维护者本机软链联调**
 
 ```sh
 ./scripts/link-skills.sh --pack core
+# 或全部 17 项：./scripts/link-skills.sh --pack all
 ```
 
 默认软链到 `~/.dsh/skills` 与 `~/.agents/skills`，`git pull` 即同步。
@@ -45,11 +47,11 @@ python3 scripts/install.py "/path/to/project/.dsh/skills" --pack core --check
 
 | 工具 | 业务项目内的技能目录或安装方式 |
 | --- | --- |
-| DeepSeek Harness（DSH） | `.dsh/skills/` 或 `.agents/skills/`（或配置 `customSkillDirs` 指向 `skills/core`） |
-| Codex | `.agents/skills/`（使用 `python3 scripts/install.py "/path/to/project/.agents/skills" --pack core`） |
-| WorkBuddy | `.codebuddy/skills/`（使用 `python3 scripts/install.py "/path/to/project/.codebuddy/skills" --pack core`） |
-| 通用 Agent Skills 生态 | 支持 `npx skills@latest add LloydS827/agent-workflow-skills --skill=<技能名>` 单技能安装（所有技能均已单技能自包含） |
-| 其他文件型 Agent | 安装到 `team-skills/` 后按路径读取其中的 `<技能名>/SKILL.md` |
+| DeepSeek Harness（DSH） | `.dsh/skills/` 或 `.agents/skills/`（或 `customSkillDirs` 直接指向 `skills/core`／`skills/coding`） |
+| Codex | `.agents/skills/`（`python3 scripts/install.py "/path/to/project/.agents/skills" --pack core`） |
+| WorkBuddy | `.codebuddy/skills/`（`python3 scripts/install.py "/path/to/project/.codebuddy/skills" --pack core`） |
+| 通用 Agent Skills 生态 | 支持 `npx skills@latest add LloydS827/agent-workflow-skills --skill=<技能名>` 单技能安装 |
+| 其他文件型 Agent | 安装到 `team-skills/` 后按路径读取 `<技能名>/SKILL.md` |
 
 查看可用技能包与完整列表：
 
@@ -57,20 +59,23 @@ python3 scripts/install.py "/path/to/project/.dsh/skills" --pack core --check
 python3 scripts/install.py --list
 ```
 
-需要一并安装软件工程技能时，使用 `--pack core,coding`（DSH 也可直接将 `skills/coding` 加入 `customSkillDirs`）；团队内部复用完整 Notion 流程时再显式指定 `--pack notion` 或 `--pack all`。Windows 可用 `py -3`。遇到同名文件内容不同，安装脚本会在写入前列出冲突。[手动复制](docs/getting-started.md#手动复制安装) · [升级已有安装](docs/getting-started.md#团队如何更新)
+Windows 可用 `py -3`。遇到同名文件内容不同，安装脚本会在写入前列出冲突。[手动复制](docs/getting-started.md#手动复制安装) · [升级已有安装](docs/getting-started.md#团队如何更新)
 
-## 现有工作流参考（待重构梳理）
+## 按需组合工作流（非强制线性）
 
-当前文档仍保留 V0.24 团队研发主流程作为参考，实际任务可按需选用其中部分节点，无需机械走完全部步骤；开源通用工作流与团队自用工作流将在本轮重构第 5 步统一整理。[完整工作流设计](docs/workflow.md) · [会议待办收集示例](examples/meeting-actions.md)
+真实任务可任意单用或短链组合所需节点，无需机械走完全流程；详见 [工作流设计与按需组合指南](docs/workflow.md) 与 [合成练习示例](examples/meeting-actions.md)：
 
-- **日常常用独立入口**：方案推敲（`cav-grill-me`）、跨会话决策地图（`cav-decision-map`）、方案精简（`cav-simplify`）、通俗重讲（`cav-wait-what`）、会话交接（`cav-handoff`）、一手调研（`cav-research`）、专题导学（`cav-teach`）、论文精读与笔记（`cav-paper-assistant` → `cav-paper-note`）、PPT 制作（`cav-ppt-creator`）、正式文档（`cav-project-docs`）、技能构建（`cav-skill-builder`）。
-- **团队 Notion 主流程（自用参考）**：`cav-grill-me` → `init-notion-project` → `to-notion` → `cav-simplify` → `to-pm` → `cavsw-implement`／`cav-project-docs` → `to-pm` 回写（需在 Agent 中接入并授权 [Notion MCP](https://developers.notion.com/guides/mcp/get-started-with-mcp)，规则见 [notion-workspace-rules](skills/notion/notion-workspace-rules/SKILL.md)）。
+- **想法与方案定稿**：`cav-decision-map`（超大项目建决策地图） / `cav-grill-me`（单会话方案推敲） → `cav-simplify`（五步工作法精简定稿）
+- **调研与知识吸收**：`cav-research`（一手调研）、`cav-paper-assistant` → `cav-paper-note`（论文精读与正式笔记）、`cav-teach`（跨会话专题导学）
+- **正式交付（完全独立，按需组合）**：`cav-project-docs`（Word／PDF／Markdown 正式方案与预算）、`cav-ppt-creator`（可编辑 PPT 与 Excalidraw 架构图）
+- **软件工程闭环（`--pack coding`）**：`cavsw-prototype` → `cavsw-implement`（协同 `cavsw-tdd`、`cavsw-code-review`）、`cavsw-debug`
+- **随时穿插辅助**：`cav-wait-what`（通俗重讲）、`cav-handoff`（会话交接）、`/cav-skill-builder`（技能构建）
 
-## 全部 21 项技能
+## 全部 17 项技能
 
-受 DSH 与 `agentskills.io` 规范限制，原生命令名统一为全小写英文 kebab-case（DSH 输入 `/<技能名>`，Codex 输入 `$<技能名>`）。`core/` 与 `coding/` 中标注“严格门控”的技能支持**英文简名触发**（去 `cav-`／`cavsw-` 前缀及约定缩写如 `grillme`、`dmap`、`waitwhat`）或**中文名显式点名**（如“用「方案推敲」技能…”），普通中文对话未点名时不自动触发；`cav-skill-builder` 保持仅原生命令硬显式调用。
+受 DSH 与 `agentskills.io` 规范限制，原生命令名统一为全小写英文 kebab-case（DSH 输入 `/<技能名>`，Codex 输入 `$<技能名>`）。标注**“严格门控”**的 16 项技能支持**英文简名触发**（去 `cav-`／`cavsw-` 前缀及约定缩写如 `grillme`、`dmap`、`waitwhat`）或**中文名显式点名**（如“用「方案推敲」技能…”），普通中文对话未点名时不自动触发；`cav-skill-builder` 保持仅原生命令硬显式调用。
 
-### 1. Core · Cav 通用核心技能（开源核心，12 项）
+### 1. Core · Cav 通用核心技能（默认安装，12 项）
 
 | 英文命令名 | 中文名 | 英文简名触发 | 门控方式 | 作用 |
 | --- | --- | --- | --- | --- |
@@ -87,7 +92,7 @@ python3 scripts/install.py --list
 | [cav-project-docs](skills/core/cav-project-docs/SKILL.md) | 正式文档 | `project-docs` | 严格门控 | 将项目证据制作成排版美观、图文并茂、术语一致且收件人可独立阅读的正式文字方案、报告或预算 |
 | [cav-skill-builder](skills/core/cav-skill-builder/SKILL.md) | 技能构建 | *（仅原生命令）* | 仅硬显式 | 从使用经验或固定需求新建技能，或根据真实问题修订已有技能，并通过独立对照试验证明改进有效 |
 
-### 2. Coding · CavSW 软件工程技能（开源可选，5 项）
+### 2. Coding · CavSW 软件工程技能（按需安装，5 项）
 
 | 英文命令名 | 中文名 | 英文简名触发 | 门控方式 | 作用 |
 | --- | --- | --- | --- | --- |
@@ -97,13 +102,4 @@ python3 scripts/install.py --list
 | [cavsw-prototype](skills/coding/cavsw-prototype/SKILL.md) | 原型验证 | `prototype` / `proto` | 严格门控 | 构建可抛弃最小原型：逻辑用单文件可双击 HTML，UI 用同路由 3 套结构差异变体 |
 | [cavsw-implement](skills/coding/cavsw-implement/SKILL.md) | 任务实现 | `implement` / `implement-all` | 严格门控 | 2 合 1：按规格实现单任务（模式 A）或并行编排集成整份软件方案（模式 B），平台无关 |
 
-### 3. Notion · 团队自用套件（不推荐社区默认安装，4 项）
-
-| 技能 | 调用方式 | 说明 |
-| --- | --- | --- |
-| [init-notion-project](skills/notion/init-notion-project/SKILL.md) | 显式 | 建立或补齐团队 Notion 项目主页框架 |
-| [to-notion](skills/notion/to-notion/SKILL.md) | 显式 | 在 Notion 原页编写待简化的候选方案、技术决策与阶段结论 |
-| [to-pm](skills/notion/to-pm/SKILL.md) | 显式 | 在 Notion 建立或维护 Issues／Milestones 双库、拆票与回写进展 |
-| [notion-workspace-rules](skills/notion/notion-workspace-rules/SKILL.md) | 隐式／显式 | 承载团队 Notion 项目布局与记录写入约定（供上述 Notion 技能按需调用） |
-
-[技能目录与产出](docs/skills.md) · [定制与贡献](CONTRIBUTING.md) · [来源与许可](SOURCES.md) · [验证记录](docs/validation.md)
+[技能目录与产出](docs/skills.md) · [上手说明](docs/getting-started.md) · [工作流指南](docs/workflow.md) · [定制与贡献](CONTRIBUTING.md) · [来源与许可](SOURCES.md) · [验证记录](docs/validation.md)
